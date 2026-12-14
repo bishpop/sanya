@@ -605,42 +605,106 @@
     'Download Online Installer': '下载在线安装程序',
     'Download Online Installer (.exe)': '下载在线安装程序 (.exe)',
     'Engine Launcher Online Setup.': 'Engine Launcher 在线安装程序。',
-    'Online Installer & Details →': '在线安装程序与详情 →'
+    'Online Installer & Details →': '在线安装程序与详情 →',
+    'Precision Windows tools for rhythm-game charting.': '面向节奏游戏制谱的精密 Windows 工具。',
+    'Nine private desktop engines, converters, and audio utilities delivered through Engine Launcher, paired with open mode-by-mode charting guides.': '九款通过 Engine Launcher 分发的私有桌面引擎、转换器与音频工具，搭配公开的分模式制谱指南。',
+    'Browse Tools': '浏览工具',
+    'Read Guides →': '阅读指南 →',
+    'Workflow': '工作流',
+    'Four connected stages from raw audio to a playtested chart.': '从原始音频到完成实测谱面的四个连贯步骤。',
+    'Prep': '音频准备',
+    'Detect BPM, align measure zero, and normalize track loudness for clean Vorbis audio.': '检测 BPM、对齐第 0 小节并标准化响度，输出干净的 Vorbis 音频。',
+    'Port': '格式转换',
+    'Convert StepMania charts into client-accurate SLK formats or build Ballroom choreography.': '将 StepMania 谱面转换为客户端精准的 SLK 格式，或生成舞厅编舞。',
+    'Chart & Play': '制谱与实测',
+    'Edit and playtest charts directly inside native engines for all five rhythm modes.': '在五大节奏模式的原生引擎中直接编辑与实测谱面。',
+    'Hub': '启动中心',
+    'Sign in with HWID approval to install, decrypt, and update every module automatically.': '通过 HWID 授权登录，自动安装、解密并更新所有模块。',
+    'Select any module for technical specifications, Beta channel details, and requirements.': '点击任意模块查看技术规格、Beta 测试版通道详情与运行要求。',
+    'Sign in with HWID approval to install, switch Stable/Beta channels, and update automatically.': '通过 HWID 授权登录，自动安装、切换 Stable/Beta 通道并保持更新。',
+    'Launcher': '启动器',
+    'Details →': '查看详情 →',
+    '6K rhythm engine with 4:3/16:9 modes, Multi-Window Studio, and Auditor.': '支持 4:3/16:9 显示模式、多窗口工作台与审核模式的 6K 节奏引擎。',
+    'Turn-based call-and-response rhythm engine with integrated timeline editor.': '回合制呼应节奏引擎，内置时间轴编辑器。',
+    '1000 FPS 4K and 8K piano engine with live keyboard recording.': '1000 FPS 4K 与 8K 钢琴引擎，支持实时键盘录制。',
+    '3D guitar highway engine with timeline editor and dual-track audio.': '3D 吉他音轨引擎，配备时间轴编辑器与双轨音频。',
+    'Rust + Tauri 2 XY chain workbench with Choreo-Brush and audit.': 'Rust + Tauri 2 自由画布 XY 连锁工作台，支持编舞画笔与安全审查。',
+    'Audio prep tool for BPM detection, offset alignment, and loudness.': '用于 BPM 检测、偏移对齐与响度标准化的音频准备工具。',
+    'Five-mode chart converter and SLK-to-SSC revert utility.': '五模式谱面转换与 SLK 逆向还原 SSC 工具。',
+    'Rust + Tauri 2 Ballroom SLK studio with integrated tempo DSP.': 'Rust + Tauri 2 舞厅编舞 SLK 工作台，内置节拍 DSP 引擎。',
+    'Rust + Tauri 2 hub for HWID sign-in, Beta channels, and updates.': 'Rust + Tauri 2 桌面中心，管理 HWID 登录、Beta 通道与自动更新。',
+    'Open charting guides and PDF references.': '公开的制谱指南与 PDF 参考手册。',
+    'BeatUp Guide': 'BeatUp 指南',
+    'Shooting Star Guide': 'Shooting Star 指南',
+    'One-Two Party Guide': 'One-Two Party 指南',
+    'Guitar Guide': 'Guitar 指南',
+    'Piano Guide': 'Piano 指南',
+    'Ballroom Guide': 'Ballroom 指南',
+    'BeatUp Charting Guide': 'BeatUp 制谱指南',
+    'BeatUp & Silencer Manual': 'BeatUp 与 Silencer 手册',
+    'Private Access': '私有访问',
+    'All modules are private. Installed via Engine Launcher, unlocked by HWID.': '所有模块均为私有。通过 Engine Launcher 安装，经 HWID 授权解锁。',
+    '© 2026 Engine Launcher': '© 2026 Engine Launcher',
+    'What it does': '功能简介',
+    'Features': '核心特性',
+    'In the workflow': '工作流定位',
+    'Requirements & access': '要求与访问',
+    'Further reading': '延伸阅读',
+    'Changelog': '更新日志',
+    'On this page': '本页目录',
+    'Private': '私有',
+    'Platform': '运行平台',
+    'Stack': '技术栈',
+    'Channels': '发布通道',
+    'Access': '访问权限',
+    'Installation': '安装方式',
+    'Package': '加密包',
+    'Executable': '程序路径',
+    'Installer': '安装程序',
+    'Download Engine Launcher': '下载 Engine Launcher',
+    '← Previous': '← 上一个',
+    'Next →': '下一个 →',
+    '01 Prep': '01 准备',
+    '02 Port': '02 转换',
+    '03 Chart & Play': '03 制谱实测',
+    '04 Hub': '04 中心',
+    'Private · Approved HWID required': '私有 · 需要已批准的 HWID',
+    'All Charting Guides': '全部制谱指南'
   };
 
   var titles = {
-    'index.html': 'Sanya — 私有节奏游戏软件与制谱指南',
-    'bue.html': 'BeatUp Engine v1.4.1 — 私有构建 — Sanya',
-    'sanconverter.html': 'SanConverter v1.4.4 — 私有构建 — Sanya',
-    'launchers.html': '私有引擎套件架构 — Sanya',
-    'engine-launcher.html': 'Engine Launcher v1.3.2.0 — 私有模块 — Sanya',
-    'silencer.html': 'Silencer v2.2.0 — 私有模块 — Sanya',
-    'au-converter.html': 'Au Converter v1.5.1 — 私有模块 — Sanya',
-    'ballroom-converter.html': 'Ballroom Converter v1.1.0 — 私有模块 — Sanya',
-    'onetwo-party.html': 'One-Two Party Engine v0.2.2.0 — 私有模块 — Sanya',
-    'aupiano.html': 'AuPiano Engine v0.1.0 — 私有模块 — Sanya',
-    'guitar-engine.html': 'Guitar Engine v0.1.0.0 — 私有模块 — Sanya',
-    'shooting-star.html': 'Shooting Star Studio v0.3.0.0 — 私有模块 — Sanya',
-    'guide-beatup.html': 'BeatUp 制谱指南 — Sanya',
-    'guide-shooting-star.html': 'Shooting Star 制谱指南 — Sanya',
-    'guide-onetwo-party.html': 'One-Two Party 制谱指南 — Sanya',
-    'guide-guitar.html': 'Guitar 制谱指南 — Sanya',
-    'guide-piano.html': 'Piano 制谱指南 — Sanya',
-    'guide-ballroom.html': 'Ballroom 制谱指南 — Sanya',
-    'privacy.html': '隐私说明 — Sanya'
+    'index.html': 'Engine Launcher — 节奏游戏工具与制谱指南',
+    'bue.html': 'BeatUp v2.0.0 Beta — Engine Launcher',
+    'sanconverter.html': 'SanConverter v1.4.4 — Engine Launcher',
+    'launchers.html': '套件中心 — Engine Launcher',
+    'engine-launcher.html': 'Engine Launcher v1.4.1 — Engine Launcher',
+    'silencer.html': 'Silencer v2.2.4 — Engine Launcher',
+    'au-converter.html': 'Au Converter v1.5.5 — Engine Launcher',
+    'ballroom-converter.html': 'Ballroom Converter v2.0.0 — Engine Launcher',
+    'onetwo-party.html': 'One-Two Party v0.2.7.1 — Engine Launcher',
+    'aupiano.html': 'AuPiano v1.0.5 — Engine Launcher',
+    'guitar-engine.html': 'Guitar v0.1.5.1 — Engine Launcher',
+    'shooting-star.html': 'Shooting Star v1.1.7b Beta — Engine Launcher',
+    'guide-beatup.html': 'BeatUp 制谱指南 — Engine Launcher',
+    'guide-shooting-star.html': 'Shooting Star 制谱指南 — Engine Launcher',
+    'guide-onetwo-party.html': 'One-Two Party 制谱指南 — Engine Launcher',
+    'guide-guitar.html': 'Guitar 制谱指南 — Engine Launcher',
+    'guide-piano.html': 'Piano 制谱指南 — Engine Launcher',
+    'guide-ballroom.html': 'Ballroom 制谱指南 — Engine Launcher',
+    'privacy.html': '隐私说明 — Engine Launcher'
   };
   var textNodes = [];
   var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   while (walker.nextNode()) {
     var node = walker.currentNode;
     var parent = node.parentElement;
-    if (!parent || parent.closest('script,style,code,kbd,pre,svg,.language-switch,.theme-toggle')) continue;
+    if (!parent || parent.closest('script,style,code,kbd,pre,svg,.language-switch,.lang-switch,.theme-toggle')) continue;
     if (!node.nodeValue.trim()) continue;
     textNodes.push({ node: node, original: node.nodeValue, key: node.nodeValue.trim().replace(/\s+/g, ' ') });
   }
   var attrNodes = [];
   document.querySelectorAll('[aria-label]').forEach(function (el) {
-    if (el.closest('.language-switch')) return;
+    if (el.closest('.language-switch,.lang-switch')) return;
     attrNodes.push({ el: el, original: el.getAttribute('aria-label') });
   });
   function preserveWhitespace(original, replacement) {

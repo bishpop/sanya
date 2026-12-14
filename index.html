@@ -4,581 +4,338 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<script>
-try {
-  var s = localStorage.getItem('color-scheme');
-  if (s === 'light' || s === 'dark') {
-    document.querySelector('meta[name="color-scheme"]').content = s;
-  }
-} catch (e) {}
-</script>
-<meta name="theme-color" content="#09090f">
-<title>Engine Launcher Suite — Private Rhythm-Game Tools &amp; Charting Guides</title>
-<meta name="description" content="Private desktop software suite for rhythm-game charting, audio preparation, and format conversion, alongside open mode-by-mode charting guides and PDF manuals.">
+<title>Engine Launcher — Rhythm-Game Tools &amp; Charting Guides</title>
+<meta name="description" content="Nine private Windows tools for rhythm-game charting, audio preparation, and format conversion delivered via Engine Launcher, paired with open mode-by-mode charting guides.">
 <link rel="canonical" href="https://web.beatupengine.workers.dev/">
 <link rel="icon" type="image/png" href="assets/web/icons/el.png">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Engine Launcher Suite">
-<meta property="og:title" content="Engine Launcher Suite — Private Rhythm-Game Tools &amp; Charting Guides">
-<meta property="og:description" content="Private desktop software suite for rhythm-game charting, audio DSP, and chart conversion, alongside open charting guides.">
+<meta property="og:site_name" content="Engine Launcher">
+<meta property="og:title" content="Engine Launcher — Rhythm-Game Tools &amp; Charting Guides">
+<meta property="og:description" content="Nine private Windows tools for rhythm-game charting, audio preparation, and format conversion, paired with open charting guides.">
 <meta property="og:url" content="https://web.beatupengine.workers.dev/">
 <meta property="og:image" content="https://web.beatupengine.workers.dev/assets/web/og-home.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Engine Launcher Suite — Private Rhythm-Game Tools &amp; Charting Guides">
-<meta name="twitter:description" content="Private desktop software suite for rhythm-game charting, audio DSP, and chart conversion, alongside open charting guides.">
+<meta name="twitter:title" content="Engine Launcher — Rhythm-Game Tools &amp; Charting Guides">
+<meta name="twitter:description" content="Nine private Windows tools for rhythm-game charting, audio preparation, and format conversion, paired with open charting guides.">
 <meta name="twitter:image" content="https://web.beatupengine.workers.dev/assets/web/og-home.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
+<body id="top">
+<a class="skip-link visually-hidden" href="#main-heading">Skip to content</a>
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="index.html" aria-current="page">
-      <img src="assets/web/icons/el.png" alt="" width="28" height="28">
-      <span data-nav-en="Home" data-nav-zh="首页">Home</span>
+    <a class="brand" href="/" aria-current="page">
+      <img src="assets/web/icons/el.png" alt="" width="24" height="24">
+      <span data-en="Home" data-zh="首页">Home</span>
     </a>
 
     <nav class="site-nav" aria-label="Primary">
-      <ul class="nav-links" id="site-menu" popover="auto">
-        <li class="nav-dropdown">
-          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="nav-engines-menu" popovertarget="nav-engines-menu" data-nav-en="Engines" data-nav-zh="引擎">Engines</button>
-          <div class="nav-popover" id="nav-engines-menu">
-            <p class="nav-popover-heading" data-nav-en="Rhythm Engines (5)" data-nav-zh="节奏引擎 (5)">Rhythm Engines (5)</p>
-            <a class="nav-item" href="bue.html">
-              <span class="app-icon app-icon--sm"><img src="assets/web/icons/bu.png" alt="" width="28" height="28"></span>
-              <span class="nav-item-text">
-                <span class="nav-item-title">BeatUp Engine <span class="nav-item-ver">v1.5.1</span></span>
-                <span class="nav-item-sub" data-nav-en="6K D3D11 engine, chart editor &amp; Auditor" data-nav-zh="6K D3D11 引擎、编辑器与审核模式">6K D3D11 engine, chart editor &amp; Auditor</span>
-              </span>
-            </a>
-            <a class="nav-item" href="onetwo-party.html">
-              <span class="app-icon app-icon--sm"><img src="assets/web/icons/otp.png" alt="" width="28" height="28"></span>
-              <span class="nav-item-text">
-                <span class="nav-item-title">One-Two Party Engine <span class="nav-item-ver">v0.2.3</span></span>
-                <span class="nav-item-sub" data-nav-en="Turn-based call &amp; response rhythm engine" data-nav-zh="回合制一二派对节奏引擎">Turn-based call &amp; response rhythm engine</span>
-              </span>
-            </a>
-            <a class="nav-item" href="aupiano.html">
-              <span class="app-icon app-icon--sm"><img src="assets/web/icons/ap.png" alt="" width="28" height="28"></span>
-              <span class="nav-item-text">
-                <span class="nav-item-title">AuPiano Engine <span class="nav-item-ver">v1.0.1</span></span>
-                <span class="nav-item-sub" data-nav-en="4K / 8K piano mode &amp; live editor" data-nav-zh="4K / 8K 钢琴模式与实时编辑器">4K / 8K piano mode &amp; live editor</span>
-              </span>
-            </a>
-            <a class="nav-item" href="guitar-engine.html">
-              <span class="app-icon app-icon--sm"><img src="assets/web/icons/gt.png" alt="" width="28" height="28"></span>
-              <span class="nav-item-text">
-                <span class="nav-item-title">Guitar Engine <span class="nav-item-ver">v0.1.1</span></span>
-                <span class="nav-item-sub" data-nav-en="3D perspective highway &amp; FlameOut" data-nav-zh="3D 透视音轨与爆燃仪表">3D perspective highway &amp; FlameOut</span>
-              </span>
-            </a>
-            <a class="nav-item" href="shooting-star.html">
-              <span class="app-icon app-icon--sm"><img src="assets/web/icons/se.png" alt="" width="28" height="28"></span>
-              <span class="nav-item-text">
-                <span class="nav-item-title">Shooting Star Studio <span class="nav-item-ver">v0.6.0</span></span>
-                <span class="nav-item-sub" data-nav-en="12-col sequencer &amp; _star.slk XY workbench" data-nav-zh="12 列音序器与 _star.slk 自由坐标工作台">12-col sequencer &amp; _star.slk XY workbench</span>
-              </span>
-            </a>
+      <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+        <span data-en="Menu" data-zh="菜单">Menu</span>
+      </button>
+
+      <ul class="site-menu" id="site-menu" popover="auto">
+        <li><a href="#engines" data-en="Engines" data-zh="引擎">Engines</a></li>
+        <li><a href="#tools-list" data-en="Tools" data-zh="工具">Tools</a></li>
+        <li><a href="engine-launcher.html" data-en="Launcher" data-zh="启动器">Launcher</a></li>
+        <li><a href="#guides" data-en="Guides" data-zh="指南">Guides</a></li>
+        <li><a href="manual.html" data-en="Docs" data-zh="文档">Docs</a></li>
+        <li><a href="#access" data-en="Access" data-zh="访问">Access</a></li>
+        <li class="nav-sep" aria-hidden="true"></li>
+        <li>
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+            <span class="lang-divider" aria-hidden="true">|</span>
+            <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false" lang="zh-Hans">中文</button>
           </div>
         </li>
-
-        <li class="nav-dropdown">
-          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="nav-tools-menu" popovertarget="nav-tools-menu" data-nav-en="Tools" data-nav-zh="工具">Tools</button>
-          <div class="nav-popover" id="nav-tools-menu">
-            <p class="nav-popover-heading" data-nav-en="Hub &amp; Production Tools (4)" data-nav-zh="启动器与工具 (4)">Hub &amp; Production Tools (4)</p>
-            <a class="nav-item" href="engine-launcher.html">
-              <span class="app-icon app-icon--sm"><img src="assets/web/icons/el.png" alt="" width="28" height="28"></span>
-              <span class="nav-item-text">
-                <span class="nav-item-title">Engine Launcher <span class="nav-item-ver">v1.3.3</span></span>
-                <span class="nav-item-sub" data-nav-en="Online Setup, HWID auth &amp; suite hub" data-nav-zh="在线安装、HWID 认证与套件中心">Online Setup, HWID auth &amp; suite hub</span>
-              </span>
-            </a>
-            <a class="nav-item" href="silencer.html">
-              <span class="app-icon app-icon--sm"><img src="assets/web/icons/sl.png" alt="" width="28" height="28"></span>
-              <span class="nav-item-text">
-                <span class="nav-item-title">Silencer <span class="nav-item-ver">v2.2.1</span></span>
-                <span class="nav-item-sub" data-nav-en="Audio, BPM, offset &amp; LUFS prep tool" data-nav-zh="音频、BPM、偏移与 LUFS 准备工具">Audio, BPM, offset &amp; LUFS prep tool</span>
-              </span>
-            </a>
-            <a class="nav-item" href="au-converter.html">
-              <span class="app-icon app-icon--sm"><img src="assets/web/icons/ac.png" alt="" width="28" height="28"></span>
-              <span class="nav-item-text">
-                <span class="nav-item-title">Au Converter <span class="nav-item-ver">v1.5.2</span></span>
-                <span class="nav-item-sub" data-nav-en="5-mode chart porting (successor to SanConverter)" data-nav-zh="五模式谱面转换（SanConverter 升级版）">5-mode chart porting (successor to SanConverter)</span>
-              </span>
-            </a>
-            <a class="nav-item" href="ballroom-converter.html">
-              <span class="app-icon app-icon--sm"><img src="assets/web/icons/bc.png" alt="" width="28" height="28"></span>
-              <span class="nav-item-text">
-                <span class="nav-item-title">Ballroom Converter <span class="nav-item-ver">v1.1.1</span></span>
-                <span class="nav-item-sub" data-nav-en="SanBallroom choreography .slk builder" data-nav-zh="SanBallroom 舞厅编舞生成器">SanBallroom choreography .slk builder</span>
-              </span>
-            </a>
-            <div class="nav-popover-footer">
-              <span class="small" data-nav-en="All modules private" data-nav-zh="全部模块私有">All modules private</span>
-              <a class="btn btn-sm" href="launchers.html" data-nav-en="Suite Hub →" data-nav-zh="套件总览 →">Suite Hub →</a>
-            </div>
-          </div>
-        </li>
-
-        <li class="nav-dropdown">
-          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="nav-guides-menu" popovertarget="nav-guides-menu" data-nav-en="Guides" data-nav-zh="制谱指南">Guides</button>
-          <div class="nav-popover" id="nav-guides-menu">
-            <p class="nav-popover-heading" data-nav-en="Mode Charting Guides" data-nav-zh="各模式制谱指南">Mode Charting Guides</p>
-            <a class="nav-item-simple" href="guide-beatup.html"><span>BeatUp Guide</span><span class="small">6K</span></a>
-            <a class="nav-item-simple" href="guide-shooting-star.html"><span>Shooting Star Guide</span><span class="small">v0.6</span></a>
-            <a class="nav-item-simple" href="guide-onetwo-party.html"><span>One-Two Party Guide</span><span class="small">1-2</span></a>
-            <a class="nav-item-simple" href="guide-guitar.html"><span>Guitar Guide</span><span class="small">4K/8K</span></a>
-            <a class="nav-item-simple" href="guide-piano.html"><span>Piano Guide</span><span class="small">4K/8K</span></a>
-            <a class="nav-item-simple" href="guide-ballroom.html"><span>Ballroom Guide</span><span class="small">7 Styles</span></a>
-            <div class="nav-popover-footer">
-              <a class="nav-item-simple" href="charting-guide.html"><span data-nav-en="BeatUp Charting PDF" data-nav-zh="BeatUp 制谱 PDF">BeatUp Charting PDF</span><span class="small">PDF</span></a>
-              <a class="nav-item-simple" href="manual.html"><span data-nav-en="User Manual" data-nav-zh="使用手册">User Manual</span><span class="small">PDF</span></a>
-            </div>
-          </div>
+        <li>
+          <a class="github-link" href="https://github.com/bishpop" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+            <span class="github-label">GitHub</span>
+          </a>
         </li>
       </ul>
-
-      <div class="nav-utilities">
-        <button class="nav-util-btn" type="button" popovertarget="nav-jump-menu" aria-expanded="false" aria-controls="nav-jump-menu" data-nav-en="Sections" data-nav-zh="本页">Sections</button>
-        <div class="util-popover" id="nav-jump-menu" popover="auto">
-          <p class="nav-popover-heading" data-nav-en="On this page" data-nav-zh="本页目录">On this page</p>
-          <a class="nav-item-simple" href="#top"><span data-nav-en="Overview" data-nav-zh="概览">Overview</span><span class="small">00</span></a>
-          <a class="nav-item-simple" href="#pipeline"><span data-nav-en="Workflow" data-nav-zh="工作流">Workflow</span><span class="small">01</span></a>
-          <a class="nav-item-simple" href="#catalog"><span data-nav-en="Suite Apps" data-nav-zh="套件应用">Suite Apps</span><span class="small">02</span></a>
-          <a class="nav-item-simple" href="#guides"><span data-nav-en="Guides &amp; PDFs" data-nav-zh="指南与 PDF">Guides &amp; PDFs</span><span class="small">03</span></a>
-        </div>
-
-        <button class="nav-util-btn" type="button" popovertarget="lang-popover" aria-expanded="false" aria-controls="lang-popover" aria-label="Choose language">
-          <span class="lang-code">EN</span>
-        </button>
-        <div class="util-popover" id="lang-popover" popover="auto" role="group" aria-label="Language">
-          <button class="lang-btn is-active" type="button" data-lang="en" aria-pressed="true"><span class="lang-option-name" data-en="English" data-zh="English">English</span><span class="lang-check" aria-hidden="true">✓</span></button>
-          <button class="lang-btn" type="button" data-lang="zh" aria-pressed="false"><span class="lang-option-name" data-en="简体中文" data-zh="简体中文">简体中文</span><span class="lang-check" aria-hidden="true">✓</span></button>
-        </div>
-
-        <button class="nav-util-btn theme-toggle" id="themeToggle" type="button" aria-label="Toggle color scheme">
-          <span class="theme-icon-dark" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
-          <span class="theme-icon-light" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg></span>
-        </button>
-
-        <a class="nav-util-btn" href="https://github.com/bishpop" target="_blank" rel="noopener" aria-label="GitHub">
-          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-        </a>
-
-        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu" aria-label="Menu">
-          <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
-          <span>Menu</span>
-        </button>
-      </div>
     </nav>
   </div>
-  <div class="scroll-bar" aria-hidden="true"></div>
 </header>
 
 <main id="main">
-  <!-- MASTHEAD -->
-  <section class="studio-hero" id="top">
-    <div class="container studio-hero-grid">
-      <div>
-        <p class="label">
-          <b>ENGINE LAUNCHER SUITE</b>
-          <span class="badge-private">Private Windows Suite</span>
-        </p>
-        <h1>Precision desktop tools for rhythm-game charting.</h1>
-        <p class="lead">Nine private Windows applications for audio prep, multi-mode chart conversion, and frame-accurate playtesting — delivered through Engine Launcher alongside open charting guides for every mode.</p>
-
+  <!-- 1. HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-copy">
+        <h1 id="main-heading" tabindex="-1">Precision Windows tools for rhythm-game charting.</h1>
+        <p class="hero-lead">Nine private desktop engines, converters, and audio utilities delivered through Engine Launcher, paired with open mode-by-mode charting guides.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="https://github.com/bishpop/enginelauncher-storage/releases/download/v1.0/EngineLauncher_Online_Setup.exe" target="_blank" rel="noopener">
-            <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10m0 0-4-4m4 4 4-4M4 16h12"/></svg>
-            <span>Download Online Installer</span>
-          </a>
-          <a class="btn" href="#catalog">Browse Suite Apps</a>
-          <a class="btn" href="#guides">Charting Guides</a>
-        </div>
-
-        <div class="private-ledger-strip">
-          <div>
-            <strong>All suite modules are private.</strong>
-            <span>Install Engine Launcher via the Online Setup — an approved HWID account is required inside the launcher to unlock modules.</span>
-          </div>
-          <span class="badge-open badge">Guides Open</span>
+          <a class="btn btn-primary" href="#tools">Browse Tools</a>
+          <a class="link-secondary" href="#guides">Read Guides →</a>
         </div>
       </div>
 
-      <aside class="studio-monitor" aria-label="BeatUp Engine live workstation preview">
-        <div class="studio-monitor-bar">
-          <span class="studio-monitor-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <b>BEATUP ENGINE · v1.5.1</b>
-          <span>PRIVATE BUILD</span>
-        </div>
-        <figure class="studio-monitor-media">
-          <img src="assets/web/editor.webp" alt="BeatUp Engine chart editor: waveform strip, 8-column lane grid, and live gameplay split view" width="1024" height="736" fetchpriority="high" decoding="async">
-        </figure>
-        <div class="studio-monitor-meta">
-          <div><small>Renderer</small><strong>D3D11 Flip</strong></div>
-          <div><small>Input Poll</small><strong>1000 Hz+</strong></div>
-          <div><small>Access</small><strong>HWID Locked</strong></div>
-        </div>
-      </aside>
+      <figure class="hero-figure">
+        <img src="assets/web/editor.webp" alt="BeatUp chart editor showing the audio waveform strip, 8-column lane grid, and live gameplay split view" width="1024" height="736" fetchpriority="high" decoding="async">
+      </figure>
     </div>
   </section>
 
-  <!-- 01 · PRODUCTION PIPELINE -->
-  <section class="section band" id="pipeline" aria-labelledby="pipeline-h">
+  <!-- 2. WORKFLOW -->
+  <section class="section" id="workflow">
     <div class="container">
       <div class="section-head">
-        <div>
-          <p class="label"><b>01</b> · Workflow</p>
-          <h2 id="pipeline-h">From raw audio to verified chart.</h2>
-        </div>
-        <p>Four clean stages connect the entire suite — sharing timing standards, session identity, and format specifications end to end.</p>
+        <h2>Workflow</h2>
+        <p>Four connected stages from raw audio to a playtested chart.</p>
       </div>
 
-      <div class="pipeline-grid">
-        <article class="pipeline-step">
-          <span class="pipeline-num">01 / Prep</span>
-          <h3>Audio &amp; Timing</h3>
-          <p>Detect BPM, align Measure 0 offset to the millisecond, normalize loudness to −8.0 LUFS, and encode Vorbis audio.</p>
-          <div class="pipeline-links">
-            <a href="silencer.html">Silencer</a>
-          </div>
-        </article>
-
-        <article class="pipeline-step">
-          <span class="pipeline-num">02 / Port</span>
-          <h3>Chart Conversion</h3>
-          <p>Convert <code>.SM/.SSC</code> files into client-accurate <code>.SLK</code> charts across 5 modes, revert to <code>.SSC</code>, or build Ballroom choreography.</p>
-          <div class="pipeline-links">
-            <a href="au-converter.html">Au Converter</a>
-            <a href="ballroom-converter.html">Ballroom</a>
-          </div>
-        </article>
-
-        <article class="pipeline-step">
-          <span class="pipeline-num">03 / Chart &amp; Play</span>
-          <h3>Mode Engines</h3>
-          <p>Edit and playtest directly against native rendering across BeatUp, One-Two Party, Piano, Guitar, and Shooting Star.</p>
-          <div class="pipeline-links">
-            <a href="bue.html">BeatUp</a>
-            <a href="onetwo-party.html">1-2 Party</a>
-            <a href="aupiano.html">AuPiano</a>
-            <a href="guitar-engine.html">Guitar</a>
-            <a href="shooting-star.html">Shooting Star</a>
-          </div>
-        </article>
-
-        <article class="pipeline-step">
-          <span class="pipeline-num">04 / Hub</span>
-          <h3>Launcher &amp; Sync</h3>
-          <p>Sign in with HWID approval, decrypt remote <code>.enc</code> packages, and keep every tool up to date automatically.</p>
-          <div class="pipeline-links">
-            <a href="engine-launcher.html">Engine Launcher</a>
-          </div>
-        </article>
-      </div>
+      <ol class="workflow-list">
+        <li class="workflow-step">
+          <span class="workflow-num">01</span>
+          <h3>Prep</h3>
+          <p>Detect BPM, align measure zero, and normalize track loudness for clean Vorbis audio.</p>
+        </li>
+        <li class="workflow-step">
+          <span class="workflow-num">02</span>
+          <h3>Port</h3>
+          <p>Convert StepMania charts into client-accurate SLK formats or build Ballroom choreography.</p>
+        </li>
+        <li class="workflow-step">
+          <span class="workflow-num">03</span>
+          <h3>Chart &amp; Play</h3>
+          <p>Edit and playtest charts directly inside native engines for all five rhythm modes.</p>
+        </li>
+        <li class="workflow-step">
+          <span class="workflow-num">04</span>
+          <h3>Hub</h3>
+          <p>Sign in with HWID approval to install, switch Stable/Beta channels, and update automatically.</p>
+        </li>
+      </ol>
     </div>
   </section>
 
-  <!-- 02 · CLEAN STRUCTURED SUITE DIRECTORY -->
-  <section class="section" id="catalog" aria-labelledby="catalog-h">
+  <!-- 3. TOOLS -->
+  <section class="section" id="tools">
     <div class="container">
       <div class="section-head">
-        <div>
-          <p class="label"><b>02</b> · Suite Applications <span class="badge-private">Private · HWID Access</span></p>
-          <h2 id="catalog-h">All 9 suite applications, clearly organized.</h2>
-        </div>
-        <p>Filter by role or inspect any program below. Every engine and tool installs exclusively through Engine Launcher.</p>
+        <h2>Tools</h2>
+        <p>Select any module for technical specifications, Beta channel details, and requirements.</p>
       </div>
 
-      <div class="catalog-bar" data-catalog-filter>
-        <div class="tabs" role="tablist" aria-label="Filter suite applications" style="margin-block-end:0; flex:1 1 auto;">
-          <button class="tab-btn" type="button" role="tab" aria-selected="true" tabindex="0" data-filter="all">All (9)</button>
-          <button class="tab-btn" type="button" role="tab" aria-selected="false" tabindex="-1" data-filter="engine">Rhythm Engines (5)</button>
-          <button class="tab-btn" type="button" role="tab" aria-selected="false" tabindex="-1" data-filter="tool">Audio &amp; Converters (3)</button>
-          <button class="tab-btn" type="button" role="tab" aria-selected="false" tabindex="-1" data-filter="hub">Core Hub (1)</button>
+      <div class="tool-group" id="engines">
+        <h3 class="tool-group-title">Engines</h3>
+        <div class="tool-grid">
+          <article class="tool-card">
+            <header class="tool-card-head">
+              <img class="tool-icon" src="assets/web/icons/bu.png" alt="" width="32" height="32" loading="lazy" decoding="async">
+              <div class="tool-card-title-wrap">
+                <h4><a class="card-link" href="bue.html">BeatUp</a></h4>
+                <span class="tool-ver tool-ver--beta">v2.0.0 Beta</span>
+              </div>
+            </header>
+            <p>6K rhythm engine with 4:3/16:9 modes, Multi-Window Studio, and Auditor.</p>
+            <span class="tool-more" aria-hidden="true">Details →</span>
+          </article>
+
+          <article class="tool-card">
+            <header class="tool-card-head">
+              <img class="tool-icon" src="assets/web/icons/otp.png" alt="" width="32" height="32" loading="lazy" decoding="async">
+              <div class="tool-card-title-wrap">
+                <h4><a class="card-link" href="onetwo-party.html">One-Two Party</a></h4>
+                <span class="tool-ver">v0.2.7.1</span>
+              </div>
+            </header>
+            <p>Turn-based call-and-response rhythm engine with integrated timeline editor.</p>
+            <span class="tool-more" aria-hidden="true">Details →</span>
+          </article>
+
+          <article class="tool-card">
+            <header class="tool-card-head">
+              <img class="tool-icon" src="assets/web/icons/ap.png" alt="" width="32" height="32" loading="lazy" decoding="async">
+              <div class="tool-card-title-wrap">
+                <h4><a class="card-link" href="aupiano.html">AuPiano</a></h4>
+                <span class="tool-ver">v1.0.5</span>
+              </div>
+            </header>
+            <p>1000 FPS 4K and 8K piano engine with live keyboard recording.</p>
+            <span class="tool-more" aria-hidden="true">Details →</span>
+          </article>
+
+          <article class="tool-card">
+            <header class="tool-card-head">
+              <img class="tool-icon" src="assets/web/icons/gt.png" alt="" width="32" height="32" loading="lazy" decoding="async">
+              <div class="tool-card-title-wrap">
+                <h4><a class="card-link" href="guitar-engine.html">Guitar</a></h4>
+                <span class="tool-ver">v0.1.5.1</span>
+              </div>
+            </header>
+            <p>3D guitar highway engine with timeline editor and dual-track audio.</p>
+            <span class="tool-more" aria-hidden="true">Details →</span>
+          </article>
+
+          <article class="tool-card">
+            <header class="tool-card-head">
+              <img class="tool-icon" src="assets/web/icons/se.png" alt="" width="32" height="32" loading="lazy" decoding="async">
+              <div class="tool-card-title-wrap">
+                <h4><a class="card-link" href="shooting-star.html">Shooting Star</a></h4>
+                <span class="tool-ver tool-ver--beta">v1.1.7b Beta</span>
+              </div>
+            </header>
+            <p>Rust + Tauri 2 XY chain workbench with Choreo-Brush and audit.</p>
+            <span class="tool-more" aria-hidden="true">Details →</span>
+          </article>
         </div>
-        <span class="catalog-count" data-catalog-count aria-live="polite">9 / 9</span>
       </div>
 
-      <div class="suite-groups">
-        <!-- GROUP 1: CORE HUB -->
-        <div class="suite-group" data-catalog-group="hub">
-          <div class="suite-group-head">
-            <h3>Core Hub <span class="badge">1 App</span></h3>
-            <span class="small">Single Online Installer entry point</span>
-          </div>
-          <div class="suite-launcher-feature" style="margin-block-end:0;" data-catalog-item data-category="hub">
-            <div>
-              <div style="display:flex; align-items:center; gap:14px; margin-block-end:14px;">
-                <span class="app-icon app-icon--lg"><img src="assets/web/icons/el.png" alt="" width="44" height="44"></span>
-                <div>
-                  <span class="suite-app-ver">v1.3.3</span>
-                  <h3 style="margin:5px 0 0;">Engine Launcher</h3>
-                </div>
+      <div class="tool-group" id="tools-list">
+        <h3 class="tool-group-title">Tools</h3>
+        <div class="tool-grid">
+          <article class="tool-card">
+            <header class="tool-card-head">
+              <img class="tool-icon" src="assets/web/icons/sl.png" alt="" width="32" height="32" loading="lazy" decoding="async">
+              <div class="tool-card-title-wrap">
+                <h4><a class="card-link" href="silencer.html">Silencer</a></h4>
+                <span class="tool-ver">v2.2.4</span>
               </div>
-              <p class="muted" style="max-inline-size:50ch;">Central WPF desktop hub managing HWID sign-in, per-tool access requests, encrypted <code>.enc</code> delivery, Theme Studio, and single sign-out across the suite.</p>
-              <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
-                <a class="btn btn-primary btn-sm" href="https://github.com/bishpop/enginelauncher-storage/releases/download/v1.0/EngineLauncher_Online_Setup.exe" target="_blank" rel="noopener">Download Online Setup (.exe)</a>
-                <a class="btn btn-sm" href="engine-launcher.html">Inspect Engine Launcher →</a>
+            </header>
+            <p>Audio prep tool for BPM detection, offset alignment, and loudness.</p>
+            <span class="tool-more" aria-hidden="true">Details →</span>
+          </article>
+
+          <article class="tool-card">
+            <header class="tool-card-head">
+              <img class="tool-icon" src="assets/web/icons/ac.png" alt="" width="32" height="32" loading="lazy" decoding="async">
+              <div class="tool-card-title-wrap">
+                <h4><a class="card-link" href="au-converter.html">Au Converter</a></h4>
+                <span class="tool-ver">v1.5.5</span>
               </div>
-            </div>
-            <div class="suite-launcher-stats">
-              <div class="suite-mini-stat"><b>8 Managed Apps</b><span>Encrypted .enc delivery</span></div>
-              <div class="suite-mini-stat"><b>HWID Auth Gate</b><span>Per-tool whitelist</span></div>
-              <div class="suite-mini-stat"><b>Suite SSO</b><span>Shared .bue_session</span></div>
-              <div class="suite-mini-stat"><b>Auto-Updater</b><span>Live versions.json sync</span></div>
-            </div>
-          </div>
+            </header>
+            <p>Five-mode chart converter and SLK-to-SSC revert utility.</p>
+            <span class="tool-more" aria-hidden="true">Details →</span>
+          </article>
+
+          <article class="tool-card">
+            <header class="tool-card-head">
+              <img class="tool-icon" src="assets/web/icons/bc.png" alt="" width="32" height="32" loading="lazy" decoding="async">
+              <div class="tool-card-title-wrap">
+                <h4><a class="card-link" href="ballroom-converter.html">Ballroom Converter</a></h4>
+                <span class="tool-ver">v2.0.0</span>
+              </div>
+            </header>
+            <p>Rust + Tauri 2 Ballroom SLK studio with integrated tempo DSP.</p>
+            <span class="tool-more" aria-hidden="true">Details →</span>
+          </article>
         </div>
+      </div>
 
-        <!-- GROUP 2: RHYTHM ENGINES -->
-        <div class="suite-group" data-catalog-group="engine">
-          <div class="suite-group-head">
-            <h3>Rhythm Engines <span class="badge">5 Apps</span></h3>
-            <span class="small">Native C++17 engines &amp; chart editors</span>
-          </div>
-          <div class="suite-app-grid">
-            <a class="suite-app-card" href="bue.html" data-catalog-item data-category="engine">
-              <span class="app-icon"><img src="assets/web/icons/bu.png" alt="" width="34" height="34"></span>
-              <div class="suite-app-body">
-                <div class="suite-app-top">
-                  <span class="suite-app-name">BeatUp Engine</span>
-                  <span class="suite-app-ver">v1.5.1</span>
-                </div>
-                <p class="suite-app-desc">6K D3D11 Flip Model engine, Split View chart editor, Auditor Mode CSV diffing, and Charting Guide PDF.</p>
-                <div class="suite-app-meta"><span>6K · C++17 / D3D11</span><span class="suite-app-arrow" aria-hidden="true">→</span></div>
+      <div class="tool-group" id="launcher">
+        <h3 class="tool-group-title">Launcher</h3>
+        <div class="tool-grid">
+          <article class="tool-card">
+            <header class="tool-card-head">
+              <img class="tool-icon" src="assets/web/icons/el.png" alt="" width="32" height="32" loading="lazy" decoding="async">
+              <div class="tool-card-title-wrap">
+                <h4><a class="card-link" href="engine-launcher.html">Engine Launcher</a></h4>
+                <span class="tool-ver">v1.4.1</span>
               </div>
-            </a>
-
-            <a class="suite-app-card" href="onetwo-party.html" data-catalog-item data-category="engine">
-              <span class="app-icon"><img src="assets/web/icons/otp.png" alt="" width="34" height="34"></span>
-              <div class="suite-app-body">
-                <div class="suite-app-top">
-                  <span class="suite-app-name">One-Two Party Engine</span>
-                  <span class="suite-app-ver">v0.2.3</span>
-                </div>
-                <p class="suite-app-desc">Turn-based call &amp; response rhythm engine with NPC Demo sync, GO!/YEAH! cues, and 1:1 SLK export.</p>
-                <div class="suite-app-meta"><span>1-2 Party · C++17</span><span class="suite-app-arrow" aria-hidden="true">→</span></div>
-              </div>
-            </a>
-
-            <a class="suite-app-card" href="aupiano.html" data-catalog-item data-category="engine">
-              <span class="app-icon"><img src="assets/web/icons/ap.png" alt="" width="34" height="34"></span>
-              <div class="suite-app-body">
-                <div class="suite-app-top">
-                  <span class="suite-app-name">AuPiano Engine</span>
-                  <span class="suite-app-ver">v1.0.1</span>
-                </div>
-                <p class="suite-app-desc">1000 FPS CleanUI 4K/8K piano engine with live keyboard recording, anti-jack shuffle, and 7-col SLK export.</p>
-                <div class="suite-app-meta"><span>4K / 8K Piano · C++17</span><span class="suite-app-arrow" aria-hidden="true">→</span></div>
-              </div>
-            </a>
-
-            <a class="suite-app-card" href="guitar-engine.html" data-catalog-item data-category="engine">
-              <span class="app-icon"><img src="assets/web/icons/gt.png" alt="" width="34" height="34"></span>
-              <div class="suite-app-body">
-                <div class="suite-app-top">
-                  <span class="suite-app-name">Guitar Engine</span>
-                  <span class="suite-app-ver">v0.1.1</span>
-                </div>
-                <p class="suite-app-desc">3D perspective highway with 192-tick editor, Strum &amp; Bend notes, FlameOut overdrive, and Dual-Track AutoPlay.</p>
-                <div class="suite-app-meta"><span>3D Guitar · C++17</span><span class="suite-app-arrow" aria-hidden="true">→</span></div>
-              </div>
-            </a>
-
-            <a class="suite-app-card" href="shooting-star.html" data-catalog-item data-category="engine">
-              <span class="app-icon"><img src="assets/web/icons/se.png" alt="" width="34" height="34"></span>
-              <div class="suite-app-body">
-                <div class="suite-app-top">
-                  <span class="suite-app-name">Shooting Star Studio</span>
-                  <span class="suite-app-ver">v0.6.0</span>
-                </div>
-                <p class="suite-app-desc">12-column L1/L2/Space/FX sequencer, 1024×768 XY stage patterns, <code>.star</code> project files, and 30-col SLK export.</p>
-                <div class="suite-app-meta"><span>XY Chains · C++17</span><span class="suite-app-arrow" aria-hidden="true">→</span></div>
-              </div>
-            </a>
-          </div>
-        </div>
-
-        <!-- GROUP 3: AUDIO & CONVERTERS -->
-        <div class="suite-group" data-catalog-group="tool">
-          <div class="suite-group-head">
-            <h3>Audio &amp; Chart Converters <span class="badge">3 Apps</span></h3>
-            <span class="small">Audio DSP &amp; format porting (Au Converter supersedes SanConverter)</span>
-          </div>
-          <div class="suite-app-grid">
-            <a class="suite-app-card" href="silencer.html" data-catalog-item data-category="tool">
-              <span class="app-icon"><img src="assets/web/icons/sl.png" alt="" width="34" height="34"></span>
-              <div class="suite-app-body">
-                <div class="suite-app-top">
-                  <span class="suite-app-name">Silencer</span>
-                  <span class="suite-app-ver">v2.2.1</span>
-                </div>
-                <p class="suite-app-desc">Non-causal C++17 BPM detection, Measure 0 offset calibration, −8.0 LUFS normalization, and Vorbis prep.</p>
-                <div class="suite-app-meta"><span>Audio DSP · C++17 / WPF</span><span class="suite-app-arrow" aria-hidden="true">→</span></div>
-              </div>
-            </a>
-
-            <a class="suite-app-card" href="au-converter.html" data-catalog-item data-category="tool">
-              <span class="app-icon"><img src="assets/web/icons/ac.png" alt="" width="34" height="34"></span>
-              <div class="suite-app-body">
-                <div class="suite-app-top">
-                  <span class="suite-app-name">Au Converter</span>
-                  <span class="suite-app-ver">v1.5.2</span>
-                </div>
-                <p class="suite-app-desc">Next-gen successor to SanConverter: converts <code>.SM/.SSC</code> to 5 modes plus lossless <code>.SLK → .SSC</code> revert.</p>
-                <div class="suite-app-meta"><span>5-Mode Porting · C# WPF</span><span class="suite-app-arrow" aria-hidden="true">→</span></div>
-              </div>
-            </a>
-
-            <a class="suite-app-card" href="ballroom-converter.html" data-catalog-item data-category="tool">
-              <span class="app-icon"><img src="assets/web/icons/bc.png" alt="" width="34" height="34"></span>
-              <div class="suite-app-body">
-                <div class="suite-app-top">
-                  <span class="suite-app-name">Ballroom Converter</span>
-                  <span class="suite-app-ver">v1.1.1</span>
-                </div>
-                <p class="suite-app-desc">Generates Audition Ballroom <code>_s.slk</code> choreography across 7 verified move pools with SLK inspection.</p>
-                <div class="suite-app-meta"><span>Ballroom SLK · C# WPF</span><span class="suite-app-arrow" aria-hidden="true">→</span></div>
-              </div>
-            </a>
-          </div>
+            </header>
+            <p>Rust + Tauri 2 hub for HWID sign-in, Beta channels, and updates.</p>
+            <span class="tool-more" aria-hidden="true">Details →</span>
+          </article>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 03 · OPEN CHARTING GUIDES & PDF MANUALS -->
-  <section class="section band" id="guides" aria-labelledby="guides-h">
+  <!-- 4. GUIDES -->
+  <section class="section" id="guides">
     <div class="container">
       <div class="section-head">
-        <div>
-          <p class="label"><b>03</b> · Open Documentation <span class="badge badge-open">Open to Read</span></p>
-          <h2 id="guides-h">Mode guides and PDF references.</h2>
-        </div>
-        <p>Step-by-step web charting guides for all six modes, paired with the illustrated BeatUp Charting Guide PDF and User Manual.</p>
+        <h2>Guides</h2>
+        <p>Open charting guides and PDF references.</p>
       </div>
 
-      <div class="docs-split">
-        <div class="guide-ledger" aria-label="Mode charting guides">
-          <a class="guide-row" href="guide-beatup.html">
-            <span class="guide-row-code">6K + SP</span>
-            <span>
-              <span class="guide-row-title">BeatUp Charting Guide</span>
-              <span class="guide-row-desc">BPM &amp; offset setup, 7·4·1 / 9·6·3 lane balance, Spacebar placement, Finish Moves, and jack limits.</span>
-            </span>
-            <span class="guide-row-go" aria-hidden="true">→</span>
+      <ul class="guide-list" role="list">
+        <li>
+          <a class="guide-link" href="guide-beatup.html">
+            <span class="guide-title">BeatUp Guide</span>
+            <span class="guide-meta"><span class="badge">6K</span><span class="guide-arrow" aria-hidden="true">→</span></span>
           </a>
+        </li>
+        <li>
+          <a class="guide-link" href="guide-shooting-star.html">
+            <span class="guide-title">Shooting Star Guide</span>
+            <span class="guide-meta"><span class="badge">XY</span><span class="guide-arrow" aria-hidden="true">→</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="guide-link" href="guide-onetwo-party.html">
+            <span class="guide-title">One-Two Party Guide</span>
+            <span class="guide-meta"><span class="badge">1-2</span><span class="guide-arrow" aria-hidden="true">→</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="guide-link" href="guide-guitar.html">
+            <span class="guide-title">Guitar Guide</span>
+            <span class="guide-meta"><span class="badge">4K/8K</span><span class="guide-arrow" aria-hidden="true">→</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="guide-link" href="guide-piano.html">
+            <span class="guide-title">Piano Guide</span>
+            <span class="guide-meta"><span class="badge">4K/8K</span><span class="guide-arrow" aria-hidden="true">→</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="guide-link" href="guide-ballroom.html">
+            <span class="guide-title">Ballroom Guide</span>
+            <span class="guide-meta"><span class="badge">7 Styles</span><span class="guide-arrow" aria-hidden="true">→</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="guide-link" href="charting-guide.html">
+            <span class="guide-title">BeatUp Charting Guide</span>
+            <span class="guide-meta"><span class="badge badge-accent">PDF · 30p</span><span class="guide-arrow" aria-hidden="true">→</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="guide-link" href="manual.html">
+            <span class="guide-title">BeatUp &amp; Silencer Manual</span>
+            <span class="guide-meta"><span class="badge badge-accent">PDF · 14p</span><span class="guide-arrow" aria-hidden="true">→</span></span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
 
-          <a class="guide-row" href="guide-shooting-star.html">
-            <span class="guide-row-code">v0.6 XY</span>
-            <span>
-              <span class="guide-row-title">Shooting Star Charter's Guide</span>
-              <span class="guide-row-desc">12-column sequencer (v0.6), L1/L2 &amp; Space chains, Start/End rules, Finish/Hidden/Auto FX, and 2D patterns.</span>
-            </span>
-            <span class="guide-row-go" aria-hidden="true">→</span>
-          </a>
-
-          <a class="guide-row" href="guide-onetwo-party.html">
-            <span class="guide-row-code">1-2 TURN</span>
-            <span>
-              <span class="guide-row-title">One-Two Party Charting Guide</span>
-              <span class="guide-row-desc">NPC Demo vs. Player Turn structure, Notes, Changes, Dance Breaks, and GO! / YEAH! cues.</span>
-            </span>
-            <span class="guide-row-go" aria-hidden="true">→</span>
-          </a>
-
-          <a class="guide-row" href="guide-guitar.html">
-            <span class="guide-row-code">4K / 8K</span>
-            <span>
-              <span class="guide-row-title">Guitar Mode Charting Guide</span>
-              <span class="guide-row-desc">Strum vs. No-Strum taps, Long holds, Spacebar Bend sustains, and FlameOut overdrive sections.</span>
-            </span>
-            <span class="guide-row-go" aria-hidden="true">→</span>
-          </a>
-
-          <a class="guide-row" href="guide-piano.html">
-            <span class="guide-row-code">4K / 8K</span>
-            <span>
-              <span class="guide-row-title">Piano Mode Charting Guide</span>
-              <span class="guide-row-desc">A S D F · J K L ; melody ergonomics, clean hold notes, section markers, and comfortable chords.</span>
-            </span>
-            <span class="guide-row-go" aria-hidden="true">→</span>
-          </a>
-
-          <a class="guide-row" href="guide-ballroom.html">
-            <span class="guide-row-code">7 STYLES</span>
-            <span>
-              <span class="guide-row-title">Ballroom Mode Charting Guide</span>
-              <span class="guide-row-desc">Intro measures, 2-measure step pacing across Salsa, Cha Cha Cha, Jive, Rumba, Samba, Paso Doble, and Finale.</span>
-            </span>
-            <span class="guide-row-go" aria-hidden="true">→</span>
-          </a>
+  <!-- 5. ACCESS -->
+  <section class="section" id="access">
+    <div class="container">
+      <div class="access-box">
+        <div>
+          <h2>Private Access</h2>
+          <p>All modules are private. Installed via Engine Launcher, unlocked by HWID.</p>
         </div>
-
-        <aside class="manuals-stack" aria-label="PDF reference guides">
-          <div class="manual-card" style="cursor:default;">
-            <img src="assets/doc-charting-guide/guide001.webp" alt="Cover of the BeatUp Charting Guide PDF" width="1920" height="1080" loading="lazy" decoding="async">
-            <div>
-              <span class="badge badge-open">BeatUp · 30p PDF</span>
-              <h3>BeatUp Charting Guide (PDF)</h3>
-              <p>Complete illustrated BeatUp guide from Silencer audio prep to audited chart.</p>
-              <div style="display:flex; flex-wrap:wrap; gap:8px; margin-block-start:10px;">
-                <a class="btn btn-primary btn-sm" href="charting-guide.html">Read Viewer</a>
-                <a class="btn btn-sm" href="assets/Charting Guide.pdf" target="_blank" rel="noopener">Open PDF</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="manual-card" style="cursor:default;">
-            <img src="assets/doc-manual/manual001.webp" alt="Cover of the BeatUp Engine and Silencer User Manual" width="1224" height="1584" loading="lazy" decoding="async">
-            <div>
-              <span class="badge badge-open">Manual · 14p PDF</span>
-              <h3>BeatUp + Silencer Manual</h3>
-              <p>Editor controls, options, gameplay rules, timing, and troubleshooting reference.</p>
-              <div style="display:flex; flex-wrap:wrap; gap:8px; margin-block-start:10px;">
-                <a class="btn btn-primary btn-sm" href="manual.html">Read Viewer</a>
-                <a class="btn btn-sm" href="assets/manual.pdf" target="_blank" rel="noopener">Open PDF</a>
-              </div>
-            </div>
-          </div>
-        </aside>
+        <a class="btn btn-primary" href="https://github.com/bishpop/enginelauncher-storage/releases/download/v1.0/EngineLauncher_Online_Setup.exe" target="_blank" rel="noopener">Download Online Installer</a>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="footer">
-  <div class="container">
-    <div class="footer-top">
-      <div class="footer-brand-wrap">
-        <a class="brand" href="index.html">
-          <img src="assets/web/icons/el.png" alt="" width="26" height="26">
-          <span>Home</span>
-        </a>
-        <p>Private desktop rhythm-game suite for Windows.</p>
-      </div>
-      <ul class="footer-nav" aria-label="Footer navigation">
-        <li><a href="launchers.html">Suite Hub</a></li>
-        <li><a href="engine-launcher.html">Engine Launcher</a></li>
-        <li><a href="bue.html">BeatUp Engine</a></li>
-        <li><a href="index.html#guides">Guides</a></li>
-        <li><a href="https://github.com/bishpop" target="_blank" rel="noopener">GitHub</a></li>
-      </ul>
-    </div>
-    <div class="footer-base">
-      <span>© 2026 Engine Launcher Suite · All modules private.</span>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>© 2026 Engine Launcher</span>
+    <div class="footer-links">
+      <a href="https://github.com/bishpop" target="_blank" rel="noopener">GitHub</a>
       <a href="#top">Back to top ↑</a>
     </div>
   </div>
 </footer>
 
-<script src="js/site.js" defer></script>
+<script src="js/app.js" defer></script>
 <script src="js/i18n.js" defer></script>
 </body>
 </html>

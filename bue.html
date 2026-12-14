@@ -4,649 +4,215 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<script>
-try {
-  var s = localStorage.getItem('color-scheme');
-  if (s === 'light' || s === 'dark') {
-    document.querySelector('meta[name="color-scheme"]').content = s;
-  }
-} catch (e) {}
-</script>
-<meta name="theme-color" content="#09090f">
-<title>BeatUp Engine v1.5.1 — Private Build — Engine Launcher Suite</title>
-<meta name="description" content="BeatUp Engine v1.5.1: private Windows rhythm-game engine with Direct3D 11 Flip Model rendering, integrated chart editor, patcher, Auditor Mode, and BeatUp Charting Guide PDF.">
+<title>BeatUp v2.0.0 Beta — Engine Launcher</title>
+<meta name="description" content="BeatUp v2.0.0 Beta (Stable v1.7.3): 6-key rhythm engine with symmetric 4:3/16:9 playfield, locked 1000 FPS Multi-Window Studio, 8 embedded asset packs, multi-frame GIFs, and Auditor Mode.">
 <link rel="canonical" href="https://web.beatupengine.workers.dev/bue">
 <link rel="icon" type="image/png" href="assets/web/icons/el.png">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Engine Launcher Suite">
-<meta property="og:title" content="BeatUp Engine v1.5.1 — Private Build — Engine Launcher Suite">
-<meta property="og:description" content="BeatUp Engine v1.5.1: private Windows rhythm-game engine with Direct3D 11 Flip Model rendering, integrated chart editor, and Auditor Mode.">
-<meta property="og:url" content="https://web.beatupengine.workers.dev/bue">
+<meta property="og:site_name" content="Engine Launcher">
+<meta property="og:title" content="BeatUp v2.0.0 Beta — Engine Launcher">
+<meta property="og:description" content="6K rhythm engine with symmetric 4:3/16:9 display modes, native Multi-Window Studio at 1000 FPS, 8 asset packs, and Auditor Mode.">
 <meta property="og:image" content="https://web.beatupengine.workers.dev/assets/web/og-bue.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="BeatUp Engine v1.5.1 — Private Build — Engine Launcher Suite">
-<meta name="twitter:description" content="BeatUp Engine v1.5.1: private Windows rhythm-game engine with Direct3D 11 Flip Model rendering, integrated chart editor, and Auditor Mode.">
-<meta name="twitter:image" content="https://web.beatupengine.workers.dev/assets/web/og-bue.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="css/site.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"BeatUp Engine","applicationCategory":"GameApplication","operatingSystem":"Windows 10, Windows 11 (64-bit)","softwareVersion":"1.5.1","url":"https://web.beatupengine.workers.dev/bue","description":"Private rhythm-game engine with chart editor, patcher, and Auditor Mode for BeatUp charts.","author":{"@type":"Person","name":"bishpop","url":"https://github.com/bishpop"}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="style.css">
 </head>
-<body class="page-bue">
-<a class="skip" href="#main">Skip to content</a>
+<body id="top">
+<a class="skip-link visually-hidden" href="#main-heading">Skip to content</a>
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="index.html">
-      <img src="assets/web/icons/el.png" alt="" width="28" height="28">
-      <span data-nav-en="Home" data-nav-zh="首页">Home</span>
+    <a class="brand" href="/">
+      <img src="assets/web/icons/el.png" alt="" width="24" height="24">
+      <span data-en="Home" data-zh="首页">Home</span>
     </a>
 
     <nav class="site-nav" aria-label="Primary">
-      <ul class="nav-links" id="site-menu" popover="auto">
-        <li class="nav-dropdown">
-          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="nav-engines-menu" popovertarget="nav-engines-menu" data-nav-en="Engines" data-nav-zh="引擎">Engines</button>
-          <div class="nav-popover" id="nav-engines-menu">
-            <p class="nav-popover-heading" data-nav-en="Rhythm Engines (5)" data-nav-zh="节奏引擎 (5)">Rhythm Engines (5)</p>
-            <a class="nav-item" href="bue.html" aria-current="page">
-              <span class="app-icon app-icon--sm"><img src="assets/web/icons/bu.png" alt="" width="28" height="28"></span>
-              <span class="nav-item-text">
-                <span class="nav-item-title">BeatUp Engine <span class="nav-item-ver">v1.5.1</span></span>
-                <span class="nav-item-sub" data-nav-en="6K D3D11 engine, chart editor &amp; Auditor" data-nav-zh="6K D3D11 引擎、编辑器与审核模式">6K D3D11 engine, chart editor &amp; Auditor</span>
-              </span>
-            </a>
-            <a class="nav-item" href="onetwo-party.html">
-              <span class="app-icon app-icon--sm"><img src="assets/web/icons/otp.png" alt="" width="28" height="28"></span>
-              <span class="nav-item-text">
-                <span class="nav-item-title">One-Two Party Engine <span class="nav-item-ver">v0.2.3</span></span>
-                <span class="nav-item-sub" data-nav-en="Turn-based call &amp; response rhythm engine" data-nav-zh="回合制一二派对节奏引擎">Turn-based call &amp; response rhythm engine</span>
-              </span>
-            </a>
-            <a class="nav-item" href="aupiano.html">
-              <span class="app-icon app-icon--sm"><img src="assets/web/icons/ap.png" alt="" width="28" height="28"></span>
-              <span class="nav-item-text">
-                <span class="nav-item-title">AuPiano Engine <span class="nav-item-ver">v1.0.1</span></span>
-                <span class="nav-item-sub" data-nav-en="4K / 8K piano mode &amp; live editor" data-nav-zh="4K / 8K 钢琴模式与实时编辑器">4K / 8K piano mode &amp; live editor</span>
-              </span>
-            </a>
-            <a class="nav-item" href="guitar-engine.html">
-              <span class="app-icon app-icon--sm"><img src="assets/web/icons/gt.png" alt="" width="28" height="28"></span>
-              <span class="nav-item-text">
-                <span class="nav-item-title">Guitar Engine <span class="nav-item-ver">v0.1.1</span></span>
-                <span class="nav-item-sub" data-nav-en="3D perspective highway &amp; FlameOut" data-nav-zh="3D 透视音轨与爆燃仪表">3D perspective highway &amp; FlameOut</span>
-              </span>
-            </a>
-            <a class="nav-item" href="shooting-star.html">
-              <span class="app-icon app-icon--sm"><img src="assets/web/icons/se.png" alt="" width="28" height="28"></span>
-              <span class="nav-item-text">
-                <span class="nav-item-title">Shooting Star Studio <span class="nav-item-ver">v0.6.0</span></span>
-                <span class="nav-item-sub" data-nav-en="12-col sequencer &amp; _star.slk XY workbench" data-nav-zh="12 列音序器与 _star.slk 自由坐标工作台">12-col sequencer &amp; _star.slk XY workbench</span>
-              </span>
-            </a>
+      <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+        <span data-en="Menu" data-zh="菜单">Menu</span>
+      </button>
+
+      <ul class="site-menu" id="site-menu" popover="auto">
+        <li><a href="/#engines" data-en="Engines" data-zh="引擎">Engines</a></li>
+        <li><a href="/#tools-list" data-en="Tools" data-zh="工具">Tools</a></li>
+        <li><a href="engine-launcher.html" data-en="Launcher" data-zh="启动器">Launcher</a></li>
+        <li><a href="/#guides" data-en="Guides" data-zh="指南">Guides</a></li>
+        <li><a href="manual.html" data-en="Docs" data-zh="文档">Docs</a></li>
+        <li><a href="/#access" data-en="Access" data-zh="访问">Access</a></li>
+        <li class="nav-sep" aria-hidden="true"></li>
+        <li>
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+            <span class="lang-divider" aria-hidden="true">|</span>
+            <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false" lang="zh-Hans">中文</button>
           </div>
         </li>
-
-        <li class="nav-dropdown">
-          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="nav-tools-menu" popovertarget="nav-tools-menu" data-nav-en="Tools" data-nav-zh="工具">Tools</button>
-          <div class="nav-popover" id="nav-tools-menu">
-            <p class="nav-popover-heading" data-nav-en="Hub &amp; Production Tools (4)" data-nav-zh="启动器与工具 (4)">Hub &amp; Production Tools (4)</p>
-            <a class="nav-item" href="engine-launcher.html">
-              <span class="app-icon app-icon--sm"><img src="assets/web/icons/el.png" alt="" width="28" height="28"></span>
-              <span class="nav-item-text">
-                <span class="nav-item-title">Engine Launcher <span class="nav-item-ver">v1.3.3</span></span>
-                <span class="nav-item-sub" data-nav-en="Online Setup, HWID auth &amp; suite hub" data-nav-zh="在线安装、HWID 认证与套件中心">Online Setup, HWID auth &amp; suite hub</span>
-              </span>
-            </a>
-            <a class="nav-item" href="silencer.html">
-              <span class="app-icon app-icon--sm"><img src="assets/web/icons/sl.png" alt="" width="28" height="28"></span>
-              <span class="nav-item-text">
-                <span class="nav-item-title">Silencer <span class="nav-item-ver">v2.2.1</span></span>
-                <span class="nav-item-sub" data-nav-en="Audio, BPM, offset &amp; LUFS prep tool" data-nav-zh="音频、BPM、偏移与 LUFS 准备工具">Audio, BPM, offset &amp; LUFS prep tool</span>
-              </span>
-            </a>
-            <a class="nav-item" href="au-converter.html">
-              <span class="app-icon app-icon--sm"><img src="assets/web/icons/ac.png" alt="" width="28" height="28"></span>
-              <span class="nav-item-text">
-                <span class="nav-item-title">Au Converter <span class="nav-item-ver">v1.5.2</span></span>
-                <span class="nav-item-sub" data-nav-en="5-mode chart porting (successor to SanConverter)" data-nav-zh="五模式谱面转换（SanConverter 升级版）">5-mode chart porting (successor to SanConverter)</span>
-              </span>
-            </a>
-            <a class="nav-item" href="ballroom-converter.html">
-              <span class="app-icon app-icon--sm"><img src="assets/web/icons/bc.png" alt="" width="28" height="28"></span>
-              <span class="nav-item-text">
-                <span class="nav-item-title">Ballroom Converter <span class="nav-item-ver">v1.1.1</span></span>
-                <span class="nav-item-sub" data-nav-en="SanBallroom choreography .slk builder" data-nav-zh="SanBallroom 舞厅编舞生成器">SanBallroom choreography .slk builder</span>
-              </span>
-            </a>
-            <div class="nav-popover-footer">
-              <span class="small" data-nav-en="All modules private" data-nav-zh="全部模块私有">All modules private</span>
-              <a class="btn btn-sm" href="launchers.html" data-nav-en="Suite Hub →" data-nav-zh="套件总览 →">Suite Hub →</a>
-            </div>
-          </div>
-        </li>
-
-        <li class="nav-dropdown">
-          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="nav-guides-menu" popovertarget="nav-guides-menu" data-nav-en="Guides" data-nav-zh="制谱指南">Guides</button>
-          <div class="nav-popover" id="nav-guides-menu">
-            <p class="nav-popover-heading" data-nav-en="Mode Charting Guides" data-nav-zh="各模式制谱指南">Mode Charting Guides</p>
-            <a class="nav-item-simple" href="guide-beatup.html"><span>BeatUp Guide</span><span class="small">6K</span></a>
-            <a class="nav-item-simple" href="guide-shooting-star.html"><span>Shooting Star Guide</span><span class="small">v0.6</span></a>
-            <a class="nav-item-simple" href="guide-onetwo-party.html"><span>One-Two Party Guide</span><span class="small">1-2</span></a>
-            <a class="nav-item-simple" href="guide-guitar.html"><span>Guitar Guide</span><span class="small">4K/8K</span></a>
-            <a class="nav-item-simple" href="guide-piano.html"><span>Piano Guide</span><span class="small">4K/8K</span></a>
-            <a class="nav-item-simple" href="guide-ballroom.html"><span>Ballroom Guide</span><span class="small">7 Styles</span></a>
-            <div class="nav-popover-footer">
-              <a class="nav-item-simple" href="charting-guide.html"><span data-nav-en="BeatUp Charting PDF" data-nav-zh="BeatUp 制谱 PDF">BeatUp Charting PDF</span><span class="small">PDF</span></a>
-              <a class="nav-item-simple" href="manual.html"><span data-nav-en="User Manual" data-nav-zh="使用手册">User Manual</span><span class="small">PDF</span></a>
-            </div>
-          </div>
+        <li>
+          <a class="github-link" href="https://github.com/bishpop" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+            <span class="github-label">GitHub</span>
+          </a>
         </li>
       </ul>
-
-      <div class="nav-utilities">
-        <button class="nav-util-btn" type="button" popovertarget="nav-jump-menu" aria-expanded="false" aria-controls="nav-jump-menu" data-nav-en="Sections" data-nav-zh="本页">Sections</button>
-        <div class="util-popover" id="nav-jump-menu" popover="auto">
-          <p class="nav-popover-heading" data-nav-en="On this page" data-nav-zh="本页目录">On this page</p>
-          <a class="nav-item-simple" href="#top"><span>Overview</span><span class="small">00</span></a>
-          <a class="nav-item-simple" href="#tour"><span>Chart Editor</span><span class="small">01</span></a>
-          <a class="nav-item-simple" href="#gameplay"><span>Play &amp; Patch</span><span class="small">02</span></a>
-          <a class="nav-item-simple" href="#auditor"><span>Auditor Mode</span><span class="small">03</span></a>
-          <a class="nav-item-simple" href="#features"><span>Features</span><span class="small">04</span></a>
-          <a class="nav-item-simple" href="#video"><span>Video Walkthrough</span><span class="small">05</span></a>
-          <a class="nav-item-simple" href="#docs"><span>Charting Guide PDF</span><span class="small">06</span></a>
-          <a class="nav-item-simple" href="#releases"><span>Changelog</span><span class="small">07</span></a>
-          <a class="nav-item-simple" href="#access"><span>Private Access</span><span class="small">08</span></a>
-          <a class="nav-item-simple" href="#community"><span>Credits</span><span class="small">09</span></a>
-        </div>
-
-        <button class="nav-util-btn" type="button" popovertarget="lang-popover" aria-expanded="false" aria-controls="lang-popover" aria-label="Choose language">
-          <span class="lang-code">EN</span>
-        </button>
-        <div class="util-popover" id="lang-popover" popover="auto" role="group" aria-label="Language">
-          <button class="lang-btn is-active" type="button" data-lang="en" aria-pressed="true"><span class="lang-option-name" data-en="English" data-zh="English">English</span><span class="lang-check" aria-hidden="true">✓</span></button>
-          <button class="lang-btn" type="button" data-lang="zh" aria-pressed="false"><span class="lang-option-name" data-en="简体中文" data-zh="简体中文">简体中文</span><span class="lang-check" aria-hidden="true">✓</span></button>
-        </div>
-
-        <button class="nav-util-btn theme-toggle" id="themeToggle" type="button" aria-label="Toggle color scheme">
-          <span class="theme-icon-dark" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
-          <span class="theme-icon-light" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg></span>
-        </button>
-
-        <a class="nav-util-btn" href="https://github.com/bishpop" target="_blank" rel="noopener" aria-label="GitHub">
-          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-        </a>
-
-        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu" aria-label="Menu">
-          <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
-          <span>Menu</span>
-        </button>
-      </div>
     </nav>
   </div>
-  <div class="scroll-bar" aria-hidden="true"></div>
 </header>
 
 <main id="main">
-<section class="hero" id="top">
-  <div class="container hero-grid">
-    <div>
-      <div style="display:flex; align-items:center; gap:12px; margin-block-end:14px;">
-        <span class="app-icon app-icon--lg"><img src="assets/web/icons/bu.png" alt="" width="44" height="44"></span>
-        <p class="label" style="margin:0;">BeatUp Engine · <span class="badge-private">Private Build · v1.5.1</span></p>
-      </div>
-      <h1>Chart, play and verify BeatUp charts.</h1>
-      <p class="lead">A private Windows rhythm-game engine with a single-timebase chart editor, Direct3D 11 Flip Model renderer, patcher, and Auditor Mode. Maintained strictly inside Engine Launcher — no public downloads exist.</p>
-      <div class="hero-actions">
-        <button type="button" class="btn-restricted" disabled aria-disabled="true">
-          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" width="14" height="14"><path fill-rule="evenodd" d="M4 4v2h-.5A1.5 1.5 0 0 0 2 7.5v6A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5v-6A1.5 1.5 0 0 0 12.5 6H12V4a4 4 0 1 0-8 0zm6.5 2V4a2.5 2.5 0 0 0-5 0v2h5zM8 9a1 1 0 0 1 1 1v1.5a1 1 0 1 1-2 0V10a1 1 0 0 1 1-1z"/></svg>
-          Private · No Public Download
-        </button>
-        <a class="btn btn-primary" href="#docs">BeatUp Charting Guide (PDF)</a>
-        <a class="btn" href="#tour">Inspect Editor &amp; Auditor</a>
-      </div>
-    </div>
-    <div class="hero-stage">
-      <div class="studio-monitor">
-        <div class="studio-monitor-bar">
-          <span class="studio-monitor-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <b>BeatUpEngine.exe · v1.5.1</b>
-          <span>D3D11 FLIP</span>
-        </div>
-        <figure class="studio-monitor-media">
-          <img src="assets/web/editor.webp" alt="The BeatUp Engine chart editor: waveform and lane grid on the left, the running game view on the right" width="1024" height="736" decoding="async" fetchpriority="high">
-        </figure>
-      </div>
-    </div>
-  </div>
-  <div class="container">
-    <dl class="facts">
-      <div class="fact"><dt>Platform</dt><dd>Windows 10 / 11 (x64)</dd></div>
-      <div class="fact"><dt>Built with</dt><dd>C++17 · SDL2 · Direct3D 11</dd></div>
-      <div class="fact"><dt>Distribution</dt><dd>Engine Launcher (.enc)</dd></div>
-      <div class="fact"><dt>Access Policy</dt><dd>Private · HWID Locked</dd></div>
-    </dl>
-  </div>
-</section>
+  <div class="container doc-shell">
+    <article class="doc-article">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/#engines">Engines</a>
+        <span aria-hidden="true">/</span>
+        <span>BeatUp</span>
+      </nav>
 
-<!-- 01 · EDITOR TOUR -->
-<section class="scene" id="tour" data-diashow aria-labelledby="scene-editor">
-  <div class="scene-grid">
-    <div class="scene-copy">
-      <p class="label"><b>01</b> · Chart editor</p>
-      <h2 id="scene-editor">Edit against the running game.</h2>
-      <p>Editor and game share one time base, so a note you place is judged exactly as it will be played.</p>
-      <ol class="steps" role="tablist" aria-label="Editor Features">
-        <li class="step is-on" role="tab" tabindex="0" aria-selected="true" data-focus="e0">
-          <h3>Waveform and lane grid</h3>
-          <p>A waveform strip next to the eight columns 7 · 4 · 1 · 9 · 6 · 3 · Space · Finish, with snap grid, beat and MADI markers.</p>
-        </li>
-        <li class="step" role="tab" tabindex="-1" aria-selected="false" data-focus="e1">
-          <h3>Transport and readout</h3>
-          <p>Play, pause and seek. BPM, beat, MADI, combo and maximum score update while you work.</p>
-        </li>
-        <li class="step" role="tab" tabindex="-1" aria-selected="false" data-focus="e2">
-          <h3>Live game view</h3>
-          <p>The chart runs in the real game view with judgments, score and receptors. Split View keeps editor and game side by side.</p>
-        </li>
-      </ol>
-      <div class="diashow-controls">
-        <button type="button" class="diashow-btn diashow-prev" aria-label="Previous step" disabled>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><polyline points="15 18 9 12 15 6"/></svg>
-          <span>Previous</span>
-        </button>
-        <div class="diashow-indicator" aria-live="polite">
-          <span class="diashow-current">1</span> / <span class="diashow-total">3</span>
+      <header class="doc-hero">
+        <div class="doc-title-row">
+          <img class="doc-icon" src="assets/web/icons/bu.png" alt="" width="48" height="48">
+          <h1 id="main-heading" tabindex="-1">BeatUp</h1>
         </div>
-        <button type="button" class="diashow-btn diashow-next" aria-label="Next step">
-          <span>Next</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><polyline points="9 18 15 12 9 6"/></svg>
-        </button>
-        <div class="diashow-dots" role="tablist" aria-label="Step selection">
-          <button type="button" class="diashow-dot is-on" role="tab" aria-label="Step 1" aria-selected="true"></button>
-          <button type="button" class="diashow-dot" role="tab" aria-label="Step 2" aria-selected="false"></button>
-          <button type="button" class="diashow-dot" role="tab" aria-label="Step 3" aria-selected="false"></button>
+        <div class="doc-badges">
+          <span class="badge">Private</span>
+          <span class="badge badge-accent">Beta v2.0.0</span>
+          <span class="badge">Stable v1.7.3</span>
         </div>
-      </div>
-    </div>
-    <div class="scene-stage">
-      <figure class="frame">
-        <img src="assets/web/editor.webp" alt="The BeatUp Engine chart editor with waveform, lane grid and live game view" width="1024" height="736" decoding="async" loading="lazy">
-        <span class="focus is-on" data-id="e0" style="--x:0;--y:4;--w:31.3;--h:96"></span>
-        <span class="focus" data-id="e1" style="--x:32.3;--y:5;--w:28;--h:15"></span>
-        <span class="focus" data-id="e2" style="--x:31.3;--y:5;--w:68.7;--h:95"></span>
+        <p class="doc-summary">6K rhythm engine with 4:3/16:9 modes, Multi-Window Studio, and Auditor.</p>
+      </header>
+
+      <figure class="doc-media">
+        <img src="assets/web/editor.webp" alt="BeatUp chart editor showing the waveform strip, 8-column lane grid, and live gameplay split view" width="1024" height="736" fetchpriority="high" decoding="async">
+        <figcaption>Split View in BeatUp: waveform strip, 8-column grid (7·4·1·9·6·3·Space·Finish), and live gameplay preview.</figcaption>
       </figure>
-      <p class="caption">Screenshot from a v1.0.x build.</p>
-    </div>
+
+      <section class="doc-section" id="what-it-does" tabindex="-1">
+        <h2>What it does</h2>
+        <p>BeatUp combines a locked 1000 FPS 6-key rhythm engine, a Split View chart editor, and Auditor Mode on a unified visual-and-judgment clock. In the v2.0.0 Beta channel, it adds symmetric <code>4:3</code>/<code>16:9</code> display modes, native Windows 11 Multi-Window pop-outs without frame freezes, and a minimalist floating Score Dock. Projects bundle audio, timing, and notes into <code>.bu</code> files and export client-ready <code>.slk</code> charts.</p>
+      </section>
+
+      <section class="doc-section" id="features" tabindex="-1">
+        <h2>Features</h2>
+        <ul class="feature-list">
+          <li><strong>Symmetric playfield &amp; pixel timing (v2.0.0 Beta)</strong> — rebuilt receptor symmetry, unified visual+judgment clock (<code>offset 0.7</code> neutral), calibrated pixel hit windows, frozen hit feedback, 2-pass bursts, and sealed right-edge lane cover.</li>
+          <li><strong>Dual <code>4:3</code> &amp; <code>16:9</code> display modes (v2.0.0 Beta)</strong> — switch between Classic <code>1024×768</code>, Widescreen <code>1366×768</code>, custom <code>W×H</code> resolutions, and non-topmost <code>F11</code> 16:9 fullscreen with native <code>299×256</code> black bars.</li>
+          <li><strong>Native Multi-Window Studio at 1000 FPS</strong> — Options, Theme Studio, Chart Assistant, Analytics, Health Validator, and Auditor open as native Win11 pop-out windows with zero-freeze non-modal dragging and 1-click docking.</li>
+          <li><strong>8 embedded asset packs &amp; multi-frame GIFs</strong> — includes Hanami Dusk, Cherry Blossom, Aurora, Ember, Lavender, and more with mix-and-match overrides, native WIC GIF support, 5 GPU-cached 1000 FPS animations, and Minimalist Floating Score Dock.</li>
+          <li><strong>Pro charting toolkit &amp; Auditor Mode</strong> — Command Palette (<code>Ctrl+K</code>), A–B Practice Loop (<code>[ / ] / \</code>), Chart Analytics (<code>Ctrl+Shift+A</code>), Quick-Bookmarks (<code>Ctrl+1..9</code>), side-by-side Auditor diffing, and CSV audit logs.</li>
+          <li><strong>Engine Launcher Beta channel &amp; AutoChart</strong> — switch seamlessly between Stable (<code>v1.7.3</code>) and Beta (<code>v2.0.0</code>) inside Engine Launcher, paired with BeatUp AutoChart (<code>v1.0.1</code>) and Silencer integration.</li>
+        </ul>
+      </section>
+
+      <section class="doc-section" id="workflow" tabindex="-1">
+        <h2>In the workflow</h2>
+        <ol class="stage-strip" role="list">
+          <li class="stage-chip">01 Prep</li>
+          <li class="stage-chip">02 Port</li>
+          <li class="stage-chip is-current">03 Chart &amp; Play</li>
+          <li class="stage-chip">04 Hub</li>
+        </ol>
+        <p>Prepare audio in Silencer or convert StepMania charts in Au Converter, then edit, audit, and playtest in BeatUp (Stable or Beta via Engine Launcher).</p>
+        <div class="neighbor-links">
+          <a class="neighbor-link" href="silencer.html">← Silencer</a>
+          <a class="neighbor-link" href="au-converter.html">← Au Converter</a>
+          <a class="neighbor-link" href="engine-launcher.html">Engine Launcher →</a>
+        </div>
+      </section>
+
+      <section class="doc-section" id="access" tabindex="-1">
+        <h2>Requirements &amp; access</h2>
+        <dl class="spec-dl">
+          <div class="spec-row"><dt>Platform</dt><dd>Windows 10 / 11 (x64)</dd></div>
+          <div class="spec-row"><dt>Stack</dt><dd>C++17 / CMake · SDL2 · Dear ImGui · Win11 DWM Multi-Window</dd></div>
+          <div class="spec-row"><dt>Channels</dt><dd>Stable <code>v1.7.3</code> (<code>BeatUpEngine.enc</code>) · Beta <code>v2.0.0</code> (<code>buenginebeta.enc</code>)</dd></div>
+          <div class="spec-row"><dt>Access</dt><dd>Private · Approved HWID required</dd></div>
+          <div class="spec-row"><dt>Installation</dt><dd>Delivered via <a href="engine-launcher.html">Engine Launcher</a></dd></div>
+        </dl>
+        <div class="doc-actions">
+          <a class="btn btn-primary" href="https://github.com/bishpop/enginelauncher-storage/releases/download/v1.0/EngineLauncher_Online_Setup.exe" target="_blank" rel="noopener">Download Engine Launcher</a>
+        </div>
+      </section>
+
+      <section class="doc-section" id="reading" tabindex="-1">
+        <h2>Further reading</h2>
+        <ul class="reading-list" role="list">
+          <li>
+            <a class="guide-link" href="guide-beatup.html">
+              <span class="guide-title">BeatUp Guide</span>
+              <span class="guide-meta"><span class="badge">6K</span><span class="guide-arrow" aria-hidden="true">→</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="guide-link" href="charting-guide.html">
+              <span class="guide-title">BeatUp Charting Guide</span>
+              <span class="guide-meta"><span class="badge badge-accent">PDF · 30p</span><span class="guide-arrow" aria-hidden="true">→</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="guide-link" href="manual.html">
+              <span class="guide-title">BeatUp &amp; Silencer Manual</span>
+              <span class="guide-meta"><span class="badge badge-accent">PDF · 14p</span><span class="guide-arrow" aria-hidden="true">→</span></span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="doc-section" id="changelog" tabindex="-1">
+        <h2>Changelog</h2>
+        <ul class="changelog-list" role="list">
+          <li class="changelog-item">
+            <span class="changelog-ver">v2.0.0 β</span>
+            <span class="changelog-note">Symmetric playfield &amp; unified visual+judgment clock, sealed right-edge lane clipping, dual <code>4:3</code>/<code>16:9</code> &amp; custom resolutions, non-topmost <code>F11</code> fullscreen, fluid-scaling Main Menu, and Minimalist Floating Score Dock.</span>
+          </li>
+          <li class="changelog-item">
+            <span class="changelog-ver">v1.8.2 β</span>
+            <span class="changelog-note">4 new embedded asset packs (Cherry Blossom, Aurora, Ember, Lavender — 8 packs total), 2 new GPU-cached 1000 FPS animations, mix-and-match overrides, and zero-freeze non-modal Win11 Multi-Window Studio.</span>
+          </li>
+          <li class="changelog-item">
+            <span class="changelog-ver">v1.7.3</span>
+            <span class="changelog-note">Stable release: locked 1000 FPS across all modes &amp; Auditor (WASAPI stall eliminated), Hanami Dusk 154-sprite pack, native multi-frame GIF support, Command Palette (<code>Ctrl+K</code>), A–B Loop, and Chart Analytics.</span>
+          </li>
+        </ul>
+      </section>
+
+      <nav class="doc-pager" aria-label="Tool navigation">
+        <a class="pager-link" href="engine-launcher.html">
+          <span class="pager-label">← Previous</span>
+          <span class="pager-title">Engine Launcher</span>
+        </a>
+        <a class="pager-link pager-link--next" href="onetwo-party.html">
+          <span class="pager-label">Next →</span>
+          <span class="pager-title">One-Two Party</span>
+        </a>
+      </nav>
+    </article>
+
+    <aside class="doc-toc" aria-label="On this page">
+      <p class="doc-toc-title">On this page</p>
+      <nav class="doc-toc-nav" aria-label="Page sections">
+        <a href="#what-it-does">What it does</a>
+        <a href="#features">Features</a>
+        <a href="#workflow">In the workflow</a>
+        <a href="#access">Requirements &amp; access</a>
+        <a href="#reading">Further reading</a>
+        <a href="#changelog">Changelog</a>
+      </nav>
+    </aside>
   </div>
-</section>
-
-<!-- 02 · GAMEPLAY & PATCHER -->
-<section class="scene" id="gameplay" data-diashow aria-labelledby="scene-play">
-  <div class="scene-grid">
-    <div class="scene-copy">
-      <p class="label"><b>02</b> · Play and patch</p>
-      <h2 id="scene-play">Play any chart. Keep your library tidy.</h2>
-      <p>The same engine that you edit with is the one you play on.</p>
-      <ol class="steps" role="tablist" aria-label="Gameplay and Patcher Features">
-        <li class="step is-on" role="tab" tabindex="0" aria-selected="true" data-layer="0" data-focus="m">
-          <h3>Play your chart</h3>
-          <p>Run the charts in your charts folder straight from the main menu, with inline Delete <code>.bu</code> confirmation and F5 Refresh.</p>
-        </li>
-        <li class="step" role="tab" tabindex="-1" aria-selected="false" data-layer="1" data-focus="j">
-          <h3>Judgment, combo and score</h3>
-          <p>Perfect timing is configurable; Great, Cool, Bad and Miss follow refined rules. Chance modes such as Rapid, Vanishing and Wave change how notes arrive.</p>
-        </li>
-        <li class="step" role="tab" tabindex="-1" aria-selected="false" data-layer="1" data-focus="r">
-          <h3>Receptors and Challenger Mode</h3>
-          <p>Receptor bar and colours are themeable. The optional Challenger Mode makes runs stricter.</p>
-        </li>
-        <li class="step" role="tab" tabindex="-1" aria-selected="false" data-layer="2" data-focus="p">
-          <h3>Patcher song library</h3>
-          <p>Browse songs with rankings, check BPM, length and level, then press Play. The Patcher validates required content and applies each song's timing offset.</p>
-        </li>
-      </ol>
-      <div class="diashow-controls">
-        <button type="button" class="diashow-btn diashow-prev" aria-label="Previous step" disabled>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><polyline points="15 18 9 12 15 6"/></svg>
-          <span>Previous</span>
-        </button>
-        <div class="diashow-indicator" aria-live="polite">
-          <span class="diashow-current">1</span> / <span class="diashow-total">4</span>
-        </div>
-        <button type="button" class="diashow-btn diashow-next" aria-label="Next step">
-          <span>Next</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><polyline points="9 18 15 12 9 6"/></svg>
-        </button>
-        <div class="diashow-dots" role="tablist" aria-label="Step selection">
-          <button type="button" class="diashow-dot is-on" role="tab" aria-label="Step 1" aria-selected="true"></button>
-          <button type="button" class="diashow-dot" role="tab" aria-label="Step 2" aria-selected="false"></button>
-          <button type="button" class="diashow-dot" role="tab" aria-label="Step 3" aria-selected="false"></button>
-          <button type="button" class="diashow-dot" role="tab" aria-label="Step 4" aria-selected="false"></button>
-        </div>
-      </div>
-    </div>
-    <div class="scene-stage">
-      <figure class="frame multi">
-        <img class="layer is-on" src="assets/web/menu.webp" alt="The BeatUp Engine main menu" width="1024" height="768" decoding="async" loading="lazy">
-        <img class="layer" src="assets/web/gameplay.webp" alt="BeatUp Engine gameplay with a Perfect judgment, combo and the score bar" width="1024" height="768" decoding="async" loading="lazy">
-        <img class="layer" src="assets/web/patcher.webp" alt="The Patcher song library with rankings and a Play button" width="1024" height="768" decoding="async" loading="lazy">
-        <span class="focus is-on" data-id="m" style="--x:31.4;--y:40.6;--w:37.2;--h:7.8"></span>
-        <span class="focus" data-id="j" style="--x:36;--y:11;--w:30;--h:25"></span>
-        <span class="focus" data-id="r" style="--x:0;--y:45;--w:100;--h:27"></span>
-        <span class="focus" data-id="p" style="--x:4.5;--y:14.7;--w:52;--h:77"></span>
-      </figure>
-      <p class="caption">Screenshots from v1.0.x builds.</p>
-    </div>
-  </div>
-</section>
-
-<!-- 03 · AUDITOR MODE -->
-<section class="scene" id="auditor" data-diashow aria-labelledby="scene-audit">
-  <div class="scene-grid">
-    <div class="scene-copy">
-      <p class="label"><b>03</b> · Auditor Mode <span class="badge">Telemetry 2.0</span></p>
-      <h2 id="scene-audit">Check a chart. Show what changed.</h2>
-      <p>Auditor Mode makes chart revisions traceable. It opens in its own native refresh-rate window and detects the BPM of a <code>.slk</code> from the music and the chart.</p>
-      <ol class="steps" role="tablist" aria-label="Auditor Features">
-        <li class="step is-on" role="tab" tabindex="0" aria-selected="true" data-layer="0">
-          <h3>Inspect</h3>
-          <p>Open a <code>.slk</code> or <code>.bu</code>. The Auditor lists duplicate arrows, arrow and Space in one row, Finish problems, empty charts, invalid BPM and long gaps. Click an entry to jump to that row.</p>
-        </li>
-        <li class="step" role="tab" tabindex="-1" aria-selected="false" data-layer="1">
-          <h3>Correct and compare</h3>
-          <p>Fix the chart in the normal editor. New notes get a green frame, removed notes a red ghost. The compare view shows original and revision side by side.</p>
-        </li>
-        <li class="step" role="tab" tabindex="-1" aria-selected="false" data-layer="2">
-          <h3>Document</h3>
-          <p>Every change is written to a <code>.csv</code> log next to the chart. In an audit project the original, the revision and the log travel together in one <code>.bu</code>.</p>
-        </li>
-      </ol>
-      <div class="diashow-controls">
-        <button type="button" class="diashow-btn diashow-prev" aria-label="Previous step" disabled>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><polyline points="15 18 9 12 15 6"/></svg>
-          <span>Previous</span>
-        </button>
-        <div class="diashow-indicator" aria-live="polite">
-          <span class="diashow-current">1</span> / <span class="diashow-total">3</span>
-        </div>
-        <button type="button" class="diashow-btn diashow-next" aria-label="Next step">
-          <span>Next</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><polyline points="9 18 15 12 9 6"/></svg>
-        </button>
-        <div class="diashow-dots" role="tablist" aria-label="Step selection">
-          <button type="button" class="diashow-dot is-on" role="tab" aria-label="Step 1" aria-selected="true"></button>
-          <button type="button" class="diashow-dot" role="tab" aria-label="Step 2" aria-selected="false"></button>
-          <button type="button" class="diashow-dot" role="tab" aria-label="Step 3" aria-selected="false"></button>
-        </div>
-      </div>
-    </div>
-    <div class="scene-stage">
-      <figure class="frame multi" role="img" aria-label="Illustration of the Auditor: issue list, original and revised chart side by side, and the CSV log">
-        <div class="panel is-on">
-          <div class="panel-bar"><b>Auditor · Issues</b><span>2 errors · 2 warnings · 1 note</span></div>
-          <div class="panel-body">
-            <div class="issue"><span class="sev sev-err">ERR</span><span>M3:05</span><span>3 arrows in the same row</span></div>
-            <div class="issue"><span class="sev sev-err">ERR</span><span>M10:12</span><span>Arrow and Space share one row</span></div>
-            <div class="issue"><span class="sev sev-warn">WARN</span><span>M24:00</span><span>Finish without Space</span></div>
-            <div class="issue"><span class="sev sev-warn">WARN</span><span>M31:08</span><span>Notes exist after the last Finish note</span></div>
-            <div class="issue"><span class="sev sev-info">INFO</span><span>M12:04</span><span>No notes for 5 MADI after this row</span></div>
-          </div>
-        </div>
-        <div class="panel">
-          <div class="panel-bar"><b>Compare</b><span>+2 added · −2 removed</span></div>
-          <div class="panel-body">
-            <div class="cmp">
-              <div><h4>Original</h4><div class="grid8"><i class="h">7</i><i class="h">4</i><i class="h">1</i><i class="h">9</i><i class="h">6</i><i class="h">3</i><i class="h">SP</i><i class="h">F</i><i class="n"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="n"></i><i></i><i></i><i></i><i></i><i></i><i class="r"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="n"></i><i></i><i></i><i class="n"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="n"></i><i></i><i></i><i></i><i></i><i></i><i class="n"></i><i></i><i></i><i></i><i></i><i class="n"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="r"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="n"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="n"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="n"></i></div></div>
-              <div><h4>Revised</h4><div class="grid8"><i class="h">7</i><i class="h">4</i><i class="h">1</i><i class="h">9</i><i class="h">6</i><i class="h">3</i><i class="h">SP</i><i class="h">F</i><i class="n"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="n"></i><i></i><i></i><i></i><i></i><i></i><i class="g"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="n"></i><i></i><i></i><i class="n"></i><i></i><i class="a"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="n"></i><i></i><i></i><i></i><i></i><i></i><i class="n"></i><i></i><i></i><i></i><i></i><i class="n"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="g"></i><i class="a"></i><i></i><i></i><i></i><i></i><i></i><i class="n"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="n"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="n"></i></div></div>
-            </div>
-            <div class="legend"><span style="--c:var(--ok)">added</span><span style="--c:var(--bad)">removed</span><span style="--c:var(--text-muted)">unchanged</span></div>
-          </div>
-        </div>
-        <div class="panel">
-          <div class="panel-bar"><b>song_audit.csv</b><span>UTF-8 · semicolon-separated</span></div>
-          <div class="panel-body"><pre class="csv" role="region" aria-label="Sample audit CSV log" tabindex="0"><span class="hd">Nr;Action;Note;Lane;Before;After;Operation</span>
-1;OPEN;Session;;;;open
-<span class="mv">2;MOVE;Arrow;9;9 @ M0:04;9 @ M0:06;move</span>
-<span class="rm">3;REMOVE;Arrow;3;3 @ M0:08;-;delete</span>
-<span class="ad">4;ADD;Arrow;7;-;7 @ M1:04;place note</span>
-5;BPM;BPM;;120;121;bpm change
-<span class="mv">6;LANE;Arrow;6;9 @ M0:10;6 @ M0:10;mirror</span>
-7;SAVE;Session;;;;save project</pre></div>
-        </div>
-      </figure>
-      <p class="caption">Illustration with example data, not a screenshot.</p>
-    </div>
-  </div>
-</section>
-
-<!-- 04 · FEATURES -->
-<section class="section" id="features" aria-labelledby="features-h">
-  <div class="container">
-    <div class="section-head">
-      <div><p class="label"><b>04</b> · Features</p><h2 id="features-h">What is in the box.</h2></div>
-      <p>Timing, gameplay, editing, Direct3D 11 Flip Model rendering, the chart assistant, project files, patching and the Auditor in one program.</p>
-    </div>
-    <ol class="spec reveal">
-      <li><span class="n">01</span><h3>Direct3D 11 &amp; 1000Hz Input</h3><p>Native Direct3D 11 Flip Model rendering removes modern RTX frame caps while 1000Hz+ polling lowers input-to-draw latency.</p></li>
-      <li><span class="n">02</span><h3>Timing and judgment</h3><p>Gameplay graphics and hit detection use one time base, with configurable Perfect timing and refined Great, Cool, Bad and Miss behaviour.</p></li>
-      <li><span class="n">03</span><h3>Chart editor</h3><p>Receptor Bar, Split View, vertical or horizontal canvas, waveform, beat and MADI navigation, selection, copy/paste replacement and undo/redo.</p></li>
-      <li><span class="n">04</span><h3>Project files</h3><p><code>.bu</code> projects keep audio, BPM, offset, notes, speed and the saved playback position together for a complete editing session.</p></li>
-      <li><span class="n">05</span><h3>Theme editor</h3><p>Change the core interface colours, waveform, minimap and Receptor Bar with a live preview and persistent <code>theme.ini</code> themes.</p></li>
-      <li><span class="n">06</span><h3>Chance and Challenger</h3><p>Rapid, Vanishing, Wave, Inverted, Speed Up and Halfway Chance modes, with the optional Challenger Mode for stricter runs.</p></li>
-      <li><span class="n">07</span><h3>Chart assistant</h3><p>Detects BPM, beats and transients and proposes an editable chart draft that follows the song, with Spaces on the MADI and sections by intensity.</p></li>
-      <li><span class="n">08</span><h3>Engine diagnostics</h3><p>An optional overlay for frame times, audio stalls, input delay, renderer and memory, with an exportable report for hardware diagnostics.</p></li>
-      <li><span class="n">09</span><h3>Auditor Mode &amp; Diff</h3><p>Open a <code>.slk</code> or <code>.bu</code>, inspect anomalies, compare original vs. revision side by side, and export semicolon-separated CSV telemetry.</p></li>
-      <li><span class="n">10</span><h3>Engine Launcher Sync</h3><p>Shares <code>.bue_session</code> charter identity, profile pill, differential encrypted <code>.enc</code> updates, and inline <code>.bu</code> file controls.</p></li>
-    </ol>
-  </div>
-</section>
-
-<!-- 05 · VIDEO -->
-<section class="section band" id="video" aria-labelledby="video-h">
-  <div class="container">
-    <div class="section-head">
-      <div><p class="label"><b>05</b> · Video</p><h2 id="video-h">The v1.0 walkthrough.</h2></div>
-      <p>A tour of the editor, the Patcher and the core workflow. The video loads from YouTube only after you press play.</p>
-    </div>
-    <div class="video reveal" data-youtube-id="lAqaEBDMB2Q" data-video-title="BeatUp Engine v1.0 showcase">
-      <img src="assets/web/gameplay.webp" alt="" width="1024" height="768" loading="lazy" decoding="async">
-      <button type="button" aria-label="Play the BeatUp Engine v1.0 showcase video"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span><span>Watch the v1.0 showcase</span></button>
-    </div>
-  </div>
-</section>
-
-<!-- 06 · DOCUMENTATION & PDF GUIDES -->
-<section class="section" id="docs" aria-labelledby="docs-h">
-  <div class="container">
-    <div class="section-head">
-      <div><p class="label"><b>06</b> · BeatUp Documentation &amp; PDFs</p><h2 id="docs-h">BeatUp Charting Guide &amp; Reference Manual (PDF).</h2></div>
-      <p>The illustrated BeatUp Charting Guide is offered as a 30-page PDF — browse it page-by-page in the web viewer or open the original PDF file directly alongside the BeatUp + Silencer Manual.</p>
-    </div>
-
-    <div class="pdf-showcase-grid">
-      <article class="pdf-showcase-card pdf-showcase-card--landscape">
-        <img src="assets/doc-charting-guide/guide001.webp" alt="Cover of the BeatUp Charting Guide PDF" width="1920" height="1080" loading="lazy" decoding="async">
-        <div>
-          <span class="badge badge-open">BeatUp Guide · 30 Pages · PDF</span>
-          <h3>BeatUp Charting Guide (PDF)</h3>
-          <p>Complete illustrated BeatUp workflow from Silencer audio preparation, BPM &amp; offset timing, and editor basics to 6K charting, Auditor review, and export.</p>
-          <div style="display:flex; flex-wrap:wrap; gap:8px;">
-            <a class="btn btn-primary btn-sm" href="charting-guide.html">Read Web Viewer</a>
-            <a class="btn btn-sm" href="assets/Charting Guide.pdf" target="_blank" rel="noopener">Open / Download PDF ↗</a>
-            <a class="btn btn-sm" href="guide-beatup.html">6K Quick Reference</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="pdf-showcase-card">
-        <img src="assets/doc-manual/manual001.webp" alt="Cover of the BeatUp Engine and Silencer Manual PDF" width="1224" height="1584" loading="lazy" decoding="async">
-        <div>
-          <span class="badge badge-open">User Manual · 14 Pages · PDF</span>
-          <h3>BeatUp Engine + Silencer Manual</h3>
-          <p>Installation, editor hotkeys, options, Patcher library setup, judgment rules, timing calibration, and troubleshooting in PDF format.</p>
-          <div style="display:flex; flex-wrap:wrap; gap:8px;">
-            <a class="btn btn-primary btn-sm" href="manual.html">Read Web Viewer</a>
-            <a class="btn btn-sm" href="assets/manual.pdf" target="_blank" rel="noopener">Open / Download PDF ↗</a>
-          </div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- 07 · RELEASES -->
-<section class="section band" id="releases" aria-labelledby="rel-h">
-  <div class="container">
-    <div class="section-head">
-      <div><p class="label"><b>07</b> · Version History</p><h2 id="rel-h">Build Milestones &amp; Changelogs</h2></div>
-      <p>Complete development lineage from early v0.2 builds through the v1.2 Auditor milestone up to the current private v1.5.1 D3D11 Flip Model builds.</p>
-    </div>
-
-    <div data-tabs>
-      <div class="tabs" role="tablist" aria-label="Version changelogs">
-        <button class="tab-btn" type="button" role="tab" id="btn-rel-v14" aria-controls="tab-rel-v14" aria-selected="true" tabindex="0">v1.3 – v1.5.1 (Current Private)</button>
-        <button class="tab-btn" type="button" role="tab" id="btn-rel-v12" aria-controls="tab-rel-v12" aria-selected="false" tabindex="-1">v0.2 – v1.2 (Earlier Milestones)</button>
-      </div>
-
-      <div class="tab-panel" role="tabpanel" id="tab-rel-v14" aria-labelledby="btn-rel-v14">
-        <div class="tab-panel-inner">
-          <div class="table-wrap"><table class="versions">
-            <thead><tr><th scope="col" style="width:230px;">Category</th><th scope="col" style="width:130px;">Build</th><th scope="col">Changes in v1.3 – v1.5.1</th></tr></thead>
-            <tbody>
-              <tr>
-                <td><strong>Direct3D 11 Backend &amp; Flip Model</strong></td>
-                <td><span class="tag-restricted">Private</span></td>
-                <td>Native Direct3D 11 backend with DXGI Flip Model architecture, resolving the 290 FPS cap on modern Windows 11 and NVIDIA GeForce RTX hardware.</td>
-              </tr>
-              <tr>
-                <td><strong>Combo Caching &amp; Shaders</strong></td>
-                <td><span class="tag-restricted">Private</span></td>
-                <td>Zero-allocation combo text caching, single-pass foreground border/shadow rendering pipeline, and corrected diagnostics timing overlay.</td>
-              </tr>
-              <tr>
-                <td><strong>Engine Launcher Integration</strong></td>
-                <td><span class="tag-restricted">Private</span></td>
-                <td>Seamless handshake with Engine Launcher, differential delta patching, automated integrity checks, and encrypted <code>.enc</code> payload verification.</td>
-              </tr>
-              <tr>
-                <td><strong>Input &amp; Timing Pipeline</strong></td>
-                <td><span class="tag-restricted">Private</span></td>
-                <td>High-polling rate input handling (1000Hz+ keyboard/numpad polling), reduced input-to-draw frame latency, and sub-millisecond judgment precision.</td>
-              </tr>
-              <tr>
-                <td><strong>Auditor Telemetry 2.0</strong></td>
-                <td><span class="tag-restricted">Private</span></td>
-                <td>Expanded automated chart anomaly detection, lag-free native monitor refresh rate Auditor sync, and extended CSV telemetry export.</td>
-              </tr>
-              <tr>
-                <td><strong>Chart Manager &amp; Profile Pill</strong></td>
-                <td><span class="tag-restricted">v1.5.1</span></td>
-                <td>Play Your Chart includes Delete <code>.bu</code> with inline confirmation (<code>Del</code>), Open Folder button, F5 Refresh badge, plus Launcher-synced Profile Pill with avatar &amp; HWID copy.</td>
-              </tr>
-            </tbody>
-          </table></div>
-        </div>
-      </div>
-
-      <div class="tab-panel" role="tabpanel" id="tab-rel-v12" aria-labelledby="btn-rel-v12" hidden="until-found">
-        <div class="tab-panel-inner">
-          <div class="table-wrap"><table class="versions">
-            <thead><tr><th scope="col">Version</th><th scope="col">Date</th><th scope="col">Changes</th></tr></thead>
-            <tbody>
-              <tr><td><strong>v1.2</strong></td><td>Oct 2026</td><td>Auditor Mode with chart inspection, CSV audit log, change tracking, side-by-side comparison, audit projects, independent window, and automatic BPM.</td></tr>
-              <tr><td><strong>v1.1</strong></td><td>2026</td><td>Chart Assistant with automatic BPM detection, drag &amp; drop, built-in metronome, optional Engine Diagnostics, faster editing workflow and autosave.</td></tr>
-              <tr><td><strong>v1.0.1</strong></td><td>2026</td><td>Play your chart, music inside <code>.bu</code> projects, unified Options window, optional Patcher, single-executable build, BeatUp Night theme.</td></tr>
-              <tr><td><strong>v1.0</strong></td><td>2026</td><td>First stable release: new ranks and result card, compact score bar, snap hotkeys, Numpad Charting, bookmarks in projects.</td></tr>
-              <tr><td><strong>v0.6.1</strong></td><td>24 Sep 2026</td><td>Receptor Bar in Editor, receptor theming, per-song Patcher offsets.</td></tr>
-              <tr><td><strong>v0.6</strong></td><td>21 Sep 2026</td><td>Theme Editor, redesigned menu, onboarding, Split View and judgment rework.</td></tr>
-              <tr><td><strong>v0.5.1</strong></td><td>18 Sep 2026</td><td>Onboarding, menu/Patcher redesign, Perfect positioning and judgment refinements.</td></tr>
-              <tr><td><strong>v0.5</strong></td><td>17 Sep 2026</td><td>Challenger Mode, borderless fullscreen, 2K/4K support, DPI handling and <code>.bu</code> association.</td></tr>
-              <tr><td><strong>v0.4</strong></td><td>13 Sep 2026</td><td>Unified timing, animated arrows, <code>.bu</code> projects, colored snap grid and import/export.</td></tr>
-              <tr><td><strong>v0.3</strong></td><td>10 Sep 2026</td><td>Patch management, file validation and missing-content recovery.</td></tr>
-              <tr><td><strong>v0.2.x</strong></td><td>Sep 2026</td><td>Patch Manager, waveform, selection, copy/paste replacement, undo/redo and customization.</td></tr>
-            </tbody>
-          </table></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 08 · PRIVATE ACCESS -->
-<section class="section" id="access" aria-labelledby="access-h">
-  <div class="container download">
-    <div>
-      <p class="label"><b>08</b> · Private Distribution</p>
-      <h2 id="access-h">Closed Engine Launcher Deployment.</h2>
-      <p class="lead">All builds of BeatUp Engine are private. No standalone installers, portable ZIPs, or external mirror downloads are distributed publicly.</p>
-      <div class="restricted-banner">
-        <svg class="restricted-banner-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 1a4.5 4.5 0 0 0-4.5 4.5V9H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-.5V5.5A4.5 4.5 0 0 0 10 1zm3 8V5.5a3 3 0 1 0-6 0V9h6z" clip-rule="evenodd"/></svg>
-        <div>
-          <h4>Private Access — No Public Download</h4>
-          <p><strong>BeatUp Engine (v1.5.1)</strong> is deployed solely as an encrypted package (<code>BeatUpEngine.enc</code>) inside the hardware-bound <strong>Engine Launcher</strong> for approved accounts.</p>
-        </div>
-      </div>
-    </div>
-    <div class="dl-card">
-      <p class="status"><span class="live-dot" aria-hidden="true"></span>Private Build · v1.5.1</p>
-      <div class="dl-actions">
-        <a class="btn btn-primary" href="engine-launcher.html">Inspect Engine Launcher →</a>
-        <a class="btn" href="charting-guide.html">BeatUp Charting PDF</a>
-        <a class="btn" href="manual.html">User Manual (14p)</a>
-      </div>
-      <ul class="dl-meta">
-        <li><span>Executable</span><span><code>BeatUpEngine.exe</code></span></li>
-        <li><span>Package</span><span><code>BeatUpEngine.enc</code></span></li>
-        <li><span>Platform</span><span>Windows 10 / 11 (x64)</span></li>
-        <li><span>Mode Guide</span><span><a href="guide-beatup.html">BeatUp Guide →</a></span></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- 09 · COMMUNITY CREDITS -->
-<section class="section band" id="community" aria-labelledby="com-h">
-  <div class="container">
-    <div class="section-head">
-      <div><p class="label"><b>09</b> · Credits</p><h2 id="com-h">Made by BeatUp charters, for BeatUp charters.</h2></div>
-      <p>Shaped by the players, testers and charters of the BeatUp community who tested builds, reported bugs, and shared charts and ideas.</p>
-    </div>
-    <div class="credits reveal">
-      <div><h3>Testing</h3><ul><li>Wonderful93</li><li>nvme</li><li>SCrispy</li><li>miki</li></ul></div>
-      <div><h3>Feedback and ideas</h3><ul><li>Wonderful93</li><li>nvme</li><li>SCrispy</li><li>miki</li><li>nongginga</li><li>Rayzii</li><li>Noely</li></ul></div>
-      <div><h3>Special thanks</h3><ul><li>Wonderful93</li><li>nvme</li><li>SCrispy</li></ul></div>
-    </div>
-  </div>
-</section>
 </main>
 
-<footer class="footer">
-  <div class="container">
-    <div class="footer-top">
-      <div class="footer-brand-wrap">
-        <a class="brand" href="index.html">
-          <img src="assets/web/icons/el.png" alt="" width="26" height="26">
-          <span>Home</span>
-        </a>
-        <p>Private desktop rhythm-game suite for Windows.</p>
-      </div>
-      <ul class="footer-nav" aria-label="Footer navigation">
-        <li><a href="launchers.html">Suite Hub</a></li>
-        <li><a href="engine-launcher.html">Engine Launcher</a></li>
-        <li><a href="bue.html" aria-current="page">BeatUp Engine</a></li>
-        <li><a href="index.html#guides">Guides</a></li>
-        <li><a href="https://github.com/bishpop" target="_blank" rel="noopener">GitHub</a></li>
-      </ul>
-    </div>
-    <div class="footer-base">
-      <span>© 2026 Engine Launcher Suite · All modules private.</span>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>© 2026 Engine Launcher</span>
+    <div class="footer-links">
+      <a href="https://github.com/bishpop" target="_blank" rel="noopener">GitHub</a>
       <a href="#top">Back to top ↑</a>
     </div>
   </div>
 </footer>
 
-<script src="js/site.js" defer></script>
+<script src="js/app.js" defer></script>
 <script src="js/i18n.js" defer></script>
 </body>
 </html>

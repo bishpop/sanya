@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<!-- 1. Replace [Tool Name], [vX.Y.Z], [One-sentence description], and [slug] -->
+<title>[Tool Name] [vX.Y.Z] — Engine Launcher</title>
+<meta name="description" content="[One-sentence description of the tool.]">
+<link rel="canonical" href="https://web.beatupengine.workers.dev/[slug]">
+<link rel="icon" type="image/png" href="assets/web/icons/el.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Engine Launcher">
+<meta property="og:title" content="[Tool Name] [vX.Y.Z] — Engine Launcher">
+<meta property="og:description" content="[One-sentence description of the tool.]">
+<meta property="og:image" content="https://web.beatupengine.workers.dev/assets/web/og-home.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<a class="skip-link visually-hidden" href="#main-heading">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/">
+      <img src="assets/web/icons/el.png" alt="" width="24" height="24">
+      <span data-en="Home" data-zh="首页">Home</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary">
+      <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+        <span data-en="Menu" data-zh="菜单">Menu</span>
+      </button>
+
+      <ul class="site-menu" id="site-menu" popover="auto">
+        <li><a href="/#engines" data-en="Engines" data-zh="引擎">Engines</a></li>
+        <li><a href="/#tools-list" data-en="Tools" data-zh="工具">Tools</a></li>
+        <li><a href="engine-launcher.html" data-en="Launcher" data-zh="启动器">Launcher</a></li>
+        <li><a href="/#guides" data-en="Guides" data-zh="指南">Guides</a></li>
+        <li><a href="manual.html" data-en="Docs" data-zh="文档">Docs</a></li>
+        <li><a href="/#access" data-en="Access" data-zh="访问">Access</a></li>
+        <li class="nav-sep" aria-hidden="true"></li>
+        <li>
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+            <span class="lang-divider" aria-hidden="true">|</span>
+            <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false" lang="zh-Hans">中文</button>
+          </div>
+        </li>
+        <li>
+          <a class="github-link" href="https://github.com/bishpop" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+            <span class="github-label">GitHub</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container doc-shell">
+    <article class="doc-article">
+      <!-- 2. Title Block -->
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/#tools">Tools</a>
+        <span aria-hidden="true">/</span>
+        <span>[Group: Engines | Tools | Launcher]</span>
+      </nav>
+
+      <header class="doc-hero">
+        <div class="doc-title-row">
+          <img class="doc-icon" src="assets/web/icons/[icon].png" alt="" width="48" height="48">
+          <h1 id="main-heading" tabindex="-1">[Tool Name]</h1>
+        </div>
+        <div class="doc-badges">
+          <span class="badge">Private</span>
+          <span class="badge badge-accent">[vX.Y.Z]</span>
+        </div>
+        <p class="doc-summary">[One-sentence summary of what the tool does.]</p>
+      </header>
+
+      <!-- 3. Screenshot or Placeholder -->
+      <figure class="doc-media">
+        <div class="media-placeholder">
+          <div class="media-placeholder-inner">
+            <img src="assets/web/icons/[icon].png" alt="" width="48" height="48">
+            <span>[Tool Name] screenshot placeholder</span>
+          </div>
+        </div>
+        <figcaption>[Short caption describing the application window.]</figcaption>
+      </figure>
+
+      <!-- 4. What it does (max 3 short sentences) -->
+      <section class="doc-section" id="what-it-does" tabindex="-1">
+        <h2>What it does</h2>
+        <p>[Sentence 1: Primary purpose of the tool. Sentence 2: Core technical approach or file formats. Sentence 3: How its output feeds the rest of the tools.]</p>
+      </section>
+
+      <!-- 5. Features (max 6 concise bullet points) -->
+      <section class="doc-section" id="features" tabindex="-1">
+        <h2>Features</h2>
+        <ul class="feature-list">
+          <li><strong>[Feature 1]</strong> — [Technical detail and key parameter.]</li>
+          <li><strong>[Feature 2]</strong> — [Technical detail and key parameter.]</li>
+          <li><strong>[Feature 3]</strong> — [Technical detail and key parameter.]</li>
+          <li><strong>[Feature 4]</strong> — [Technical detail and key parameter.]</li>
+          <li><strong>[Feature 5]</strong> — [Technical detail and key parameter.]</li>
+          <li><strong>[Feature 6]</strong> — [Technical detail and key parameter.]</li>
+        </ul>
+      </section>
+
+      <!-- 6. In the workflow (add .is-current to the active stage) -->
+      <section class="doc-section" id="workflow" tabindex="-1">
+        <h2>In the workflow</h2>
+        <ol class="stage-strip" role="list">
+          <li class="stage-chip is-current">01 Prep</li>
+          <li class="stage-chip">02 Port</li>
+          <li class="stage-chip">03 Chart &amp; Play</li>
+          <li class="stage-chip">04 Hub</li>
+        </ol>
+        <p>[One sentence explaining how this tool connects to its neighboring tools.]</p>
+        <div class="neighbor-links">
+          <a class="neighbor-link" href="[neighbor-1].html">[Neighbor Tool 1] →</a>
+          <a class="neighbor-link" href="[neighbor-2].html">[Neighbor Tool 2] →</a>
+        </div>
+      </section>
+
+      <!-- 7. Requirements & access -->
+      <section class="doc-section" id="access" tabindex="-1">
+        <h2>Requirements &amp; access</h2>
+        <dl class="spec-dl">
+          <div class="spec-row"><dt>Platform</dt><dd>Windows 10 / 11 (x64)</dd></div>
+          <div class="spec-row"><dt>Access</dt><dd>Private · Approved HWID required</dd></div>
+          <div class="spec-row"><dt>Installation</dt><dd>Delivered via <a href="engine-launcher.html">Engine Launcher</a></dd></div>
+          <div class="spec-row"><dt>Package</dt><dd><code>[PackageName].enc</code></dd></div>
+        </dl>
+        <div class="doc-actions">
+          <a class="btn btn-primary" href="https://github.com/bishpop/enginelauncher-storage/releases/download/v1.0/EngineLauncher_Online_Setup.exe" target="_blank" rel="noopener">Download Engine Launcher</a>
+        </div>
+      </section>
+
+      <!-- 8. Further reading -->
+      <section class="doc-section" id="reading" tabindex="-1">
+        <h2>Further reading</h2>
+        <ul class="reading-list" role="list">
+          <li>
+            <a class="guide-link" href="[guide-page].html">
+              <span class="guide-title">[Related Guide Title]</span>
+              <span class="guide-meta"><span class="badge">[Badge]</span><span class="guide-arrow" aria-hidden="true">→</span></span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 9. Optional Changelog (latest 3 versions; remove section if unused) -->
+      <section class="doc-section" id="changelog" tabindex="-1">
+        <h2>Changelog</h2>
+        <ul class="changelog-list" role="list">
+          <li class="changelog-item">
+            <span class="changelog-ver">[vX.Y.Z]</span>
+            <span class="changelog-note">[Short summary of changes in this version.]</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 10. Previous / Next Tool -->
+      <nav class="doc-pager" aria-label="Tool navigation">
+        <a class="pager-link" href="[prev-tool].html">
+          <span class="pager-label">← Previous</span>
+          <span class="pager-title">[Previous Tool]</span>
+        </a>
+        <a class="pager-link pager-link--next" href="[next-tool].html">
+          <span class="pager-label">Next →</span>
+          <span class="pager-title">[Next Tool]</span>
+        </a>
+      </nav>
+    </article>
+
+    <!-- Sticky Table of Contents -->
+    <aside class="doc-toc" aria-label="On this page">
+      <p class="doc-toc-title">On this page</p>
+      <nav class="doc-toc-nav" aria-label="Page sections">
+        <a href="#what-it-does">What it does</a>
+        <a href="#features">Features</a>
+        <a href="#workflow">In the workflow</a>
+        <a href="#access">Requirements &amp; access</a>
+        <a href="#reading">Further reading</a>
+        <a href="#changelog">Changelog</a>
+      </nav>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>© 2026 Engine Launcher</span>
+    <div class="footer-links">
+      <a href="https://github.com/bishpop" target="_blank" rel="noopener">GitHub</a>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/app.js" defer></script>
+<script src="js/i18n.js" defer></script>
+</body>
+</html>

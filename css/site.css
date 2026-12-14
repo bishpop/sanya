@@ -3895,3 +3895,176 @@
     }
   }
 }
+
+/* Slim Unified Header & Footer Compatibility for Guide / Legacy Pages */
+@layer components {
+  .site-header .site-nav {
+    flex: 0 1 auto;
+    justify-content: flex-end;
+    margin-inline-start: 0;
+  }
+
+  .site-header.is-wide .site-nav {
+    justify-content: flex-end;
+    margin-inline-start: 0;
+  }
+
+  .site-menu {
+    margin: 0;
+    padding: 12px;
+    list-style: none;
+    position: fixed;
+    inset: auto;
+    inset-block-start: calc(var(--nav-h, 64px) + 8px);
+    inset-inline-end: 16px;
+    inline-size: min(82dvw, 17rem);
+    max-block-size: calc(100dvh - 6rem);
+    overflow: auto;
+    background-color: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+  }
+
+  .site-menu:where(:popover-open, .\:popover-open) {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .site-menu a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-block-size: 36px;
+    padding-inline: 10px;
+    border-radius: 6px;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .site-menu a:hover,
+  .site-menu a[aria-current="page"] {
+    color: var(--text);
+    background-color: var(--surface-hover);
+  }
+
+  .nav-sep {
+    display: none;
+  }
+
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding-inline: 8px;
+    min-block-size: 36px;
+    font-size: 0.8125rem;
+  }
+
+  .lang-switch .lang-btn {
+    min-block-size: 28px;
+    min-inline-size: 28px;
+    padding: 0 6px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-dim);
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .lang-switch .lang-btn.is-active,
+  .lang-switch .lang-btn[aria-pressed="true"] {
+    color: var(--text);
+    font-weight: 600;
+    background-color: var(--surface-hover);
+  }
+
+  .lang-divider {
+    color: var(--border-strong);
+    user-select: none;
+  }
+
+  .github-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 36px;
+    min-block-size: 36px;
+    color: var(--text-muted);
+    border-radius: 6px;
+  }
+
+  .github-link:hover {
+    color: var(--text);
+    background-color: var(--surface-hover);
+  }
+
+  .site-header.is-wide .menu-button {
+    display: none;
+  }
+
+  .site-header.is-wide .site-menu {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+    inline-size: auto;
+    max-block-size: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: visible;
+  }
+
+  .site-header.is-wide .nav-sep {
+    display: inline-block;
+    inline-size: 1px;
+    block-size: 16px;
+    margin-inline: 4px;
+    background-color: var(--border);
+  }
+
+  .site-header.is-wide .github-label {
+    position: absolute;
+    clip-path: inset(50%);
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .site-footer {
+    border-block-start: 1px solid var(--border);
+    padding-block: 32px;
+    font-size: 0.875rem;
+    color: var(--text-dim);
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .footer-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .footer-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+
+  .footer-links a:hover {
+    color: var(--text);
+  }
+}
