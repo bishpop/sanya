@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
+<script>
+try {
+  var s = localStorage.getItem('color-scheme');
+  if (s === 'light' || s === 'dark') {
+    document.querySelector('meta[name="color-scheme"]').content = s;
+  }
+} catch (e) {}
+</script>
 <!-- 1. Replace [Tool Name], [vX.Y.Z], [One-sentence description], and [slug] -->
 <title>[Tool Name] [vX.Y.Z] — Engine Launcher</title>
 <meta name="description" content="[One-sentence description of the tool.]">
@@ -16,7 +24,7 @@
 <meta property="og:image" content="https://web.beatupengine.workers.dev/assets/web/og-home.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body id="top">
@@ -43,12 +51,21 @@
         <li><a href="manual.html" data-en="Docs" data-zh="文档">Docs</a></li>
         <li><a href="/#access" data-en="Access" data-zh="访问">Access</a></li>
         <li class="nav-sep" aria-hidden="true"></li>
-        <li>
+                <li class="nav-controls-row">
           <div class="lang-switch" role="group" aria-label="Language">
             <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
-            <span class="lang-divider" aria-hidden="true">|</span>
             <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false" lang="zh-Hans">中文</button>
           </div>
+
+          <button type="button" class="liquid-theme-switch" role="switch" aria-checked="false" aria-label="Toggle dark mode">
+            <span class="switch-icon switch-icon--sun" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+            </span>
+            <span class="switch-icon switch-icon--moon" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </span>
+            <span class="switch-thumb" aria-hidden="true"></span>
+          </button>
         </li>
         <li>
           <a class="github-link" href="https://github.com/bishpop" target="_blank" rel="noopener">
@@ -95,13 +112,13 @@
       </figure>
 
       <!-- 4. What it does (max 3 short sentences) -->
-      <section class="doc-section" id="what-it-does" tabindex="-1">
+      <section class="doc-section" data-reveal id="what-it-does" tabindex="-1">
         <h2>What it does</h2>
         <p>[Sentence 1: Primary purpose of the tool. Sentence 2: Core technical approach or file formats. Sentence 3: How its output feeds the rest of the tools.]</p>
       </section>
 
       <!-- 5. Features (max 6 concise bullet points) -->
-      <section class="doc-section" id="features" tabindex="-1">
+      <section class="doc-section" data-reveal id="features" tabindex="-1">
         <h2>Features</h2>
         <ul class="feature-list">
           <li><strong>[Feature 1]</strong> — [Technical detail and key parameter.]</li>
@@ -114,7 +131,7 @@
       </section>
 
       <!-- 6. In the workflow (add .is-current to the active stage) -->
-      <section class="doc-section" id="workflow" tabindex="-1">
+      <section class="doc-section" data-reveal id="workflow" tabindex="-1">
         <h2>In the workflow</h2>
         <ol class="stage-strip" role="list">
           <li class="stage-chip is-current">01 Prep</li>
@@ -130,7 +147,7 @@
       </section>
 
       <!-- 7. Requirements & access -->
-      <section class="doc-section" id="access" tabindex="-1">
+      <section class="doc-section" data-reveal id="access" tabindex="-1">
         <h2>Requirements &amp; access</h2>
         <dl class="spec-dl">
           <div class="spec-row"><dt>Platform</dt><dd>Windows 10 / 11 (x64)</dd></div>
@@ -139,12 +156,19 @@
           <div class="spec-row"><dt>Package</dt><dd><code>[PackageName].enc</code></dd></div>
         </dl>
         <div class="doc-actions">
-          <a class="btn btn-primary" href="https://github.com/bishpop/enginelauncher-storage/releases/download/v1.0/EngineLauncher_Online_Setup.exe" target="_blank" rel="noopener">Download Engine Launcher</a>
+          <a class="btn btn-download" href="https://github.com/bishpop/enginelauncher-storage/releases/download/v1.0/EngineLauncher_Online_Setup.exe" target="_blank" rel="noopener">
+            <span class="dl-icon-wrap" aria-hidden="true">
+              <svg class="dl-icon-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
+              <svg class="dl-icon-spinner" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-6.2-8.56"/></svg>
+              <svg class="dl-icon-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            <span class="dl-label">Download Engine Launcher</span>
+          </a>
         </div>
       </section>
 
       <!-- 8. Further reading -->
-      <section class="doc-section" id="reading" tabindex="-1">
+      <section class="doc-section" data-reveal id="reading" tabindex="-1">
         <h2>Further reading</h2>
         <ul class="reading-list" role="list">
           <li>
@@ -157,7 +181,7 @@
       </section>
 
       <!-- 9. Optional Changelog (latest 3 versions; remove section if unused) -->
-      <section class="doc-section" id="changelog" tabindex="-1">
+      <section class="doc-section" data-reveal id="changelog" tabindex="-1">
         <h2>Changelog</h2>
         <ul class="changelog-list" role="list">
           <li class="changelog-item">
@@ -169,7 +193,7 @@
 
       <!-- 10. Previous / Next Tool -->
       <nav class="doc-pager" aria-label="Tool navigation">
-        <a class="pager-link" href="[prev-tool].html">
+        <a class="pager-link pager-link--prev" href="[prev-tool].html">
           <span class="pager-label">← Previous</span>
           <span class="pager-title">[Previous Tool]</span>
         </a>
@@ -200,7 +224,12 @@
     <span>© 2026 Engine Launcher</span>
     <div class="footer-links">
       <a href="https://github.com/bishpop" target="_blank" rel="noopener">GitHub</a>
-      <a href="#top">Back to top ↑</a>
+      <a class="back-to-top" href="#top">
+        <span class="btt-arrow" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg>
+        </span>
+        <span>Back to top</span>
+      </a>
     </div>
   </div>
 </footer>

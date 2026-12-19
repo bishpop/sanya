@@ -669,7 +669,14 @@
     '03 Chart & Play': '03 制谱实测',
     '04 Hub': '04 中心',
     'Private · Approved HWID required': '私有 · 需要已批准的 HWID',
-    'All Charting Guides': '全部制谱指南'
+    'All Charting Guides': '全部制谱指南',
+    'Screenshots': '软件界面预览',
+    'Back to top': '返回顶部',
+    'Previous slide': '上一张预览',
+    'Next slide': '下一张预览',
+    'Toggle dark mode': '切换深色/浅色模式',
+    'Eight private desktop engines, converters, and audio utilities delivered through Engine Launcher, paired with open mode-by-mode charting guides.': '八款通过 Engine Launcher 分发的私有桌面引擎、转换器与音频工具，搭配公开的分模式制谱指南。',
+    'Edit and playtest charts directly inside native engines for all four rhythm modes.': '在四大节奏模式的原生引擎中直接编辑与实测谱面。'
   };
 
   var titles = {
@@ -683,12 +690,10 @@
     'ballroom-converter.html': 'Ballroom Converter v2.0.0 — Engine Launcher',
     'onetwo-party.html': 'One-Two Party v0.2.7.1 — Engine Launcher',
     'aupiano.html': 'AuPiano v1.0.5 — Engine Launcher',
-    'guitar-engine.html': 'Guitar v0.1.5.1 — Engine Launcher',
     'shooting-star.html': 'Shooting Star v1.1.7b Beta — Engine Launcher',
     'guide-beatup.html': 'BeatUp 制谱指南 — Engine Launcher',
     'guide-shooting-star.html': 'Shooting Star 制谱指南 — Engine Launcher',
     'guide-onetwo-party.html': 'One-Two Party 制谱指南 — Engine Launcher',
-    'guide-guitar.html': 'Guitar 制谱指南 — Engine Launcher',
     'guide-piano.html': 'Piano 制谱指南 — Engine Launcher',
     'guide-ballroom.html': 'Ballroom 制谱指南 — Engine Launcher',
     'privacy.html': '隐私说明 — Engine Launcher'
@@ -698,7 +703,7 @@
   while (walker.nextNode()) {
     var node = walker.currentNode;
     var parent = node.parentElement;
-    if (!parent || parent.closest('script,style,code,kbd,pre,svg,.language-switch,.lang-switch,.theme-toggle')) continue;
+    if (!parent || parent.closest('script,style,code,kbd,pre,svg,.language-switch,.lang-switch,.theme-toggle,.liquid-theme-switch')) continue;
     if (!node.nodeValue.trim()) continue;
     textNodes.push({ node: node, original: node.nodeValue, key: node.nodeValue.trim().replace(/\s+/g, ' ') });
   }
@@ -712,18 +717,41 @@
     var trailing = (original.match(/\s*$/) || [''])[0];
     return leading + replacement + trailing;
   }
-  function applyLanguage(lang) {
+  var currentLang = 'en';
+  var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function applyLanguage(lang, animate) {
     var isChinese = lang === 'zh';
+    var changedTargets = new Set();
+
     textNodes.forEach(function (item) {
-      item.node.nodeValue = isChinese && Object.prototype.hasOwnProperty.call(zh, item.key)
+      var nextVal = isChinese && Object.prototype.hasOwnProperty.call(zh, item.key)
         ? preserveWhitespace(item.original, zh[item.key])
         : item.original;
+      if (item.node.nodeValue !== nextVal) {
+        item.node.nodeValue = nextVal;
+        if (animate && item.node.parentElement) changedTargets.add(item.node.parentElement);
+      }
     });
     document.querySelectorAll('[data-nav-en]').forEach(function (label) {
-      label.textContent = isChinese ? (label.getAttribute('data-nav-zh') || label.getAttribute('data-nav-en') || '') : (label.getAttribute('data-nav-en') || '');
+      var nextVal = isChinese ? (label.getAttribute('data-nav-zh') || label.getAttribute('data-nav-en') || '') : (label.getAttribute('data-nav-en') || '');
+      if (label.textContent !== nextVal) {
+        label.textContent = nextVal;
+        if (animate) changedTargets.add(label);
+      }
     });
     document.querySelectorAll('[data-en][data-zh]').forEach(function (label) {
-      label.textContent = isChinese ? (label.getAttribute('data-zh') || label.getAttribute('data-en') || '') : (label.getAttribute('data-en') || '');
+      var nextVal = isChinese ? (label.getAttribute('data-zh') || label.getAttribute('data-en') || '') : (label.getAttribute('data-en') || '');
+      if (label.textContent !== nextVal) {
+        label.textContent = nextVal;
+        if (animate) changedTargets.add(label);
+      }
+    });
+    document.querySelectorAll('.btn-download').forEach(function (btn) {
+      var lbl = btn.querySelector('.dl-label');
+      if (lbl && !btn.classList.contains('is-preparing') && !btn.classList.contains('is-downloading') && !btn.classList.contains('is-done')) {
+        btn.dataset.origLabel = lbl.textContent;
+      }
     });
     attrNodes.forEach(function (item) {
       var next = isChinese ? zh[item.original] : null;
@@ -749,6 +777,30 @@
     document.querySelectorAll('.lang-option-name').forEach(function (label) {
       label.textContent = lang === 'zh' ? (label.getAttribute('data-zh') || label.getAttribute('data-en') || '') : (label.getAttribute('data-en') || '');
     });
+
+    // Directional text wipe: EN -> ZH (left-to-right), ZH -> EN (right-to-left)
+    if (animate && changedTargets.size > 0 && !(reducedMotion && reducedMotion.matches)) {
+      var wipeClass = isChinese ? 'lang-wipe-ltr' : 'lang-wipe-rtl';
+      var list = Array.from(changedTargets).filter(function (el) {
+        if (!el || !el.isConnected) return false;
+        var r = el.getBoundingClientRect();
+        return r.width > 0 && r.height > 0 && r.bottom > -120 && r.top < window.innerHeight + 120;
+      });
+      list.forEach(function (el) {
+        el.classList.remove('lang-wipe-ltr', 'lang-wipe-rtl');
+      });
+      void document.body.offsetWidth;
+      list.forEach(function (el, idx) {
+        el.style.setProperty('--lang-delay', Math.min(idx * 18, 220) + 'ms');
+        el.classList.add(wipeClass);
+        el.addEventListener('animationend', function () {
+          el.classList.remove(wipeClass);
+          el.style.removeProperty('--lang-delay');
+        }, { once: true });
+      });
+    }
+
+    currentLang = lang;
     try { localStorage.setItem('sanya-language', lang); } catch (e) { /* Storage may be disabled. */ }
   }
   var initial = 'en';
@@ -758,8 +810,9 @@
   } catch (e) { /* English remains the default. */ }
   document.querySelectorAll('.lang-btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      applyLanguage(btn.getAttribute('data-lang') === 'zh' ? 'zh' : 'en');
+      var next = btn.getAttribute('data-lang') === 'zh' ? 'zh' : 'en';
+      if (next !== currentLang) applyLanguage(next, true);
     });
   });
-  applyLanguage(initial);
+  applyLanguage(initial, false);
 })();

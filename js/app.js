@@ -1,12 +1,20 @@
 /* ==========================================================================
-   Engine Launcher Suite — Minimal Site Script
-   - Conditional Popover API polyfill (loaded only when native support missing)
-   - Responsive single-tree navbar (ResizeObserver -> .is-wide)
-   - Sticky TOC Scrollspy ARIA sync (native scroll-target-group + IO fallback)
+   Engine Launcher — Modern Interactive Controller
+   - Conditional Popover API polyfill
+   - Responsive Single-Tree Navbar (ResizeObserver -> .is-wide)
+   - Liquid Dark/Bright Theme Switch with View Transition Circular Wipe
+   - Cross-Document & Directional Page Transitions (Next / Previous / Navbar)
+   - Frosted Bubble Download Button State Animations
+   - Back-to-Top Hover & Launch Click Animation
+   - Native Scroll-Snap Looping Carousel (assets/karussel/*.png)
+   - Staggered Scroll Reveals & Sticky TOC Scrollspy ARIA Sync
    ========================================================================== */
 
 (function () {
   'use strict';
+
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
   /* 1. Conditional Popover API polyfill */
   if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
@@ -16,7 +24,186 @@
     document.head.appendChild(poly);
   }
 
-  /* 2. Responsive Navbar (measure natural inline width, no hardcoded breakpoint) */
+  /* 2. Directional Cross-Document Page Transitions (Next / Previous / Navbar) */
+  function readNavDir() {
+    try {
+      var d = sessionStorage.getItem('nav-dir');
+      sessionStorage.removeItem('nav-dir');
+      return d === 'forward' || d === 'backward' || d === 'nav' ? d : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function writeNavDir(dir) {
+    try {
+      sessionStorage.setItem('nav-dir', dir);
+    } catch (e) {}
+  }
+
+  // Record navigation direction when clicking Next, Previous, Navbar, or internal links
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest('a[href]');
+    if (!link) return;
+    if (link.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var href = link.getAttribute('href') || '';
+    if (!href || href.startsWith('#') || href.startsWith('http://') || href.startsWith('https://') || href.startsWith('mailto:')) return;
+
+    if (link.classList.contains('pager-link--next')) {
+      writeNavDir('forward');
+    } else if (link.classList.contains('pager-link--prev')) {
+      writeNavDir('backward');
+    } else {
+      writeNavDir('nav');
+    }
+  }, true);
+
+  // Native Cross-Document View Transition type hook (Chrome/Edge/Safari)
+  window.addEventListener('pageswap', function (e) {
+    if (!e.viewTransition) return;
+    try {
+      var dir = sessionStorage.getItem('nav-dir');
+      if (dir === 'forward' || dir === 'backward') {
+        e.viewTransition.types.add(dir);
+      }
+    } catch (err) {}
+  });
+
+  var revealHandledByVT = false;
+  window.addEventListener('pagereveal', function (e) {
+    var dir = readNavDir();
+    if (e.viewTransition) {
+      revealHandledByVT = true;
+      if (dir === 'forward' || dir === 'backward') {
+        e.viewTransition.types.add(dir);
+      }
+      return;
+    }
+    // Fallback page enter animation when cross-document View Transition didn't fire
+    if (dir && !reducedMotion.matches) {
+      var mainEl = document.querySelector('main');
+      if (mainEl) {
+        var cls = 'page-enter-' + dir;
+        mainEl.classList.add(cls);
+        mainEl.addEventListener('animationend', function () {
+          mainEl.classList.remove(cls);
+        }, { once: true });
+      }
+    }
+  });
+
+  // Fallback for browsers without onpagereveal (e.g. Firefox)
+  if (!('onpagereveal' in window) && !reducedMotion.matches) {
+    var fallbackDir = readNavDir();
+    if (fallbackDir) {
+      var mainNode = document.querySelector('main');
+      if (mainNode) {
+        var fCls = 'page-enter-' + fallbackDir;
+        mainNode.classList.add(fCls);
+        mainNode.addEventListener('animationend', function () {
+          mainNode.classList.remove(fCls);
+        }, { once: true });
+      }
+    }
+  }
+
+  /* 3. Liquid Theme Switch with View Transition Circular Wipe */
+  var schemeMeta = document.querySelector('meta[name="color-scheme"]');
+  var themeSwitches = Array.from(document.querySelectorAll('.liquid-theme-switch'));
+
+  function getStoredScheme() {
+    try {
+      var v = localStorage.getItem('color-scheme');
+      return v === 'light' || v === 'dark' ? v : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function getRenderedScheme() {
+    return getStoredScheme() || (darkQuery.matches ? 'dark' : 'light');
+  }
+
+  function applySchemeMeta(stored) {
+    var content = stored === 'light' || stored === 'dark' ? stored : 'light dark';
+    if (schemeMeta) schemeMeta.setAttribute('content', content);
+    var isDark = (stored || (darkQuery.matches ? 'dark' : 'light')) === 'dark';
+    themeSwitches.forEach(function (sw) {
+      sw.setAttribute('aria-checked', isDark ? 'true' : 'false');
+    });
+  }
+
+  applySchemeMeta(getStoredScheme());
+
+  darkQuery.addEventListener('change', function () {
+    if (!getStoredScheme()) applySchemeMeta(null);
+  });
+
+  window.addEventListener('storage', function (e) {
+    if (e.key === 'color-scheme') applySchemeMeta(getStoredScheme());
+  });
+
+  themeSwitches.forEach(function (sw) {
+    sw.addEventListener('click', function () {
+      var target = getRenderedScheme() === 'dark' ? 'light' : 'dark';
+      var system = darkQuery.matches ? 'dark' : 'light';
+
+      sw.classList.add('is-morphing');
+      setTimeout(function () { sw.classList.remove('is-morphing'); }, 220);
+
+      var commit = function () {
+        try {
+          if (target === system) {
+            localStorage.removeItem('color-scheme');
+            applySchemeMeta(null);
+          } else {
+            localStorage.setItem('color-scheme', target);
+            applySchemeMeta(target);
+          }
+        } catch (e) {
+          applySchemeMeta(target);
+        }
+      };
+
+      if (!document.startViewTransition || reducedMotion.matches) {
+        commit();
+        return;
+      }
+
+      var rect = sw.getBoundingClientRect();
+      var x = rect.left + rect.width / 2;
+      var y = rect.top + rect.height / 2;
+      var maxR = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y)
+      );
+
+      var transition;
+      try {
+        transition = document.startViewTransition({ update: commit, types: ['theme'] });
+      } catch (err) {
+        transition = document.startViewTransition(commit);
+      }
+
+      transition.ready.then(function () {
+        document.documentElement.animate(
+          {
+            clipPath: [
+              'circle(0px at ' + x + 'px ' + y + 'px)',
+              'circle(' + Math.ceil(maxR) + 'px at ' + x + 'px ' + y + 'px)'
+            ]
+          },
+          {
+            duration: 540,
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            pseudoElement: '::view-transition-new(root)'
+          }
+        );
+      }).catch(function () {});
+    });
+  });
+
+  /* 4. Responsive Single-Tree Navbar */
   var header = document.querySelector('.site-header');
   var inner = header && header.querySelector('.header-inner');
   var menu = document.getElementById('site-menu');
@@ -69,7 +256,292 @@
     }
   }
 
-  /* 3. Sticky TOC Scrollspy (native scroll-target-group + IntersectionObserver fallback) */
+  /* 5. Frosted Bubble Download Button State Machine (Preparing -> Downloading -> Ready) */
+  document.querySelectorAll('.btn-download').forEach(function (btn) {
+    var timers = [];
+    function clearAll() {
+      timers.forEach(clearTimeout);
+      timers = [];
+    }
+
+    btn.addEventListener('click', function (e) {
+      clearAll();
+      btn.classList.remove('is-preparing', 'is-downloading', 'is-done');
+
+      if (!reducedMotion.matches) {
+        var rect = btn.getBoundingClientRect();
+        var pulse = document.createElement('span');
+        pulse.className = 'dl-bubble-pulse';
+        pulse.style.left = (e.clientX ? e.clientX - rect.left : rect.width / 2) + 'px';
+        pulse.style.top = (e.clientY ? e.clientY - rect.top : rect.height / 2) + 'px';
+        btn.appendChild(pulse);
+        setTimeout(function () { pulse.remove(); }, 650);
+      }
+
+      var labelEl = btn.querySelector('.dl-label');
+      var isZh = document.documentElement.lang === 'zh-CN';
+      if (labelEl && !btn.dataset.origLabel) {
+        btn.dataset.origLabel = labelEl.textContent;
+      }
+
+      // Phase 1: Arrow drops into tray
+      btn.classList.add('is-preparing');
+      if (labelEl) labelEl.textContent = isZh ? '正在准备下载…' : 'Starting download…';
+
+      // Phase 2: Clean spinner while browser hands off installer
+      timers.push(setTimeout(function () {
+        btn.classList.remove('is-preparing');
+        btn.classList.add('is-downloading');
+      }, 360));
+
+      // Phase 3: Checkmark draw-in confirmation
+      timers.push(setTimeout(function () {
+        btn.classList.remove('is-downloading');
+        btn.classList.add('is-done');
+        if (labelEl) labelEl.textContent = isZh ? '安装程序已开始下载' : 'Installer downloading';
+      }, 1450));
+
+      // Return cleanly to idle
+      timers.push(setTimeout(function () {
+        btn.classList.remove('is-done');
+        if (labelEl && btn.dataset.origLabel) {
+          labelEl.textContent = btn.dataset.origLabel;
+        }
+      }, 3400));
+    });
+  });
+
+  /* 6. Back-to-Top Launch Animation & Smooth Scroll */
+  document.querySelectorAll('.back-to-top').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (!reducedMotion.matches) {
+        btn.classList.remove('is-launching');
+        void btn.offsetWidth;
+        btn.classList.add('is-launching');
+        setTimeout(function () { btn.classList.remove('is-launching'); }, 580);
+      }
+      window.scrollTo({
+        top: 0,
+        behavior: reducedMotion.matches ? 'auto' : 'smooth'
+      });
+    });
+  });
+
+  /* 7. Native Scroll-Snap Looping Carousel (assets/karussel/*.png) */
+  document.querySelectorAll('[data-carousel]').forEach(function (root) {
+    var track = root.querySelector('.carousel-track');
+    var slides = Array.from(track ? track.children : []);
+    var prevBtn = root.querySelector('[data-direction="previous"]');
+    var nextBtn = root.querySelector('[data-direction="next"]');
+    var markersWrap = root.querySelector('.carousel-markers');
+    var statusEl = root.querySelector('[role="status"]');
+    var counterEl = root.querySelector('.carousel-counter');
+
+    if (!track || slides.length === 0) return;
+
+    var canLoop = slides.length >= 3;
+    if (canLoop && !(window.CSS && CSS.supports && CSS.supports('order: sibling-count()'))) {
+      track.style.setProperty('--children-count', String(slides.length));
+    }
+
+    var markers = [];
+    if (markersWrap) {
+      markersWrap.innerHTML = '';
+      slides.forEach(function (slide, idx) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('aria-label', slide.getAttribute('data-marker-name') || ('Go to slide ' + (idx + 1)));
+        btn.addEventListener('click', function () { goToSlide(idx, true); });
+        markersWrap.appendChild(btn);
+        markers.push(btn);
+      });
+    }
+
+    var settledIndex = 0;
+    var lastMarkerIndex = -1;
+    var pendingTarget = null;
+    var pendingFromScroll = null;
+    var queuedDir = 0;
+    var rafId = 0;
+    var settleTimer = 0;
+
+    function getVisualOrder() {
+      return slides.slice().sort(function (a, b) {
+        return a.offsetLeft - b.offsetLeft;
+      });
+    }
+
+    function getNearestIndex() {
+      var center = track.scrollLeft + track.clientWidth / 2;
+      var bestIdx = 0;
+      var bestDist = Infinity;
+      slides.forEach(function (slide, i) {
+        var sc = slide.offsetLeft + slide.offsetWidth / 2;
+        var d = Math.abs(sc - center);
+        if (d < bestDist) {
+          bestDist = d;
+          bestIdx = i;
+        }
+      });
+      return bestIdx;
+    }
+
+    function syncMarkers(idx) {
+      if (idx === lastMarkerIndex) return;
+      lastMarkerIndex = idx;
+      markers.forEach(function (m, i) {
+        if (i === idx) m.setAttribute('aria-current', 'true');
+        else m.removeAttribute('aria-current');
+      });
+      if (counterEl) {
+        counterEl.textContent = String(idx + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+      }
+    }
+
+    function applyParking(idx, skipLock) {
+      if (!canLoop) return;
+      var anchor = slides[idx];
+      if (!anchor) return;
+      var before = anchor.offsetLeft;
+      var prevBehavior = track.style.scrollBehavior;
+
+      track.style.scrollSnapType = 'none';
+      track.style.scrollBehavior = 'auto';
+      if (!skipLock) track.style.overflowX = 'hidden';
+
+      if (idx === null) track.style.removeProperty('--current');
+      else track.style.setProperty('--current', String(idx));
+
+      var after = anchor.offsetLeft;
+      if (after !== before) {
+        track.scrollLeft += (after - before);
+      }
+
+      track.style.scrollSnapType = '';
+      track.style.scrollBehavior = prevBehavior;
+
+      if (!skipLock) {
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            track.style.overflowX = '';
+          });
+        });
+      }
+    }
+
+    function scrollToSlideElement(slide) {
+      var targetLeft = slide.offsetLeft - (track.clientWidth - slide.offsetWidth) / 2;
+      track.scrollTo({
+        left: targetLeft,
+        behavior: reducedMotion.matches ? 'auto' : 'smooth'
+      });
+    }
+
+    function step(dir) {
+      if (pendingTarget !== null && track.style.getPropertyValue('--current') === '') {
+        queuedDir = dir;
+        return;
+      }
+      var currentIdx = pendingTarget !== null ? pendingTarget : getNearestIndex();
+      var visual = getVisualOrder();
+      var vPos = visual.indexOf(slides[currentIdx]);
+      var nextVisual = visual[vPos + dir];
+      if (!nextVisual) return;
+      var targetIdx = slides.indexOf(nextVisual);
+      pendingTarget = targetIdx;
+      pendingFromScroll = Math.round(track.scrollLeft);
+      syncMarkers(targetIdx);
+      scrollToSlideElement(nextVisual);
+    }
+
+    function goToSlide(idx, fromMarker) {
+      if (idx === getNearestIndex() && pendingTarget === null) return;
+      if (fromMarker && canLoop) {
+        var cur = getNearestIndex();
+        applyParking(null, true);
+        var anchor = slides[cur];
+        if (anchor) {
+          var targetLeftNow = anchor.offsetLeft - (track.clientWidth - anchor.offsetWidth) / 2;
+          track.scrollTo({ left: targetLeftNow, behavior: 'auto' });
+        }
+      }
+      pendingTarget = idx;
+      pendingFromScroll = Math.round(track.scrollLeft);
+      syncMarkers(idx);
+      scrollToSlideElement(slides[idx]);
+    }
+
+    function onSettled(silent) {
+      var curScroll = Math.round(track.scrollLeft);
+      if (pendingTarget !== null && pendingFromScroll !== null && curScroll === pendingFromScroll && !reducedMotion.matches) {
+        return;
+      }
+      var idx = getNearestIndex();
+      var changed = idx !== settledIndex;
+      settledIndex = idx;
+      pendingTarget = null;
+      pendingFromScroll = null;
+
+      syncMarkers(idx);
+      if (canLoop) applyParking(idx, queuedDir !== 0);
+
+      if (!silent && changed && statusEl) {
+        var name = slides[idx].getAttribute('data-slide-title') || ('Slide ' + (idx + 1));
+        statusEl.textContent = name + ' (' + (idx + 1) + ' of ' + slides.length + ')';
+      }
+
+      if (queuedDir !== 0) {
+        var replay = queuedDir;
+        queuedDir = 0;
+        step(replay);
+      }
+    }
+
+    if (prevBtn) prevBtn.addEventListener('click', function () { step(-1); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { step(1); });
+
+    track.addEventListener('scroll', function () {
+      if (pendingTarget === null && !rafId) {
+        rafId = requestAnimationFrame(function () {
+          rafId = 0;
+          syncMarkers(getNearestIndex());
+        });
+      }
+      if (!('onscrollend' in window)) {
+        clearTimeout(settleTimer);
+        settleTimer = setTimeout(function () { onSettled(false); }, 140);
+      }
+    }, { passive: true });
+
+    if ('onscrollend' in window) {
+      track.addEventListener('scrollend', function () { onSettled(false); });
+    }
+
+    syncMarkers(0);
+    if (canLoop) applyParking(0, true);
+  });
+
+  /* 8. Staggered Scroll Reveals */
+  var revealNodes = Array.from(document.querySelectorAll('[data-reveal]'));
+  if (revealNodes.length > 0 && 'IntersectionObserver' in window && !reducedMotion.matches) {
+    document.documentElement.classList.add('reveal-ready');
+    var revObs = new IntersectionObserver(function (entries) {
+      var batch = 0;
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.style.setProperty('--reveal-delay', (batch * 50) + 'ms');
+          entry.target.classList.add('is-revealed');
+          revObs.unobserve(entry.target);
+          batch++;
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.04 });
+
+    revealNodes.forEach(function (el) { revObs.observe(el); });
+  }
+
+  /* 9. Sticky TOC Scrollspy ARIA Sync */
   var tocNav = document.querySelector('.doc-toc-nav');
   if (tocNav) {
     var tocLinks = Array.from(tocNav.querySelectorAll('a[href^="#"]'));

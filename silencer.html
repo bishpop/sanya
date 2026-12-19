@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
+<script>
+try {
+  var s = localStorage.getItem('color-scheme');
+  if (s === 'light' || s === 'dark') {
+    document.querySelector('meta[name="color-scheme"]').content = s;
+  }
+} catch (e) {}
+</script>
 <title>Silencer v2.2.4 — Engine Launcher</title>
 <meta name="description" content="Silencer v2.2.4 pairs a WPF workstation with a native C++17 non-causal DSP engine for BPM detection, measure-zero offset alignment, −8.0 LUFS normalization, OGG Vorbis prep, and DPAPI SSO.">
 <link rel="canonical" href="https://web.beatupengine.workers.dev/silencer">
@@ -15,7 +23,7 @@
 <meta property="og:image" content="https://web.beatupengine.workers.dev/assets/web/og-home.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body id="top">
@@ -42,12 +50,21 @@
         <li><a href="manual.html" data-en="Docs" data-zh="文档">Docs</a></li>
         <li><a href="/#access" data-en="Access" data-zh="访问">Access</a></li>
         <li class="nav-sep" aria-hidden="true"></li>
-        <li>
+                <li class="nav-controls-row">
           <div class="lang-switch" role="group" aria-label="Language">
             <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
-            <span class="lang-divider" aria-hidden="true">|</span>
             <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false" lang="zh-Hans">中文</button>
           </div>
+
+          <button type="button" class="liquid-theme-switch" role="switch" aria-checked="false" aria-label="Toggle dark mode">
+            <span class="switch-icon switch-icon--sun" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+            </span>
+            <span class="switch-icon switch-icon--moon" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </span>
+            <span class="switch-thumb" aria-hidden="true"></span>
+          </button>
         </li>
         <li>
           <a class="github-link" href="https://github.com/bishpop" target="_blank" rel="noopener">
@@ -82,21 +99,16 @@
       </header>
 
       <figure class="doc-media">
-        <div class="media-placeholder">
-          <div class="media-placeholder-inner">
-            <img src="assets/web/icons/sl.png" alt="" width="48" height="48">
-            <span>Silencer v2.2.4 — WPF Audio Workstation (Windows)</span>
-          </div>
-        </div>
+        <img src="assets/karussel/silencer.png" alt="Silencer v2.2.4 screenshot" width="1140" height="740" fetchpriority="high" decoding="async">
         <figcaption>Drag-and-drop audio analysis, Timing Editor, and real-time DSP diagnostics inside Silencer.</figcaption>
       </figure>
 
-      <section class="doc-section" id="what-it-does" tabindex="-1">
+      <section class="doc-section" data-reveal id="what-it-does" tabindex="-1">
         <h2>What it does</h2>
         <p>Silencer prepares raw music tracks before chart conversion or editing. It pairs a WPF desktop workstation with a native C++17 non-causal audio engine to measure exact BPM, measure-zero offset, and MADI counts without phase lag. Tracks are automatically loudness-normalized and encoded into client-ready OGG Vorbis or WAV output.</p>
       </section>
 
-      <section class="doc-section" id="features" tabindex="-1">
+      <section class="doc-section" data-reveal id="features" tabindex="-1">
         <h2>Features</h2>
         <ul class="feature-list">
           <li><strong>C++17 non-causal BPM &amp; offset engine</strong> — estimates tempo, sub-millisecond measure-zero offset (e.g. <code>−0.353 s</code>), Start MADI, and Total MADI across the full track.</li>
@@ -108,7 +120,7 @@
         </ul>
       </section>
 
-      <section class="doc-section" id="workflow" tabindex="-1">
+      <section class="doc-section" data-reveal id="workflow" tabindex="-1">
         <h2>In the workflow</h2>
         <ol class="stage-strip" role="list">
           <li class="stage-chip is-current">01 Prep</li>
@@ -125,7 +137,7 @@
         </div>
       </section>
 
-      <section class="doc-section" id="access" tabindex="-1">
+      <section class="doc-section" data-reveal id="access" tabindex="-1">
         <h2>Requirements &amp; access</h2>
         <dl class="spec-dl">
           <div class="spec-row"><dt>Platform</dt><dd>Windows 10 / 11 (x64)</dd></div>
@@ -135,11 +147,18 @@
           <div class="spec-row"><dt>Package</dt><dd><code>Silencer.enc</code> → <code>apps\Silencer\Silencer.exe</code></dd></div>
         </dl>
         <div class="doc-actions">
-          <a class="btn btn-primary" href="https://github.com/bishpop/enginelauncher-storage/releases/download/v1.0/EngineLauncher_Online_Setup.exe" target="_blank" rel="noopener">Download Engine Launcher</a>
+          <a class="btn btn-download" href="https://github.com/bishpop/enginelauncher-storage/releases/download/v1.0/EngineLauncher_Online_Setup.exe" target="_blank" rel="noopener">
+            <span class="dl-icon-wrap" aria-hidden="true">
+              <svg class="dl-icon-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
+              <svg class="dl-icon-spinner" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-6.2-8.56"/></svg>
+              <svg class="dl-icon-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            <span class="dl-label">Download Engine Launcher</span>
+          </a>
         </div>
       </section>
 
-      <section class="doc-section" id="reading" tabindex="-1">
+      <section class="doc-section" data-reveal id="reading" tabindex="-1">
         <h2>Further reading</h2>
         <ul class="reading-list" role="list">
           <li>
@@ -157,7 +176,7 @@
         </ul>
       </section>
 
-      <section class="doc-section" id="changelog" tabindex="-1">
+      <section class="doc-section" data-reveal id="changelog" tabindex="-1">
         <h2>Changelog</h2>
         <ul class="changelog-list" role="list">
           <li class="changelog-item">
@@ -176,7 +195,7 @@
       </section>
 
       <nav class="doc-pager" aria-label="Tool navigation">
-        <a class="pager-link" href="shooting-star.html">
+        <a class="pager-link pager-link--prev" href="shooting-star.html">
           <span class="pager-label">← Previous</span>
           <span class="pager-title">Shooting Star</span>
         </a>
@@ -206,7 +225,12 @@
     <span>© 2026 Engine Launcher</span>
     <div class="footer-links">
       <a href="https://github.com/bishpop" target="_blank" rel="noopener">GitHub</a>
-      <a href="#top">Back to top ↑</a>
+      <a class="back-to-top" href="#top">
+        <span class="btt-arrow" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg>
+        </span>
+        <span>Back to top</span>
+      </a>
     </div>
   </div>
 </footer>

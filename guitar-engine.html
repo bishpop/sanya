@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
+<script>
+try {
+  var s = localStorage.getItem('color-scheme');
+  if (s === 'light' || s === 'dark') {
+    document.querySelector('meta[name="color-scheme"]').content = s;
+  }
+} catch (e) {}
+</script>
 <title>Guitar v0.1.5.1 — Engine Launcher</title>
 <meta name="description" content="Guitar v0.1.5.1 simulates Audition Online's Guitar mode with a native C++ 3D highway, 192-tick snap editor, Strum &amp; Bend sustains, FlameOut overdrive, v300 CSV support, and dual-track audio.">
 <link rel="canonical" href="https://web.beatupengine.workers.dev/guitar-engine">
@@ -15,7 +23,7 @@
 <meta property="og:image" content="https://web.beatupengine.workers.dev/assets/web/og-home.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body id="top">
@@ -42,12 +50,21 @@
         <li><a href="manual.html" data-en="Docs" data-zh="文档">Docs</a></li>
         <li><a href="/#access" data-en="Access" data-zh="访问">Access</a></li>
         <li class="nav-sep" aria-hidden="true"></li>
-        <li>
+                <li class="nav-controls-row">
           <div class="lang-switch" role="group" aria-label="Language">
             <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
-            <span class="lang-divider" aria-hidden="true">|</span>
             <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false" lang="zh-Hans">中文</button>
           </div>
+
+          <button type="button" class="liquid-theme-switch" role="switch" aria-checked="false" aria-label="Toggle dark mode">
+            <span class="switch-icon switch-icon--sun" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+            </span>
+            <span class="switch-icon switch-icon--moon" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </span>
+            <span class="switch-thumb" aria-hidden="true"></span>
+          </button>
         </li>
         <li>
           <a class="github-link" href="https://github.com/bishpop" target="_blank" rel="noopener">
@@ -82,21 +99,16 @@
       </header>
 
       <figure class="doc-media">
-        <div class="media-placeholder">
-          <div class="media-placeholder-inner">
-            <img src="assets/web/icons/gt.png" alt="" width="48" height="48">
-            <span>Guitar v0.1.5.1 — 3D Perspective Highway &amp; 192-Tick Editor</span>
-          </div>
-        </div>
+        <img src="assets/web/guitar-engine.webp" alt="Guitar v0.1.5.1 F3 Split View pairing a 3D perspective guitar highway and FlameOut gauge with a 2D 192-tick timeline editor" width="1280" height="720" fetchpriority="high" decoding="async">
         <figcaption>Dual-pane Split View (F3): 2D 192-tick timeline editor paired with the live 3D highway.</figcaption>
       </figure>
 
-      <section class="doc-section" id="what-it-does" tabindex="-1">
+      <section class="doc-section" data-reveal id="what-it-does" tabindex="-1">
         <h2>What it does</h2>
         <p>Guitar simulates Audition Online's Guitar mode on a native C++ 3D perspective highway alongside an interactive 192-tick 2D timeline editor. It supports full Strum, No-Strum, Bend sustain, and FlameOut overdrive mechanics while streaming synchronized Backing and Guitar audio stems. Charts round-trip cleanly through the official 13-type v300 <code>.csv</code> specification.</p>
       </section>
 
-      <section class="doc-section" id="features" tabindex="-1">
+      <section class="doc-section" data-reveal id="features" tabindex="-1">
         <h2>Features</h2>
         <ul class="feature-list">
           <li><strong>3D perspective highway &amp; FlameOut</strong> — renders the exact client projection (<code>Y = 265 + 439·s(u)</code> to receptor <code>Y = 704</code>) with SPARK HUD and <code>≥ 500</code> FlameOut overdrive.</li>
@@ -108,7 +120,7 @@
         </ul>
       </section>
 
-      <section class="doc-section" id="workflow" tabindex="-1">
+      <section class="doc-section" data-reveal id="workflow" tabindex="-1">
         <h2>In the workflow</h2>
         <ol class="stage-strip" role="list">
           <li class="stage-chip">01 Prep</li>
@@ -123,7 +135,7 @@
         </div>
       </section>
 
-      <section class="doc-section" id="access" tabindex="-1">
+      <section class="doc-section" data-reveal id="access" tabindex="-1">
         <h2>Requirements &amp; access</h2>
         <dl class="spec-dl">
           <div class="spec-row"><dt>Platform</dt><dd>Windows 10 / 11 (x64)</dd></div>
@@ -133,11 +145,15 @@
           <div class="spec-row"><dt>Package</dt><dd><code>GuitarEngine.enc</code> → <code>apps\GuitarEngine\GuitarEngine.exe</code></dd></div>
         </dl>
         <div class="doc-actions">
-          <a class="btn btn-primary" href="https://github.com/bishpop/enginelauncher-storage/releases/download/v1.0/EngineLauncher_Online_Setup.exe" target="_blank" rel="noopener">Download Engine Launcher</a>
+          <a class="btn btn-primary btn-download" href="https://github.com/bishpop/enginelauncher-storage/releases/download/v1.0/EngineLauncher_Online_Setup.exe" target="_blank" rel="noopener">
+            <svg class="dl-icon-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13m0 0-5-5m5 5 5-5M4 20h16"/></svg>
+            <svg class="dl-icon-check" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <span class="dl-label">Download Engine Launcher</span>
+          </a>
         </div>
       </section>
 
-      <section class="doc-section" id="reading" tabindex="-1">
+      <section class="doc-section" data-reveal id="reading" tabindex="-1">
         <h2>Further reading</h2>
         <ul class="reading-list" role="list">
           <li>
@@ -149,7 +165,7 @@
         </ul>
       </section>
 
-      <section class="doc-section" id="changelog" tabindex="-1">
+      <section class="doc-section" data-reveal id="changelog" tabindex="-1">
         <h2>Changelog</h2>
         <ul class="changelog-list" role="list">
           <li class="changelog-item">
