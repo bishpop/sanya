@@ -676,7 +676,11 @@
     'Next slide': '下一张预览',
     'Toggle dark mode': '切换深色/浅色模式',
     'Eight private desktop engines, converters, and audio utilities delivered through Engine Launcher, paired with open mode-by-mode charting guides.': '八款通过 Engine Launcher 分发的私有桌面引擎、转换器与音频工具，搭配公开的分模式制谱指南。',
-    'Edit and playtest charts directly inside native engines for all four rhythm modes.': '在四大节奏模式的原生引擎中直接编辑与实测谱面。'
+    'Edit and playtest charts directly inside native engines for all four rhythm modes.': '在四大节奏模式的原生引擎中直接编辑与实测谱面。',
+    'Windows engines and chart tools for rhythm games.': '面向节奏游戏的 Windows 引擎与制谱工具。',
+    'Eight private desktop tools delivered through Engine Launcher, alongside open charting guides for each mode.': '八款通过 Engine Launcher 分发的私有桌面工具，搭配各模式的公开制谱指南。',
+    'Four connected stages from raw audio to a playtested chart.': '从原始音频到实测完成的四个衔接步骤。',
+    'Open any module for version details, Beta channels, and system requirements.': '打开任意模块查看版本详情、Beta 通道与系统要求。'
   };
 
   var titles = {
@@ -718,39 +722,164 @@
     return leading + replacement + trailing;
   }
   var currentLang = 'en';
+  var morphGen = 0;
+  var activeMorphTimers = [];
+  var activeCleanups = [];
   var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  var hasSegmenter = typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function';
+
+  function splitGraphemes(str, locale) {
+    if (!str) return [];
+    if (hasSegmenter) {
+      var seg = new Intl.Segmenter(locale, { granularity: 'grapheme' });
+      var out = [];
+      for (var part of seg.segment(str)) {
+        out.push(part.segment);
+      }
+      return out;
+    }
+    return Array.from(str);
+  }
+
+  function cancelActiveMorphs() {
+    morphGen++;
+    activeMorphTimers.forEach(function (id) { clearTimeout(id); });
+    activeMorphTimers = [];
+    activeCleanups.forEach(function (fn) { fn(); });
+    activeCleanups = [];
+  }
+
+  function isVisibleForMorph(el) {
+    if (!el || !el.isConnected) return false;
+    var r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && r.bottom > -80 && r.top < window.innerHeight + 80;
+  }
+
+  /* Zero-jitter grapheme-by-grapheme reveal: locks final text layout immediately,
+     animates each character sequentially L->R (EN->ZH) or R->L (ZH->EN),
+     then cleanly unwraps back to the original plain Text node. */
+  function animateGraphemeReveal(node, isTextNode, toText, dir, baseDelay, gen) {
+    var parent = isTextNode ? node.parentElement : node;
+    if (!parent || !parent.isConnected) {
+      if (isTextNode) node.nodeValue = toText;
+      else node.textContent = toText;
+      return;
+    }
+
+    var graphemes = splitGraphemes(toText, dir === 'ltr' ? 'zh-Hans' : 'en');
+    if (graphemes.length === 0) {
+      if (isTextNode) node.nodeValue = toText;
+      else node.textContent = toText;
+      return;
+    }
+
+    var wrapper = document.createElement('span');
+    wrapper.className = 'char-morph-wrap';
+    var total = graphemes.length;
+    var maxWave = Math.min(340, total * 18);
+    var step = total > 1 ? maxWave / (total - 1) : 0;
+
+    for (var i = 0; i < total; i++) {
+      var ch = graphemes[i];
+      if (/^\s+$/.test(ch)) {
+        wrapper.appendChild(document.createTextNode(ch));
+      } else {
+        var span = document.createElement('span');
+        span.className = 'char-glyph is-morph-in';
+        var orderIdx = dir === 'ltr' ? i : (total - 1 - i);
+        span.style.animationDelay = Math.round(baseDelay + orderIdx * step) + 'ms';
+        span.textContent = ch;
+        wrapper.appendChild(span);
+      }
+    }
+
+    var finished = false;
+    function restorePlain() {
+      if (finished) return;
+      finished = true;
+      if (isTextNode) {
+        node.nodeValue = toText;
+        if (wrapper.parentNode) {
+          wrapper.parentNode.replaceChild(node, wrapper);
+        }
+      } else {
+        node.textContent = toText;
+      }
+    }
+
+    if (isTextNode) {
+      if (node.parentNode) {
+        node.parentNode.replaceChild(wrapper, node);
+      } else {
+        node.nodeValue = toText;
+        return;
+      }
+    } else {
+      node.textContent = '';
+      node.appendChild(wrapper);
+    }
+
+    activeCleanups.push(restorePlain);
+    var totalMs = Math.round(baseDelay + maxWave + 260);
+    var tid = setTimeout(function () {
+      if (morphGen === gen) restorePlain();
+    }, totalMs);
+    activeMorphTimers.push(tid);
+  }
 
   function applyLanguage(lang, animate) {
+    cancelActiveMorphs();
+    var gen = morphGen;
     var isChinese = lang === 'zh';
-    var changedTargets = new Set();
+    var canAnimate = animate && !(reducedMotion && reducedMotion.matches);
+    var dir = isChinese ? 'ltr' : 'rtl';
+    var visibleIdx = 0;
 
     textNodes.forEach(function (item) {
+      var prevVal = item.node.nodeValue;
       var nextVal = isChinese && Object.prototype.hasOwnProperty.call(zh, item.key)
         ? preserveWhitespace(item.original, zh[item.key])
         : item.original;
-      if (item.node.nodeValue !== nextVal) {
-        item.node.nodeValue = nextVal;
-        if (animate && item.node.parentElement) changedTargets.add(item.node.parentElement);
+      if (prevVal !== nextVal) {
+        if (canAnimate && isVisibleForMorph(item.node.parentElement)) {
+          animateGraphemeReveal(item.node, true, nextVal, dir, Math.min(visibleIdx * 14, 140), gen);
+          visibleIdx++;
+        } else {
+          item.node.nodeValue = nextVal;
+        }
       }
     });
     document.querySelectorAll('[data-nav-en]').forEach(function (label) {
+      var prevVal = label.textContent;
       var nextVal = isChinese ? (label.getAttribute('data-nav-zh') || label.getAttribute('data-nav-en') || '') : (label.getAttribute('data-nav-en') || '');
-      if (label.textContent !== nextVal) {
-        label.textContent = nextVal;
-        if (animate) changedTargets.add(label);
+      if (prevVal !== nextVal) {
+        if (canAnimate && isVisibleForMorph(label)) {
+          animateGraphemeReveal(label, false, nextVal, dir, Math.min(visibleIdx * 12, 120), gen);
+          visibleIdx++;
+        } else {
+          label.textContent = nextVal;
+        }
       }
     });
     document.querySelectorAll('[data-en][data-zh]').forEach(function (label) {
+      var prevVal = label.textContent;
       var nextVal = isChinese ? (label.getAttribute('data-zh') || label.getAttribute('data-en') || '') : (label.getAttribute('data-en') || '');
-      if (label.textContent !== nextVal) {
-        label.textContent = nextVal;
-        if (animate) changedTargets.add(label);
+      if (prevVal !== nextVal) {
+        if (canAnimate && isVisibleForMorph(label)) {
+          animateGraphemeReveal(label, false, nextVal, dir, Math.min(visibleIdx * 12, 120), gen);
+          visibleIdx++;
+        } else {
+          label.textContent = nextVal;
+        }
       }
     });
     document.querySelectorAll('.btn-download').forEach(function (btn) {
       var lbl = btn.querySelector('.dl-label');
       if (lbl && !btn.classList.contains('is-preparing') && !btn.classList.contains('is-downloading') && !btn.classList.contains('is-done')) {
-        btn.dataset.origLabel = lbl.textContent;
+        var targetLbl = isChinese && Object.prototype.hasOwnProperty.call(zh, 'Download Online Installer')
+          ? (btn.dataset.enLabel ? (zh[btn.dataset.enLabel] || btn.dataset.enLabel) : (zh[lbl.textContent.trim()] || lbl.textContent))
+          : (btn.dataset.enLabel || lbl.textContent);
+        btn.dataset.origLabel = targetLbl;
       }
     });
     attrNodes.forEach(function (item) {
@@ -771,6 +900,9 @@
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
+    document.querySelectorAll('.lang-switch').forEach(function (sw) {
+      sw.classList.toggle('is-zh', isChinese);
+    });
     document.querySelectorAll('.lang-code').forEach(function (code) {
       code.textContent = lang === 'zh' ? '中文' : 'EN';
     });
@@ -778,30 +910,9 @@
       label.textContent = lang === 'zh' ? (label.getAttribute('data-zh') || label.getAttribute('data-en') || '') : (label.getAttribute('data-en') || '');
     });
 
-    // Directional text wipe: EN -> ZH (left-to-right), ZH -> EN (right-to-left)
-    if (animate && changedTargets.size > 0 && !(reducedMotion && reducedMotion.matches)) {
-      var wipeClass = isChinese ? 'lang-wipe-ltr' : 'lang-wipe-rtl';
-      var list = Array.from(changedTargets).filter(function (el) {
-        if (!el || !el.isConnected) return false;
-        var r = el.getBoundingClientRect();
-        return r.width > 0 && r.height > 0 && r.bottom > -120 && r.top < window.innerHeight + 120;
-      });
-      list.forEach(function (el) {
-        el.classList.remove('lang-wipe-ltr', 'lang-wipe-rtl');
-      });
-      void document.body.offsetWidth;
-      list.forEach(function (el, idx) {
-        el.style.setProperty('--lang-delay', Math.min(idx * 18, 220) + 'ms');
-        el.classList.add(wipeClass);
-        el.addEventListener('animationend', function () {
-          el.classList.remove(wipeClass);
-          el.style.removeProperty('--lang-delay');
-        }, { once: true });
-      });
-    }
-
     currentLang = lang;
     try { localStorage.setItem('sanya-language', lang); } catch (e) { /* Storage may be disabled. */ }
+    try { window.dispatchEvent(new CustomEvent('langchange', { detail: { lang: lang } })); } catch (e) {}
   }
   var initial = 'en';
   try {

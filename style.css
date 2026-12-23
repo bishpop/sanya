@@ -1,11 +1,12 @@
 /* ==========================================================================
-   Engine Launcher — Frosted Liquid Glass Design System
-   - Clean Bright Mode & Rich Obsidian Dark Mode with Liquid View-Transition Switch
-   - Pure Frosted Glass Bubble buttons (no gradients, no shine sweeps, reactive spring)
-   - Directional EN <-> ZH text wipe animations (L->R for ZH, R->L for EN)
-   - Cross-Document & Directional View Transitions (Next, Previous, Navbar)
-   - Native Scroll-Snap Looping Carousel for assets/karussel/*.png + Official App Icons
-   - Tactile Back-to-Top bubble with hover float & click launch animation
+   Engine Launcher — Hyper-Realistic Frosted Soap-Bubble Design System
+   - Neutral Studio Alabaster (Bright) & Pure Obsidian Carbon (Dark)
+   - Zero AI glows, zero ambient background orbs, crisp architectural contrast
+   - Apple iOS-grade Frosted Glass & Thin-Film Iridescent Soap Bubbles
+   - Navbar active bubble pop -> micro-droplets -> fresh bubble inflate
+   - Button near-burst surface-tension wobble + pointer soap-bubble physics
+   - Grapheme-by-grapheme EN <-> ZH character morph styling
+   - Mobile-first flex from 320px upward (44px touch targets, safe areas)
    ========================================================================== */
 
 @layer reset, tokens, base, layout, components, motion, utilities;
@@ -41,7 +42,7 @@
 }
 
 /* ==========================================================================
-   2. Design Tokens — Clean Bright Mode & Rich Obsidian Dark Mode
+   2. Design Tokens — Studio Alabaster (Bright) & Obsidian Carbon (Dark)
    ========================================================================== */
 @layer tokens {
   :root {
@@ -54,102 +55,117 @@
       color-scheme: light;
     }
 
-    /* Tier 1 — Clean Bright Mode */
-    --l-bg: #f4f6fb;
-    --l-bg-subtle: #eaeef7;
-    --l-stage-bg: #e7ecf5;
-    --l-surface: rgba(255, 255, 255, 0.72);
+    /* Tier 1 — Bright Mode (Studio Alabaster + Precision Steel-Cobalt) */
+    --l-bg: #f5f6f8;
+    --l-bg-subtle: #ebedf2;
+    --l-stage-bg: #e5e8ef;
+    --l-surface: rgba(255, 255, 255, 0.80);
     --l-surface-solid: #ffffff;
-    --l-surface-hover: rgba(255, 255, 255, 0.92);
-    --l-bubble-bg: rgba(255, 255, 255, 0.78);
-    --l-bubble-bg-hover: rgba(255, 255, 255, 0.96);
-    --l-bubble-primary: rgba(15, 19, 31, 0.08);
-    --l-bubble-primary-hover: rgba(109, 40, 217, 0.14);
-    --l-ink: #0f131f;
-    --l-ink-muted: #454e66;
-    --l-ink-subtle: #606a84;
-    --l-border: rgba(15, 19, 31, 0.11);
-    --l-border-strong: rgba(15, 19, 31, 0.22);
-    --l-glass-specular: rgba(255, 255, 255, 0.94);
-    --l-glass-edge: rgba(15, 19, 31, 0.08);
-    --l-glass-tint: rgba(255, 255, 255, 0.54);
-    --l-accent: #6d28d9;
-    --l-accent-hover: #5b21b6;
+    --l-surface-hover: rgba(255, 255, 255, 0.96);
+    --l-ink: #0e141f;
+    --l-ink-muted: #465063;
+    --l-ink-subtle: #606c80;
+    --l-border: rgba(14, 20, 31, 0.09);
+    --l-border-strong: rgba(14, 20, 31, 0.17);
+    --l-accent: #1d4ed8;
+    --l-accent-hover: #1e40af;
     --l-accent-ink: #ffffff;
-    --l-accent-soft: rgba(109, 40, 217, 0.11);
-    --l-orb-1: rgba(124, 58, 237, 0.13);
-    --l-orb-2: rgba(56, 189, 248, 0.12);
-    --l-orb-3: rgba(148, 163, 184, 0.12);
-    --l-shadow-sm: 0 2px 10px -2px rgba(15, 23, 42, 0.07), 0 1px 2px rgba(15, 23, 42, 0.04);
-    --l-shadow-glass: 0 14px 36px -14px rgba(15, 23, 42, 0.14), 0 2px 8px -2px rgba(15, 23, 42, 0.06);
-    --l-shadow-bubble: 0 8px 20px -8px rgba(15, 23, 42, 0.18), inset 0 1px 1px rgba(255, 255, 255, 0.95), inset 0 -2px 4px rgba(15, 23, 42, 0.05);
-    --l-shadow-bubble-hover: 0 14px 28px -10px rgba(109, 40, 217, 0.24), inset 0 1px 1px rgba(255, 255, 255, 1), inset 0 -2px 5px rgba(15, 23, 42, 0.06);
-    --l-scroll-track: #eaeef7;
-    --l-scroll-thumb: #9aa4bc;
+    --l-accent-soft: rgba(29, 78, 216, 0.08);
 
-    /* Tier 1 — Deep Obsidian Dark Mode */
-    --d-bg: #07090f;
-    --d-bg-subtle: #0e121d;
-    --d-stage-bg: #0a0d15;
-    --d-surface: rgba(20, 25, 39, 0.64);
-    --d-surface-solid: #131827;
-    --d-surface-hover: rgba(30, 38, 58, 0.8);
-    --d-bubble-bg: rgba(255, 255, 255, 0.08);
-    --d-bubble-bg-hover: rgba(255, 255, 255, 0.14);
-    --d-bubble-primary: rgba(255, 255, 255, 0.11);
-    --d-bubble-primary-hover: rgba(167, 139, 250, 0.2);
-    --d-ink: #f2f5ff;
-    --d-ink-muted: #a4aec7;
-    --d-ink-subtle: #828da8;
-    --d-border: rgba(255, 255, 255, 0.11);
-    --d-border-strong: rgba(255, 255, 255, 0.23);
-    --d-glass-specular: rgba(255, 255, 255, 0.24);
-    --d-glass-edge: rgba(0, 0, 0, 0.36);
-    --d-glass-tint: rgba(255, 255, 255, 0.05);
-    --d-accent: #a78bfa;
-    --d-accent-hover: #c4b5fd;
-    --d-accent-ink: #07090f;
-    --d-accent-soft: rgba(167, 139, 250, 0.16);
-    --d-orb-1: rgba(139, 92, 246, 0.2);
-    --d-orb-2: rgba(56, 189, 248, 0.14);
-    --d-orb-3: rgba(100, 116, 139, 0.12);
-    --d-shadow-sm: 0 4px 16px -4px rgba(0, 0, 0, 0.45);
-    --d-shadow-glass: 0 20px 48px -16px rgba(0, 0, 0, 0.72), 0 4px 14px -4px rgba(0, 0, 0, 0.45);
-    --d-shadow-bubble: 0 10px 26px -10px rgba(0, 0, 0, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.28), inset 0 -2px 5px rgba(0, 0, 0, 0.32);
-    --d-shadow-bubble-hover: 0 16px 32px -10px rgba(0, 0, 0, 0.78), inset 0 1px 1px rgba(255, 255, 255, 0.38), inset 0 -2px 6px rgba(0, 0, 0, 0.35);
-    --d-scroll-track: #0c101a;
-    --d-scroll-thumb: #4b5675;
+    /* Apple WWDC25 Liquid Glass tokens (Bright) */
+    --l-glass-fill: rgba(255, 255, 255, 0.34);
+    --l-glass-fill-hover: rgba(255, 255, 255, 0.50);
+    --l-glass-rim: rgba(255, 255, 255, 0.78);
+    --l-glass-edge-outer: rgba(14, 20, 31, 0.12);
+    --l-glass-edge-hover: rgba(29, 78, 216, 0.28);
+    --l-glass-spec: rgba(255, 255, 255, 0.92);
+    --l-glass-caustic-a: rgba(96, 165, 250, 0.42);
+    --l-glass-caustic-b: rgba(244, 114, 182, 0.34);
+    --l-glass-caustic-c: rgba(52, 211, 153, 0.32);
+    --l-shadow-sm: 0 1px 2px rgba(14, 20, 31, 0.05), 0 4px 12px -4px rgba(14, 20, 31, 0.06);
+    --l-shadow-glass: 0 12px 30px -12px rgba(14, 20, 31, 0.14), 0 2px 6px -2px rgba(14, 20, 31, 0.05);
+    --l-shadow-liquid:
+      0 8px 22px -10px rgba(14, 20, 31, 0.22),
+      0 1px 2px rgba(14, 20, 31, 0.06),
+      inset 0 1px 0.5px rgba(255, 255, 255, 0.94),
+      inset 0 -1px 1px rgba(14, 20, 31, 0.06);
+    --l-shadow-liquid-hover:
+      0 12px 28px -10px rgba(14, 20, 31, 0.26),
+      0 2px 5px rgba(14, 20, 31, 0.08),
+      inset 0 1.5px 1px #ffffff,
+      inset 0 -1.5px 2px rgba(14, 20, 31, 0.08);
+    --l-scroll-track: #ebedf2;
+    --l-scroll-thumb: #94a3b8;
 
-    /* Tier 2 — Semantic Tokens (Fallback without light-dark()) */
+    /* Tier 1 — Dark Mode (Pure Obsidian Carbon + Crisp Sky-Cobalt) */
+    --d-bg: #0b0d11;
+    --d-bg-subtle: #11151d;
+    --d-stage-bg: #0e1118;
+    --d-surface: rgba(20, 24, 33, 0.78);
+    --d-surface-solid: #151a24;
+    --d-surface-hover: rgba(28, 34, 46, 0.90);
+    --d-ink: #f1f5f9;
+    --d-ink-muted: #98a4b8;
+    --d-ink-subtle: #7f8da3;
+    --d-border: rgba(241, 245, 249, 0.09);
+    --d-border-strong: rgba(241, 245, 249, 0.19);
+    --d-accent: #60a5fa;
+    --d-accent-hover: #93c5fd;
+    --d-accent-ink: #0b0d11;
+    --d-accent-soft: rgba(96, 165, 250, 0.13);
+
+    /* Apple WWDC25 Liquid Glass tokens (Dark) */
+    --d-glass-fill: rgba(255, 255, 255, 0.07);
+    --d-glass-fill-hover: rgba(255, 255, 255, 0.12);
+    --d-glass-rim: rgba(255, 255, 255, 0.30);
+    --d-glass-edge-outer: rgba(255, 255, 255, 0.16);
+    --d-glass-edge-hover: rgba(147, 197, 253, 0.36);
+    --d-glass-spec: rgba(255, 255, 255, 0.42);
+    --d-glass-caustic-a: rgba(96, 165, 250, 0.36);
+    --d-glass-caustic-b: rgba(244, 114, 182, 0.28);
+    --d-glass-caustic-c: rgba(52, 211, 153, 0.28);
+    --d-shadow-sm: 0 2px 10px -2px rgba(0, 0, 0, 0.42);
+    --d-shadow-glass: 0 18px 40px -14px rgba(0, 0, 0, 0.68), 0 2px 10px -2px rgba(0, 0, 0, 0.38);
+    --d-shadow-liquid:
+      0 10px 26px -10px rgba(0, 0, 0, 0.64),
+      inset 0 1px 0.5px rgba(255, 255, 255, 0.34),
+      inset 0 -1px 1.5px rgba(0, 0, 0, 0.42);
+    --d-shadow-liquid-hover:
+      0 14px 32px -10px rgba(0, 0, 0, 0.78),
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.46),
+      inset 0 -1.5px 2px rgba(0, 0, 0, 0.48);
+    --d-scroll-track: #0e1118;
+    --d-scroll-thumb: #3b4456;
+
+    /* Tier 2 — Semantic Tokens */
     --bg: var(--l-bg);
     --bg-subtle: var(--l-bg-subtle);
     --stage-bg: var(--l-stage-bg);
     --surface: var(--l-surface);
     --surface-solid: var(--l-surface-solid);
     --surface-hover: var(--l-surface-hover);
-    --bubble-bg: var(--l-bubble-bg);
-    --bubble-bg-hover: var(--l-bubble-bg-hover);
-    --bubble-primary: var(--l-bubble-primary);
-    --bubble-primary-hover: var(--l-bubble-primary-hover);
     --ink: var(--l-ink);
     --ink-muted: var(--l-ink-muted);
     --ink-subtle: var(--l-ink-subtle);
     --border: var(--l-border);
     --border-strong: var(--l-border-strong);
-    --glass-specular: var(--l-glass-specular);
-    --glass-edge: var(--l-glass-edge);
-    --glass-tint: var(--l-glass-tint);
     --accent: var(--l-accent);
     --accent-hover: var(--l-accent-hover);
     --accent-ink: var(--l-accent-ink);
     --accent-soft: var(--l-accent-soft);
-    --orb-1: var(--l-orb-1);
-    --orb-2: var(--l-orb-2);
-    --orb-3: var(--l-orb-3);
+    --glass-fill: var(--l-glass-fill);
+    --glass-fill-hover: var(--l-glass-fill-hover);
+    --glass-rim: var(--l-glass-rim);
+    --glass-edge-outer: var(--l-glass-edge-outer);
+    --glass-edge-hover: var(--l-glass-edge-hover);
+    --glass-spec: var(--l-glass-spec);
+    --glass-caustic-a: var(--l-glass-caustic-a);
+    --glass-caustic-b: var(--l-glass-caustic-b);
+    --glass-caustic-c: var(--l-glass-caustic-c);
     --shadow-sm: var(--l-shadow-sm);
     --shadow-glass: var(--l-shadow-glass);
-    --shadow-bubble: var(--l-shadow-bubble);
-    --shadow-bubble-hover: var(--l-shadow-bubble-hover);
+    --shadow-liquid: var(--l-shadow-liquid);
+    --shadow-liquid-hover: var(--l-shadow-liquid-hover);
     --scroll-track: var(--l-scroll-track);
     --scroll-thumb: var(--l-scroll-thumb);
 
@@ -160,29 +176,28 @@
       --surface: var(--d-surface);
       --surface-solid: var(--d-surface-solid);
       --surface-hover: var(--d-surface-hover);
-      --bubble-bg: var(--d-bubble-bg);
-      --bubble-bg-hover: var(--d-bubble-bg-hover);
-      --bubble-primary: var(--d-bubble-primary);
-      --bubble-primary-hover: var(--d-bubble-primary-hover);
       --ink: var(--d-ink);
       --ink-muted: var(--d-ink-muted);
       --ink-subtle: var(--d-ink-subtle);
       --border: var(--d-border);
       --border-strong: var(--d-border-strong);
-      --glass-specular: var(--d-glass-specular);
-      --glass-edge: var(--d-glass-edge);
-      --glass-tint: var(--d-glass-tint);
       --accent: var(--d-accent);
       --accent-hover: var(--d-accent-hover);
       --accent-ink: var(--d-accent-ink);
       --accent-soft: var(--d-accent-soft);
-      --orb-1: var(--d-orb-1);
-      --orb-2: var(--d-orb-2);
-      --orb-3: var(--d-orb-3);
+      --glass-fill: var(--d-glass-fill);
+      --glass-fill-hover: var(--d-glass-fill-hover);
+      --glass-rim: var(--d-glass-rim);
+      --glass-edge-outer: var(--d-glass-edge-outer);
+      --glass-edge-hover: var(--d-glass-edge-hover);
+      --glass-spec: var(--d-glass-spec);
+      --glass-caustic-a: var(--d-glass-caustic-a);
+      --glass-caustic-b: var(--d-glass-caustic-b);
+      --glass-caustic-c: var(--d-glass-caustic-c);
       --shadow-sm: var(--d-shadow-sm);
       --shadow-glass: var(--d-shadow-glass);
-      --shadow-bubble: var(--d-shadow-bubble);
-      --shadow-bubble-hover: var(--d-shadow-bubble-hover);
+      --shadow-liquid: var(--d-shadow-liquid);
+      --shadow-liquid-hover: var(--d-shadow-liquid-hover);
       --scroll-track: var(--d-scroll-track);
       --scroll-thumb: var(--d-scroll-thumb);
     }
@@ -194,25 +209,24 @@
       --surface: light-dark(var(--l-surface), var(--d-surface));
       --surface-solid: light-dark(var(--l-surface-solid), var(--d-surface-solid));
       --surface-hover: light-dark(var(--l-surface-hover), var(--d-surface-hover));
-      --bubble-bg: light-dark(var(--l-bubble-bg), var(--d-bubble-bg));
-      --bubble-bg-hover: light-dark(var(--l-bubble-bg-hover), var(--d-bubble-bg-hover));
-      --bubble-primary: light-dark(var(--l-bubble-primary), var(--d-bubble-primary));
-      --bubble-primary-hover: light-dark(var(--l-bubble-primary-hover), var(--d-bubble-primary-hover));
       --ink: light-dark(var(--l-ink), var(--d-ink));
       --ink-muted: light-dark(var(--l-ink-muted), var(--d-ink-muted));
       --ink-subtle: light-dark(var(--l-ink-subtle), var(--d-ink-subtle));
       --border: light-dark(var(--l-border), var(--d-border));
       --border-strong: light-dark(var(--l-border-strong), var(--d-border-strong));
-      --glass-specular: light-dark(var(--l-glass-specular), var(--d-glass-specular));
-      --glass-edge: light-dark(var(--l-glass-edge), var(--d-glass-edge));
-      --glass-tint: light-dark(var(--l-glass-tint), var(--d-glass-tint));
       --accent: light-dark(var(--l-accent), var(--d-accent));
       --accent-hover: light-dark(var(--l-accent-hover), var(--d-accent-hover));
       --accent-ink: light-dark(var(--l-accent-ink), var(--d-accent-ink));
       --accent-soft: light-dark(var(--l-accent-soft), var(--d-accent-soft));
-      --orb-1: light-dark(var(--l-orb-1), var(--d-orb-1));
-      --orb-2: light-dark(var(--l-orb-2), var(--d-orb-2));
-      --orb-3: light-dark(var(--l-orb-3), var(--d-orb-3));
+      --glass-fill: light-dark(var(--l-glass-fill), var(--d-glass-fill));
+      --glass-fill-hover: light-dark(var(--l-glass-fill-hover), var(--d-glass-fill-hover));
+      --glass-rim: light-dark(var(--l-glass-rim), var(--d-glass-rim));
+      --glass-edge-outer: light-dark(var(--l-glass-edge-outer), var(--d-glass-edge-outer));
+      --glass-edge-hover: light-dark(var(--l-glass-edge-hover), var(--d-glass-edge-hover));
+      --glass-spec: light-dark(var(--l-glass-spec), var(--d-glass-spec));
+      --glass-caustic-a: light-dark(var(--l-glass-caustic-a), var(--d-glass-caustic-a));
+      --glass-caustic-b: light-dark(var(--l-glass-caustic-b), var(--d-glass-caustic-b));
+      --glass-caustic-c: light-dark(var(--l-glass-caustic-c), var(--d-glass-caustic-c));
       --scroll-track: light-dark(var(--l-scroll-track), var(--d-scroll-track));
       --scroll-thumb: light-dark(var(--l-scroll-thumb), var(--d-scroll-thumb));
     }
@@ -230,19 +244,19 @@
     --space-8: 4rem;
     --space-10: 5rem;
 
-    --max-w: 71.25rem;
+    --max-w: 70rem;
     --measure: 68ch;
-    --header-h: 4.25rem;
+    --header-h: 4rem;
     --radius-sm: 8px;
     --radius-md: 14px;
     --radius-lg: 20px;
     --radius-pill: 999px;
-    --blur-glass: blur(22px) saturate(170%);
+    --blur-glass: blur(18px) saturate(165%);
     --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
     --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-    --ease-hop: cubic-bezier(0.22, 1.4, 0.36, 1);
-    --dur-fast: 190ms;
-    --dur-mid: 320ms;
+    --ease-bubble: cubic-bezier(0.22, 1.38, 0.36, 1);
+    --dur-fast: 165ms;
+    --dur-mid: 280ms;
 
     accent-color: var(--accent);
     scrollbar-color: var(--scroll-thumb) var(--scroll-track);
@@ -251,32 +265,32 @@
   :root:has(> head > meta[name="color-scheme"][content="dark"]) {
     --shadow-sm: var(--d-shadow-sm);
     --shadow-glass: var(--d-shadow-glass);
-    --shadow-bubble: var(--d-shadow-bubble);
-    --shadow-bubble-hover: var(--d-shadow-bubble-hover);
+    --shadow-liquid: var(--d-shadow-liquid);
+    --shadow-liquid-hover: var(--d-shadow-liquid-hover);
   }
   :root:has(> head > meta[name="color-scheme"][content="light"]) {
     --shadow-sm: var(--l-shadow-sm);
     --shadow-glass: var(--l-shadow-glass);
-    --shadow-bubble: var(--l-shadow-bubble);
-    --shadow-bubble-hover: var(--l-shadow-bubble-hover);
+    --shadow-liquid: var(--l-shadow-liquid);
+    --shadow-liquid-hover: var(--l-shadow-liquid-hover);
   }
 
   @media (prefers-reduced-transparency: reduce) {
     :root {
       --surface: var(--surface-solid);
       --surface-hover: var(--bg-subtle);
-      --bubble-bg: var(--surface-solid);
-      --bubble-bg-hover: var(--bg-subtle);
+      --glass-fill: var(--surface-solid);
+      --glass-fill-hover: var(--bg-subtle);
       --blur-glass: none;
     }
   }
 
   @media (prefers-contrast: more) {
     :root {
-      --l-border: rgba(15, 19, 31, 0.34);
-      --l-border-strong: rgba(15, 19, 31, 0.56);
-      --d-border: rgba(255, 255, 255, 0.32);
-      --d-border-strong: rgba(255, 255, 255, 0.55);
+      --l-border: rgba(14, 20, 31, 0.32);
+      --l-border-strong: rgba(14, 20, 31, 0.56);
+      --d-border: rgba(241, 245, 249, 0.30);
+      --d-border-strong: rgba(241, 245, 249, 0.54);
     }
   }
 
@@ -289,7 +303,7 @@
 }
 
 /* ==========================================================================
-   3. Base Typography, Ambient Backdrop & Accessibility
+   3. Base Typography & Accessibility (Clean Surface, Zero AI Glows)
    ========================================================================== */
 @layer base {
   html {
@@ -310,24 +324,14 @@
     flex-direction: column;
     text-align: start;
     overflow-wrap: break-word;
+    overflow-x: clip;
     isolation: isolate;
     background-color: var(--bg);
   }
 
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background:
-      radial-gradient(48rem 34rem at 14% 8%, var(--orb-1), transparent 68%),
-      radial-gradient(42rem 30rem at 88% 18%, var(--orb-2), transparent 68%),
-      radial-gradient(38rem 28rem at 52% 88%, var(--orb-3), transparent 72%);
-  }
-
   main {
     flex: 1 0 auto;
+    min-inline-size: 0;
   }
 
   h1, h2, h3, h4 {
@@ -336,22 +340,22 @@
     color: var(--ink);
     font-weight: 700;
     letter-spacing: -0.025em;
-    line-height: 1.18;
+    line-height: 1.16;
     text-wrap: balance;
   }
 
   h1 {
-    font-size: clamp(2rem, 1.35rem + 2.6vw, 3.1rem);
+    font-size: clamp(1.85rem, 1.3rem + 2.3vw, 2.95rem);
     letter-spacing: -0.035em;
     line-height: 1.08;
   }
 
   h2 {
-    font-size: clamp(1.4rem, 1.15rem + 1vw, 1.875rem);
+    font-size: clamp(1.35rem, 1.15rem + 0.85vw, 1.78rem);
   }
 
   h3 {
-    font-size: 1.0625rem;
+    font-size: 1.04rem;
     line-height: 1.3;
   }
 
@@ -367,6 +371,10 @@
     text-wrap: pretty;
   }
 
+  :where(a, code) {
+    overflow-wrap: anywhere;
+  }
+
   a {
     color: var(--accent);
     text-underline-offset: 0.2em;
@@ -380,10 +388,10 @@
 
   code {
     font-family: var(--font-mono);
-    font-size: 0.85em;
+    font-size: 0.84em;
     padding: 0.14em 0.42em;
     border-radius: 6px;
-    background-color: var(--accent-soft);
+    background-color: var(--bg-subtle);
     border: 1px solid var(--border);
     color: var(--ink);
   }
@@ -410,7 +418,7 @@
   }
 
   .section {
-    padding-block: var(--space-8);
+    padding-block: var(--space-6);
     border-block-start: 1px solid var(--border);
   }
 
@@ -425,13 +433,13 @@
 
   @media (min-width: 48rem) {
     .section {
-      padding-block: var(--space-10);
+      padding-block: var(--space-8);
     }
   }
 }
 
 /* ==========================================================================
-   5. Components — Frosted Glass Bubbles, Switches, Carousel & Chrome
+   5. Components — Hyper-Realistic Apple iOS Soap Bubbles, Navbar, Carousel
    ========================================================================== */
 @layer components {
   .skip-link:focus-visible {
@@ -448,17 +456,16 @@
     border-radius: var(--radius-sm);
   }
 
-  /* --- Frosted Liquid Glass Header (stays pinned across View Transitions) --- */
+  /* --- Frosted Sticky Header (no separate view-transition layer during theme wipe!) --- */
   .site-header {
     position: sticky;
     inset-block-start: 0;
     z-index: 60;
-    view-transition-name: site-header;
     background-color: var(--surface);
     -webkit-backdrop-filter: var(--blur-glass);
     backdrop-filter: var(--blur-glass);
     border-block-end: 1px solid var(--border);
-    box-shadow: inset 0 -1px 0 var(--glass-tint), var(--shadow-sm);
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
   }
 
   .header-inner {
@@ -479,21 +486,22 @@
   }
 
   .brand {
+    position: relative;
     display: inline-flex;
     align-items: center;
-    gap: 0.625rem;
+    gap: 0.55rem;
     min-block-size: 2.5rem;
-    padding-inline: 0.45rem 0.75rem;
+    padding-inline: 0.45rem 0.78rem;
     border-radius: var(--radius-pill);
     border: 1px solid transparent;
     color: var(--ink);
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: 0.96rem;
+    font-size: 0.95rem;
     letter-spacing: -0.015em;
     text-decoration: none;
     transition:
-      transform var(--dur-mid) var(--ease-hop),
+      transform var(--dur-mid) var(--ease-bubble),
       background-color var(--dur-fast) var(--ease-smooth),
       border-color var(--dur-fast) var(--ease-smooth),
       box-shadow var(--dur-fast) var(--ease-smooth);
@@ -501,21 +509,20 @@
 
   .brand:hover {
     color: var(--ink);
-    background-color: var(--bubble-bg);
-    border-color: var(--border);
-    box-shadow: inset 0 1px 0 var(--glass-specular);
-    transform: translateY(-2px) scale(1.02);
+    background-color: var(--glass-fill);
+    border-color: var(--glass-edge-outer);
+    box-shadow: var(--shadow-liquid);
+    transform: translateY(-1px);
   }
 
   .brand:active {
-    transform: translateY(0) scale(0.96);
+    transform: scale(0.96);
   }
 
   .brand img {
-    inline-size: 1.625rem;
-    block-size: 1.625rem;
-    border-radius: 7px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    inline-size: 1.55rem;
+    block-size: 1.55rem;
+    border-radius: 6px;
   }
 
   .site-nav {
@@ -525,93 +532,178 @@
   }
 
   .menu-button {
+    position: relative;
     display: inline-flex;
     align-items: center;
-    gap: 0.375rem;
-    min-block-size: 2.375rem;
-    padding-inline: 0.875rem;
-    border: 1px solid var(--border);
+    gap: 0.4rem;
+    min-block-size: 2.75rem;
+    padding-inline: 0.9rem;
+    border: 1px solid var(--glass-edge-outer);
     border-radius: var(--radius-pill);
-    background-color: var(--bubble-bg);
-    box-shadow: inset 0 1px 0 var(--glass-specular);
+    background-color: var(--glass-fill);
+    -webkit-backdrop-filter: var(--blur-glass);
+    backdrop-filter: var(--blur-glass);
+    box-shadow: var(--shadow-liquid);
     font-size: 0.875rem;
-    font-weight: 500;
+    font-weight: 600;
     color: var(--ink);
-    anchor-name: --menu-button;
-    transition: transform var(--dur-mid) var(--ease-hop), border-color var(--dur-fast) var(--ease-smooth), background-color var(--dur-fast) var(--ease-smooth);
+    touch-action: manipulation;
+    transition: transform var(--dur-mid) var(--ease-bubble), border-color var(--dur-fast) var(--ease-smooth), background-color var(--dur-fast) var(--ease-smooth);
   }
 
   .menu-button:hover {
-    border-color: var(--border-strong);
-    background-color: var(--bubble-bg-hover);
-    transform: translateY(-2px);
+    border-color: var(--glass-edge-hover);
+    background-color: var(--glass-fill-hover);
+    transform: translateY(-1px);
   }
 
+  /* Rock-solid Mobile Popover Menu */
   .site-menu {
     margin: 0;
     padding: 0.625rem;
     list-style: none;
     position: fixed;
     inset: auto;
-    inset-block-start: calc(var(--header-h) + var(--space-1));
-    inset-block-start: anchor(--menu-button bottom);
-    inset-inline-end: clamp(1rem, 4vw, 2rem);
-    inline-size: min(84dvw, 18rem);
-    max-block-size: calc(100dvh - 6rem);
-    margin-block-start: var(--space-1);
-    overflow: auto;
-    background-color: var(--surface);
-    -webkit-backdrop-filter: var(--blur-glass);
-    backdrop-filter: var(--blur-glass);
+    inset-block-start: calc(var(--header-h) + 0.5rem);
+    inset-inline-end: max(0.75rem, env(safe-area-inset-right));
+    inline-size: min(calc(100dvw - 1.5rem), 19rem);
+    max-block-size: calc(100dvh - var(--header-h) - 1.5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background-color: var(--surface-solid);
     border: 1px solid var(--border-strong);
     border-radius: var(--radius-md);
-    box-shadow: inset 0 1px 0 var(--glass-specular), var(--shadow-glass);
+    box-shadow: var(--shadow-glass);
+  }
+
+  @supports (backdrop-filter: blur(12px)) {
+    .site-menu {
+      background-color: var(--surface);
+      -webkit-backdrop-filter: var(--blur-glass);
+      backdrop-filter: var(--blur-glass);
+    }
   }
 
   .site-menu:where(:popover-open, .\:popover-open) {
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
+    gap: 0.2rem;
   }
 
-  /* Reactive navbar links with subtle glass bubble hop */
+  .site-menu > li {
+    display: flex;
+    position: relative;
+  }
+
+  /* Nav links */
   .site-menu a {
+    position: relative;
+    z-index: 1;
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    min-block-size: 2.25rem;
-    padding-inline: 0.8rem;
-    border-radius: var(--radius-pill);
+    inline-size: 100%;
+    min-block-size: 2.75rem;
+    padding-inline: 0.85rem;
+    border-radius: var(--radius-sm);
     border: 1px solid transparent;
     color: var(--ink-muted);
-    font-size: 0.875rem;
+    font-size: 0.9rem;
     font-weight: 500;
     text-decoration: none;
     transition:
-      transform var(--dur-mid) var(--ease-hop),
+      transform var(--dur-mid) var(--ease-bubble),
       color var(--dur-fast) var(--ease-smooth),
       background-color var(--dur-fast) var(--ease-smooth),
-      border-color var(--dur-fast) var(--ease-smooth),
-      box-shadow var(--dur-fast) var(--ease-smooth);
+      border-color var(--dur-fast) var(--ease-smooth);
   }
 
   .site-menu a:hover {
     color: var(--ink);
-    background-color: var(--bubble-bg);
-    border-color: var(--border);
-    box-shadow: inset 0 1px 0 var(--glass-specular);
-    transform: translateY(-2px);
   }
 
   .site-menu a:active {
-    transform: translateY(0) scale(0.95);
+    transform: scale(0.97);
   }
 
-  .site-menu a[aria-current="page"] {
+  .site-menu a[aria-current="page"],
+  .site-menu a.is-nav-active {
     color: var(--ink);
-    background-color: var(--bubble-bg);
-    border-color: var(--border);
-    box-shadow: inset 0 1px 0 var(--glass-specular);
+    font-weight: 600;
+  }
+
+  /* Mobile active highlight (when not wide) */
+  .site-header:not(.is-wide) .site-menu a:hover,
+  .site-header:not(.is-wide) .site-menu a[aria-current="page"],
+  .site-header:not(.is-wide) .site-menu a.is-nav-active {
+    background-color: var(--glass-fill);
+    border-color: var(--glass-edge-outer);
+    box-shadow: var(--shadow-liquid);
+  }
+
+  /* --- Apple WWDC25 Clear Liquid Glass Pill inside Desktop Navbar --- */
+  .nav-soap-bubble {
+    display: none;
+    position: absolute;
+    z-index: 0;
+    pointer-events: none;
+    border-radius: var(--radius-pill);
+    background-color: var(--glass-fill);
+    -webkit-backdrop-filter: blur(12px) saturate(185%) brightness(1.06);
+    backdrop-filter: blur(12px) saturate(185%) brightness(1.06);
+    border: 1px solid var(--glass-edge-outer);
+    box-shadow: var(--shadow-liquid);
+    overflow: hidden;
+    will-change: transform, opacity;
+    transform-origin: center center;
+  }
+
+  /* Razor-thin top glass meniscus highlight */
+  .nav-soap-bubble::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 14%;
+    block-size: 1px;
+    background: linear-gradient(90deg, transparent, var(--glass-spec) 50%, transparent);
+    pointer-events: none;
+  }
+
+  /* Subtle WWDC25 bottom-edge chromatic refraction line */
+  .nav-soap-bubble::after {
+    content: "";
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline: 16%;
+    block-size: 1.5px;
+    border-radius: var(--radius-pill);
+    background: linear-gradient(90deg, transparent, var(--glass-caustic-a) 28%, var(--glass-caustic-b) 55%, var(--glass-caustic-c) 78%, transparent);
+    opacity: 0.78;
+    pointer-events: none;
+  }
+
+  .site-header.is-wide .nav-soap-bubble.is-visible {
+    display: block;
+  }
+
+  .nav-soap-bubble.is-popping {
+    animation: soap-bubble-pop 180ms cubic-bezier(0.32, 0, 0.67, 0) forwards;
+  }
+
+  .nav-soap-bubble.is-forming {
+    animation: soap-bubble-form 320ms var(--ease-spring) forwards;
+  }
+
+  /* Crisp refraction droplets emitted when old nav bubble pops */
+  .soap-droplet {
+    position: absolute;
+    z-index: 3;
+    pointer-events: none;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, var(--glass-spec) 0%, var(--glass-caustic-a) 55%, transparent 100%);
+    border: 1px solid var(--glass-edge-outer);
+    will-change: transform, opacity;
+    animation: soap-droplet-burst 340ms var(--ease-smooth) forwards;
   }
 
   .nav-sep {
@@ -621,8 +713,11 @@
   .nav-controls-row {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    padding-block: 0.25rem;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-block-start: 0.35rem;
+    padding: 0.6rem 0.4rem 0.25rem;
+    border-block-start: 1px solid var(--border);
   }
 
   /* --- Solid Liquid Language Switch (EN | 中文) --- */
@@ -633,9 +728,8 @@
     align-items: center;
     padding: 3px;
     border-radius: var(--radius-pill);
-    background-color: var(--bubble-bg);
-    border: 1px solid var(--border);
-    box-shadow: inset 0 1px 2px var(--glass-edge), inset 0 -1px 0 var(--glass-specular);
+    background-color: var(--bg-subtle);
+    border: 1px solid var(--border-strong);
     isolation: isolate;
   }
 
@@ -648,12 +742,13 @@
     inline-size: calc(50% - 3px);
     border-radius: var(--radius-pill);
     background-color: var(--surface-solid);
-    border: 1px solid var(--border);
-    box-shadow: inset 0 1px 0 var(--glass-specular), 0 2px 6px rgba(0, 0, 0, 0.14);
+    border: 1px solid var(--glass-edge-outer);
+    box-shadow: var(--shadow-sm);
     transform: translateX(0);
-    transition: transform 360ms var(--ease-spring);
+    transition: transform 340ms var(--ease-spring);
   }
 
+  .lang-switch.is-zh::before,
   .lang-switch:has([data-lang="zh"][aria-pressed="true"])::before {
     transform: translateX(100%);
   }
@@ -661,14 +756,15 @@
   .lang-btn {
     position: relative;
     z-index: 1;
-    min-block-size: 1.75rem;
-    min-inline-size: 2.25rem;
-    padding-inline: 0.5rem;
+    min-block-size: 1.95rem;
+    min-inline-size: 2.45rem;
+    padding-inline: 0.55rem;
     border-radius: var(--radius-pill);
     color: var(--ink-subtle);
     font-size: 0.78rem;
     font-weight: 600;
     text-align: center;
+    touch-action: manipulation;
     transition: color var(--dur-fast) var(--ease-smooth);
   }
 
@@ -678,31 +774,29 @@
     color: var(--ink);
   }
 
-  /* --- Solid Liquid Theme Switch (Bright <-> Dark, pure frosted glass) --- */
+  /* --- Solid Liquid Theme Switch (Bright <-> Dark) --- */
   .liquid-theme-switch {
     position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: space-between;
     inline-size: 3.75rem;
-    block-size: 2.125rem;
+    block-size: 2.25rem;
     padding: 3px;
     border-radius: var(--radius-pill);
-    background-color: var(--bubble-bg);
+    background-color: var(--bg-subtle);
     border: 1px solid var(--border-strong);
-    box-shadow:
-      inset 0 2px 5px var(--glass-edge),
-      inset 0 -1px 0 var(--glass-specular);
     overflow: hidden;
+    touch-action: manipulation;
     transition:
-      transform var(--dur-mid) var(--ease-hop),
+      transform var(--dur-mid) var(--ease-bubble),
       border-color var(--dur-mid) var(--ease-smooth),
       background-color var(--dur-mid) var(--ease-smooth);
   }
 
   .liquid-theme-switch:hover {
-    border-color: var(--accent);
-    transform: translateY(-2px);
+    border-color: var(--glass-edge-hover);
+    transform: translateY(-1px);
   }
 
   .liquid-theme-switch .switch-icon {
@@ -721,82 +815,111 @@
     z-index: 2;
     inset-block: 3px;
     inset-inline-start: 3px;
-    inline-size: 1.625rem;
-    block-size: 1.625rem;
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
     border-radius: var(--radius-pill);
     background-color: var(--surface-solid);
-    border: 1px solid var(--glass-specular);
-    box-shadow:
-      0 3px 10px rgba(0, 0, 0, 0.22),
-      inset 0 1px 1px var(--glass-specular);
+    border: 1px solid var(--glass-edge-outer);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
     transform: translateX(0) scaleX(1);
     transition:
-      transform 420ms var(--ease-spring),
+      transform 400ms var(--ease-spring),
       background-color var(--dur-mid) var(--ease-smooth),
       border-color var(--dur-mid) var(--ease-smooth);
   }
 
   .liquid-theme-switch:active .switch-thumb,
   .liquid-theme-switch.is-morphing .switch-thumb {
-    transform: translateX(0.25rem) scaleX(1.26) scaleY(0.92);
+    transform: translateX(0.22rem) scaleX(1.22) scaleY(0.94);
   }
 
   .liquid-theme-switch[aria-checked="true"] .switch-thumb {
-    transform: translateX(1.625rem) scaleX(1);
-    background-color: var(--accent);
-    border-color: rgba(255, 255, 255, 0.45);
+    transform: translateX(1.5rem) scaleX(1);
+    background:
+      radial-gradient(120% 80% at 28% 20%, rgba(255, 255, 255, 0.45) 0%, transparent 60%),
+      var(--accent);
+    border-color: transparent;
   }
 
   .liquid-theme-switch[aria-checked="true"]:active .switch-thumb,
   .liquid-theme-switch[aria-checked="true"].is-morphing .switch-thumb {
-    transform: translateX(1.38rem) scaleX(1.26) scaleY(0.92);
+    transform: translateX(1.28rem) scaleX(1.22) scaleY(0.94);
   }
 
   .liquid-theme-switch[aria-checked="false"] .switch-icon--sun,
   .liquid-theme-switch[aria-checked="true"] .switch-icon--moon {
     color: var(--accent);
-    transform: scale(1.08);
   }
 
   .github-link {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
+    gap: 0.5rem;
     min-inline-size: 2.25rem;
-    min-block-size: 2.25rem;
+    min-block-size: 2.75rem;
     color: var(--ink-muted);
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-sm);
     border: 1px solid transparent;
-    transition: transform var(--dur-mid) var(--ease-hop), color var(--dur-fast) var(--ease-smooth), background-color var(--dur-fast) var(--ease-smooth), border-color var(--dur-fast) var(--ease-smooth);
+    transition: transform var(--dur-mid) var(--ease-bubble), color var(--dur-fast) var(--ease-smooth), background-color var(--dur-fast) var(--ease-smooth), border-color var(--dur-fast) var(--ease-smooth);
   }
 
   .github-link:hover {
     color: var(--ink);
-    background-color: var(--bubble-bg);
-    border-color: var(--border);
-    transform: translateY(-2px);
+    background-color: var(--glass-fill);
+    border-color: var(--glass-edge-outer);
   }
 
+  /* Wide desktop navbar overrides — CRITICAL: reset inset: auto so position: relative stays in header! */
   .site-header.is-wide .menu-button {
     display: none;
   }
 
   .site-header.is-wide .site-menu {
-    position: static;
+    position: relative;
+    inset: auto;
+    inset-block-start: auto;
+    inset-inline-end: auto;
     display: flex;
     flex-direction: row;
     align-items: center;
-    gap: 0.2rem;
+    gap: 0.15rem;
     inline-size: auto;
     max-block-size: none;
     margin: 0;
-    padding: 0;
+    padding: 0.2rem;
     border: 0;
     background: transparent;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
     box-shadow: none;
     overflow: visible;
+  }
+
+  .site-header.is-wide .site-menu > li {
+    display: inline-flex;
+  }
+
+  .site-header.is-wide .site-menu a {
+    inline-size: auto;
+    min-block-size: 2.2rem;
+    padding-inline: 0.78rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.875rem;
+  }
+
+  .site-header.is-wide .nav-controls-row {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    gap: 0.45rem;
+  }
+
+  .site-header.is-wide .github-link {
+    justify-content: center;
+    min-block-size: 2.2rem;
+    padding-inline: 0.5rem;
+    border-radius: var(--radius-pill);
   }
 
   .site-header.is-wide .site-menu::backdrop {
@@ -806,9 +929,9 @@
   .site-header.is-wide .nav-sep {
     display: inline-block;
     inline-size: 1px;
-    block-size: 1.125rem;
+    block-size: 1.1rem;
     margin-inline: 0.35rem;
-    background-color: var(--border);
+    background-color: var(--border-strong);
   }
 
   .site-header.is-wide .github-label {
@@ -821,86 +944,138 @@
   }
 
   @media (pointer: coarse) {
-    .site-menu a,
-    .github-link,
-    .menu-button {
-      min-block-size: 2.75rem;
+    .menu-button,
+    .lang-btn {
+      min-block-size: 2.5rem;
+    }
+    .liquid-theme-switch {
+      block-size: 2.5rem;
+      inline-size: 4.1rem;
+    }
+    .liquid-theme-switch .switch-thumb {
+      inline-size: 2rem;
+      block-size: 2rem;
+    }
+    .liquid-theme-switch[aria-checked="true"] .switch-thumb {
+      transform: translateX(1.6rem) scaleX(1);
     }
   }
 
-  /* --- Frosted Glass Bubble Buttons (NO gradient, NO shine, reactive spring hop!) --- */
-  .btn {
+  /* ========================================================================
+     Apple WWDC25 Clear Liquid Glass Buttons + Pointer-Tracked Elastic Wobble
+     - Ultra-clear refracting glass lens (no muddy dark blob, no AI glow)
+     - Crisp top meniscus specular highlight + razor-thin bottom chromatic edge
+     - Live pointer-tracked sheen (--mx, --my) + local elastic jiggle on hover
+     ======================================================================== */
+  .btn,
+  .neighbor-link,
+  .back-to-top {
+    --mx: 50%;
+    --my: 50%;
+    --liq-x: 0px;
+    --liq-y: 0px;
+    --liq-sx: 1;
+    --liq-sy: 1;
+    --liq-rot: 0deg;
     position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.55rem;
-    min-block-size: 2.95rem;
-    padding: 0.65rem 1.4rem;
     border-radius: var(--radius-pill);
-    font-size: 0.9375rem;
     font-weight: 600;
     text-decoration: none;
     color: var(--ink);
-    background-color: var(--bubble-bg);
-    -webkit-backdrop-filter: var(--blur-glass);
-    backdrop-filter: var(--blur-glass);
-    border: 1px solid var(--border-strong);
-    box-shadow: var(--shadow-bubble);
+    background-color: var(--glass-fill);
+    -webkit-backdrop-filter: blur(14px) saturate(185%) brightness(1.06);
+    backdrop-filter: blur(14px) saturate(185%) brightness(1.06);
+    border: 1px solid var(--glass-edge-outer);
+    box-shadow: var(--shadow-liquid);
     overflow: hidden;
     isolation: isolate;
+    touch-action: manipulation;
+    will-change: transform;
+    transform: translate3d(var(--liq-x), var(--liq-y), 0) scale(var(--liq-sx), var(--liq-sy)) rotate(var(--liq-rot));
     transition:
-      transform 340ms var(--ease-hop),
       border-color var(--dur-fast) var(--ease-smooth),
       background-color var(--dur-fast) var(--ease-smooth),
       box-shadow var(--dur-mid) var(--ease-smooth),
       color var(--dur-fast) var(--ease-smooth);
   }
 
-  .btn:hover {
+  /* Live pointer-following liquid specular refraction inside the glass lens */
+  .btn::before,
+  .neighbor-link::before,
+  .back-to-top::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    border-radius: inherit;
+    background:
+      radial-gradient(110px circle at var(--mx) var(--my), var(--glass-spec) 0%, transparent 62%);
+    opacity: 0;
+    transition: opacity 220ms var(--ease-smooth);
+    pointer-events: none;
+  }
+
+  /* Razor-thin WWDC25 bottom chromatic caustic refraction edge */
+  .btn::after,
+  .neighbor-link::after,
+  .back-to-top::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    inset-block-end: 0;
+    inset-inline: 14%;
+    block-size: 1.5px;
+    border-radius: var(--radius-pill);
+    background: linear-gradient(90deg, transparent, var(--glass-caustic-a) 25%, var(--glass-caustic-b) 52%, var(--glass-caustic-c) 78%, transparent);
+    opacity: 0.72;
+    pointer-events: none;
+  }
+
+  .btn > *,
+  .neighbor-link > *,
+  .back-to-top > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .btn {
+    min-block-size: 2.85rem;
+    padding: 0.6rem 1.38rem;
+    font-size: 0.9375rem;
+  }
+
+  .btn:hover,
+  .neighbor-link:hover,
+  .back-to-top:hover {
     color: var(--ink);
-    background-color: var(--bubble-bg-hover);
-    border-color: var(--accent);
-    box-shadow: var(--shadow-bubble-hover);
-    transform: translateY(-4px) scale(1.035);
+    background-color: var(--glass-fill-hover);
+    border-color: var(--glass-edge-hover);
+    box-shadow: var(--shadow-liquid-hover);
   }
 
-  .btn:active {
-    transform: translateY(0) scale(0.955);
-    transition-duration: 110ms;
+  .btn:hover::before,
+  .neighbor-link:hover::before,
+  .back-to-top:hover::before {
+    opacity: 0.55;
   }
 
-  /* Primary frosted glass bubble — solid translucent tint, NO gradient, NO shine */
+  .btn:active,
+  .neighbor-link:active,
+  .back-to-top:active {
+    transform: translate3d(var(--liq-x), var(--liq-y), 0) scale(0.96, 0.96);
+  }
+
   .btn-primary {
-    background-color: var(--bubble-primary);
-    border-color: var(--border-strong);
-    color: var(--ink);
+    border-color: var(--glass-edge-hover);
   }
 
-  .btn-primary:hover {
-    background-color: var(--bubble-primary-hover);
-    border-color: var(--accent);
-    color: var(--ink);
-  }
-
-  /* Download Bubble Button — Pure Frosted Glass + State-Driven Icon Micro-Animations */
+  /* Download Frosted Bubble Button with State-Driven Micro-Animations */
   .btn-download {
-    background-color: var(--bubble-bg);
-    border: 1px solid var(--border-strong);
-    color: var(--ink);
-    box-shadow: var(--shadow-bubble);
-    padding-inline: 1.2rem 1.45rem;
-  }
-
-  .btn-download:hover {
-    background-color: var(--bubble-primary-hover);
-    border-color: var(--accent);
-    box-shadow: var(--shadow-bubble-hover);
-    transform: translateY(-4px) scale(1.04);
-  }
-
-  .btn-download:active {
-    transform: translateY(0) scale(0.95);
+    padding-inline: 1.05rem 1.38rem;
   }
 
   .btn-download .dl-icon-wrap {
@@ -913,9 +1088,8 @@
     background-color: var(--accent-soft);
     color: var(--accent);
     border: 1px solid var(--border);
-    box-shadow: inset 0 1px 0 var(--glass-specular);
     flex-shrink: 0;
-    transition: transform 320ms var(--ease-spring), background-color var(--dur-fast) var(--ease-smooth);
+    transition: transform 300ms var(--ease-spring), background-color var(--dur-fast) var(--ease-smooth);
   }
 
   .btn-download:hover .dl-icon-wrap {
@@ -931,12 +1105,10 @@
     display: none;
   }
 
-  /* Phase 1: Preparing (arrow drops smoothly) */
   .btn-download.is-preparing .dl-icon-arrow {
-    animation: dl-arrow-drop 380ms var(--ease-smooth) forwards;
+    animation: dl-arrow-drop 360ms var(--ease-smooth) forwards;
   }
 
-  /* Phase 2: Downloading (clean frosted spinner ring) */
   .btn-download.is-downloading .dl-icon-arrow,
   .btn-download.is-done .dl-icon-arrow {
     display: none;
@@ -947,10 +1119,9 @@
     animation: dl-spin 850ms linear infinite;
   }
 
-  /* Phase 3: Done (crisp stroke checkmark draw-in inside frosted bubble) */
   .btn-download.is-done .dl-icon-wrap {
     border-color: var(--accent);
-    transform: scale(1.1);
+    transform: scale(1.08);
   }
 
   .btn-download.is-done .dl-icon-check {
@@ -960,50 +1131,38 @@
   .btn-download.is-done .dl-icon-check polyline {
     stroke-dasharray: 28;
     stroke-dashoffset: 28;
-    animation: dl-check-draw 380ms var(--ease-smooth) forwards;
-  }
-
-  .btn-download .dl-bubble-pulse {
-    position: absolute;
-    z-index: 0;
-    inline-size: 14px;
-    block-size: 14px;
-    border-radius: 50%;
-    background-color: var(--accent-soft);
-    border: 1px solid var(--border-strong);
-    transform: translate(-50%, -50%) scale(0);
-    pointer-events: none;
-    animation: dl-bubble-expand 620ms var(--ease-smooth) forwards;
-  }
-
-  .btn-download > :not(.dl-bubble-pulse) {
-    position: relative;
-    z-index: 1;
+    animation: dl-check-draw 360ms var(--ease-smooth) forwards;
   }
 
   .link-secondary {
     display: inline-flex;
     align-items: center;
     gap: 0.375rem;
-    min-block-size: 2.95rem;
-    padding-inline: 0.75rem;
+    min-block-size: 2.85rem;
+    padding-inline: 0.85rem;
     border-radius: var(--radius-pill);
     color: var(--ink-muted);
     font-size: 0.9375rem;
     font-weight: 600;
     text-decoration: none;
-    transition: transform var(--dur-mid) var(--ease-hop), color var(--dur-fast) var(--ease-smooth), background-color var(--dur-fast) var(--ease-smooth);
+    transition: transform var(--dur-mid) var(--ease-bubble), color var(--dur-fast) var(--ease-smooth), background-color var(--dur-fast) var(--ease-smooth);
   }
 
   .link-secondary:hover {
     color: var(--ink);
-    background-color: var(--bubble-bg);
-    transform: translateY(-2px);
+    background-color: var(--glass-fill);
+    transform: translateY(-1px);
   }
 
-  /* --- Hero & Clean 8-Program Frosted Glass Carousel --- */
+  /* --- Hero & Upgraded Studio Hardware-Style Carousel --- */
   .hero {
-    padding-block: var(--space-5) var(--space-8);
+    padding-block: var(--space-4) var(--space-6);
+  }
+
+  @media (min-width: 48rem) {
+    .hero {
+      padding-block: var(--space-5) var(--space-8);
+    }
   }
 
   .hero-copy {
@@ -1012,7 +1171,7 @@
 
   .hero-lead {
     margin-block-start: var(--space-2);
-    font-size: clamp(1.02rem, 0.96rem + 0.32vw, 1.15rem);
+    font-size: clamp(1rem, 0.95rem + 0.28vw, 1.125rem);
     line-height: 1.62;
   }
 
@@ -1020,20 +1179,25 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-2);
-    margin-block-start: var(--space-4);
+    gap: 0.75rem var(--space-2);
+    margin-block-start: var(--space-3);
   }
 
   .carousel {
     position: relative;
-    margin-block-start: var(--space-5);
-    padding: var(--space-2);
+    margin-block-start: var(--space-4);
+    padding: 0.625rem;
     border-radius: var(--radius-lg);
-    background-color: var(--surface);
-    -webkit-backdrop-filter: var(--blur-glass);
-    backdrop-filter: var(--blur-glass);
+    background-color: var(--surface-solid);
     border: 1px solid var(--border);
-    box-shadow: inset 0 1px 0 var(--glass-specular), var(--shadow-glass);
+    box-shadow: var(--shadow-glass);
+  }
+
+  @media (min-width: 40rem) {
+    .carousel {
+      margin-block-start: var(--space-5);
+      padding: 0.875rem;
+    }
   }
 
   .carousel-bar {
@@ -1041,68 +1205,85 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--space-2);
-    padding: 0.25rem 0.5rem 0.875rem;
+    padding: 0.25rem 0.4rem 0.75rem;
   }
 
   .carousel-heading {
     font-family: var(--font-display);
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     font-weight: 600;
     color: var(--ink);
   }
 
   .carousel-counter {
     font-family: var(--font-mono);
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
-    padding: 0.2rem 0.65rem;
+    padding: 0.18rem 0.62rem;
     border-radius: var(--radius-pill);
-    background-color: var(--bubble-bg);
+    background-color: var(--bg-subtle);
     color: var(--ink-muted);
     border: 1px solid var(--border);
-    box-shadow: inset 0 1px 0 var(--glass-specular);
   }
 
   .carousel-stage {
     position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
   }
 
+  /* Mobile: clean control row below the slide (zero overlap with image or caption) */
   .carousel-controls {
-    position: absolute;
-    inset-block-start: 40%;
-    inset-inline: 0.75rem;
-    z-index: 4;
+    order: 2;
     display: flex;
     justify-content: space-between;
-    transform: translateY(-50%);
-    pointer-events: none;
+    align-items: center;
+    gap: 0.5rem;
+    pointer-events: auto;
+  }
+
+  @media (min-width: 44rem) {
+    .carousel-stage {
+      display: block;
+    }
+
+    .carousel-controls {
+      position: absolute;
+      inset-block-start: calc((100% - 5.2rem) / 2);
+      inset-inline: 0.75rem;
+      z-index: 4;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
   }
 
   .carousel-nav-btn {
     pointer-events: auto;
+    position: relative;
     display: grid;
     place-items: center;
     inline-size: 2.75rem;
     block-size: 2.75rem;
     border-radius: var(--radius-pill);
-    background-color: var(--surface);
-    -webkit-backdrop-filter: var(--blur-glass);
-    backdrop-filter: var(--blur-glass);
-    border: 1px solid var(--border-strong);
-    box-shadow: var(--shadow-bubble);
+    background-color: var(--glass-fill);
+    -webkit-backdrop-filter: blur(14px) saturate(180%) brightness(1.06);
+    backdrop-filter: blur(14px) saturate(180%) brightness(1.06);
+    border: 1px solid var(--glass-edge-outer);
+    box-shadow: var(--shadow-liquid);
     color: var(--ink);
     touch-action: manipulation;
     transition:
-      transform 300ms var(--ease-hop),
+      transform 280ms var(--ease-bubble),
       border-color var(--dur-fast) var(--ease-smooth),
       background-color var(--dur-fast) var(--ease-smooth);
   }
 
   .carousel-nav-btn:hover {
-    border-color: var(--accent);
-    background-color: var(--bubble-bg-hover);
-    transform: translateY(-2px) scale(1.08);
+    border-color: var(--glass-edge-hover);
+    background-color: var(--glass-fill-hover);
+    transform: translateY(-1px) scale(1.06);
   }
 
   .carousel-nav-btn:active {
@@ -1110,12 +1291,13 @@
   }
 
   .carousel-track {
+    order: 1;
     display: flex;
     gap: var(--space-2);
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     overscroll-behavior-x: contain;
-    touch-action: manipulation;
+    touch-action: pan-x pan-y;
     scrollbar-width: none;
     border-radius: var(--radius-md);
   }
@@ -1142,7 +1324,6 @@
     flex-direction: column;
   }
 
-  /* Continuous CSS order-parking for looping */
   .carousel-track > :first-child {
     order: clamp(0, var(--current) - (var(--children-count, sibling-count()) - 3), 1);
   }
@@ -1150,11 +1331,11 @@
     order: calc(-1 * clamp(0, 2 - var(--current), 1));
   }
 
-  /* ONLY target the main screenshot container — NEVER the caption icon! */
+  /* ONLY target the main screenshot — NEVER the caption icon */
   .carousel-media-wrap {
     inline-size: 100%;
     aspect-ratio: 16 / 10;
-    max-block-size: 34rem;
+    max-block-size: 32rem;
     background-color: var(--stage-bg);
     display: grid;
     place-items: center;
@@ -1169,42 +1350,51 @@
 
   .carousel-caption {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-2);
-    padding: 0.9rem 1.15rem;
-    background-color: var(--surface);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+    padding: 0.85rem;
+    background-color: var(--surface-solid);
     border-block-start: 1px solid var(--border);
+  }
+
+  @media (min-width: 36rem) {
+    .carousel-caption {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      padding: 0.9rem 1.15rem;
+    }
   }
 
   .carousel-caption-main {
     display: flex;
     align-items: center;
-    gap: 0.875rem;
-    flex: 1 1 18rem;
+    gap: 0.75rem;
+    flex: 1 1 0;
     min-inline-size: 0;
   }
 
   .carousel-caption-icon-wrap {
     flex: 0 0 auto;
-    inline-size: 2.75rem;
-    block-size: 2.75rem;
+    inline-size: 2.65rem;
+    block-size: 2.65rem;
     padding: 0.25rem;
-    border-radius: 11px;
-    background-color: var(--bubble-bg);
+    border-radius: 10px;
+    background-color: var(--bg-subtle);
     border: 1px solid var(--border);
-    box-shadow: inset 0 1px 0 var(--glass-specular);
     display: grid;
     place-items: center;
   }
 
   .carousel-caption-icon {
-    inline-size: 2.15rem;
-    block-size: 2.15rem;
+    inline-size: 2.05rem;
+    block-size: 2.05rem;
     aspect-ratio: 1 / 1;
     object-fit: contain;
-    border-radius: 7px;
+    border-radius: 6px;
   }
 
   .carousel-caption-text {
@@ -1216,21 +1406,26 @@
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: 0.45rem;
   }
 
   .carousel-caption-title strong {
     font-family: var(--font-display);
-    font-size: 1.02rem;
+    font-size: 1rem;
     color: var(--ink);
   }
 
   .carousel-caption-sub {
     display: block;
     margin-block-start: 0.15rem;
-    font-size: 0.875rem;
+    font-size: 0.86rem;
     line-height: 1.45;
     color: var(--ink-muted);
+  }
+
+  .carousel-caption .neighbor-link {
+    justify-content: center;
+    flex-shrink: 0;
   }
 
   .carousel-markers {
@@ -1238,14 +1433,14 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: 0.375rem;
-    margin-block-start: 0.875rem;
+    gap: 0.2rem;
+    margin-block-start: 0.75rem;
   }
 
   .carousel-markers button {
     position: relative;
-    inline-size: 1.5rem;
-    block-size: 1.5rem;
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
     display: grid;
     place-items: center;
     border-radius: var(--radius-pill);
@@ -1254,12 +1449,12 @@
 
   .carousel-markers button::after {
     content: "";
-    inline-size: 0.48rem;
-    block-size: 0.48rem;
+    inline-size: 0.44rem;
+    block-size: 0.44rem;
     border-radius: var(--radius-pill);
     background-color: var(--border-strong);
     transition:
-      inline-size 300ms var(--ease-spring),
+      inline-size 280ms var(--ease-spring),
       background-color var(--dur-fast) var(--ease-smooth);
   }
 
@@ -1268,11 +1463,11 @@
   }
 
   .carousel-markers button[aria-current="true"] {
-    inline-size: 2.25rem;
+    inline-size: 2.2rem;
   }
 
   .carousel-markers button[aria-current="true"]::after {
-    inline-size: 1.65rem;
+    inline-size: 1.55rem;
     background-color: var(--accent);
   }
 
@@ -1290,34 +1485,32 @@
     position: relative;
     padding: var(--space-3);
     border-radius: var(--radius-md);
-    background-color: var(--surface);
-    -webkit-backdrop-filter: var(--blur-glass);
-    backdrop-filter: var(--blur-glass);
+    background-color: var(--surface-solid);
     border: 1px solid var(--border);
-    box-shadow: inset 0 1px 0 var(--glass-specular), var(--shadow-sm);
-    transition: transform 320ms var(--ease-hop), border-color var(--dur-fast) var(--ease-smooth);
+    box-shadow: var(--shadow-sm);
+    transition: transform 280ms var(--ease-bubble), border-color var(--dur-fast) var(--ease-smooth);
   }
 
   .workflow-step:hover {
     border-color: var(--border-strong);
-    transform: translateY(-3px);
+    transform: translateY(-2px);
   }
 
   .workflow-num {
     display: inline-block;
     font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-size: 0.74rem;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
-    padding: 0.15rem 0.55rem;
+    padding: 0.14rem 0.52rem;
     border-radius: var(--radius-pill);
     background-color: var(--accent-soft);
     color: var(--accent);
-    margin-block-end: 0.625rem;
+    margin-block-end: 0.6rem;
   }
 
   .workflow-step h3 {
-    margin-block-end: 0.375rem;
+    margin-block-end: 0.35rem;
   }
 
   .workflow-step p {
@@ -1325,20 +1518,25 @@
     line-height: 1.55;
   }
 
-  @media (min-width: 48rem) {
+  @media (min-width: 38rem) {
     .workflow-list {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: var(--space-2);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
-  /* --- Tools Directory (Frosted Glass Cards) --- */
+  @media (min-width: 56rem) {
+    .workflow-list {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  /* --- Tools Directory --- */
   .tool-group + .tool-group {
-    margin-block-start: var(--space-6);
+    margin-block-start: var(--space-5);
   }
 
   .tool-group-title {
-    font-size: 0.8125rem;
+    font-size: 0.78rem;
     font-family: var(--font-mono);
     font-weight: 600;
     text-transform: uppercase;
@@ -1372,31 +1570,21 @@
     grid-template-rows: auto 1fr auto;
     gap: var(--space-2);
     padding: var(--space-3);
-    background-color: var(--surface);
-    -webkit-backdrop-filter: var(--blur-glass);
-    backdrop-filter: var(--blur-glass);
+    background-color: var(--surface-solid);
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
-    box-shadow: inset 0 1px 0 var(--glass-specular), var(--shadow-sm);
+    box-shadow: var(--shadow-sm);
     overflow: hidden;
     transition:
-      transform 340ms var(--ease-hop),
+      transform 280ms var(--ease-bubble),
       border-color var(--dur-fast) var(--ease-smooth),
-      background-color var(--dur-fast) var(--ease-smooth),
       box-shadow var(--dur-mid) var(--ease-smooth);
-  }
-
-  @supports (corner-shape: squircle) {
-    .tool-card {
-      corner-shape: squircle;
-    }
   }
 
   .tool-card:has(a.card-link:hover) {
     border-color: var(--accent);
-    background-color: var(--surface-hover);
-    box-shadow: inset 0 1px 0 var(--glass-specular), var(--shadow-glass);
-    transform: translateY(-4px);
+    box-shadow: var(--shadow-glass);
+    transform: translateY(-2px);
   }
 
   .tool-card:has(a.card-link:focus-visible) {
@@ -1414,9 +1602,8 @@
     inline-size: 2.25rem;
     block-size: 2.25rem;
     flex-shrink: 0;
-    border-radius: 9px;
+    border-radius: 8px;
     object-fit: contain;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
   }
 
   .tool-card-title-wrap {
@@ -1424,7 +1611,7 @@
     display: flex;
     align-items: baseline;
     flex-wrap: wrap;
-    gap: 0.25rem 0.5rem;
+    gap: 0.2rem 0.5rem;
   }
 
   .tool-card h4 {
@@ -1460,8 +1647,8 @@
   }
 
   .tool-card p {
-    font-size: 0.93rem;
-    line-height: 1.5;
+    font-size: 0.92rem;
+    line-height: 1.52;
   }
 
   .tool-more {
@@ -1471,7 +1658,7 @@
     font-size: 0.875rem;
     font-weight: 600;
     color: var(--accent);
-    transition: transform 280ms var(--ease-hop), color var(--dur-fast) var(--ease-smooth);
+    transition: transform 260ms var(--ease-bubble), color var(--dur-fast) var(--ease-smooth);
   }
 
   .tool-card:has(a.card-link:hover) .tool-more {
@@ -1479,7 +1666,7 @@
     transform: translateX(4px);
   }
 
-  /* --- Guides Compact Frosted Two-Column List --- */
+  /* --- Guides Compact Two-Column List --- */
   .guide-list {
     margin: 0;
     padding: 0;
@@ -1501,50 +1688,47 @@
     justify-content: space-between;
     gap: var(--space-2);
     min-block-size: 3.25rem;
-    padding: 0.625rem 1rem;
+    padding: 0.65rem 1rem;
     border-radius: var(--radius-md);
-    background-color: var(--surface);
-    -webkit-backdrop-filter: var(--blur-glass);
-    backdrop-filter: var(--blur-glass);
+    background-color: var(--surface-solid);
     border: 1px solid var(--border);
-    box-shadow: inset 0 1px 0 var(--glass-specular);
+    box-shadow: var(--shadow-sm);
     color: var(--ink);
     text-decoration: none;
     transition:
-      transform 300ms var(--ease-hop),
+      transform 280ms var(--ease-bubble),
       border-color var(--dur-fast) var(--ease-smooth),
-      background-color var(--dur-fast) var(--ease-smooth),
       color var(--dur-fast) var(--ease-smooth);
   }
 
   .guide-link:hover {
     border-color: var(--accent);
-    background-color: var(--surface-hover);
     color: var(--accent);
-    transform: translateY(-2px) translateX(2px);
+    transform: translateY(-2px);
   }
 
   .guide-title {
     font-size: 0.9375rem;
     font-weight: 600;
+    min-inline-size: 0;
   }
 
   .guide-meta {
     display: inline-flex;
     align-items: center;
-    gap: 0.625rem;
+    gap: 0.55rem;
     flex-shrink: 0;
   }
 
   .badge {
     display: inline-flex;
     align-items: center;
-    padding: 0.16rem 0.58rem;
+    padding: 0.16rem 0.56rem;
     border-radius: var(--radius-pill);
     border: 1px solid var(--border);
-    background-color: var(--bubble-bg);
+    background-color: var(--bg-subtle);
     font-family: var(--font-mono);
-    font-size: 0.74rem;
+    font-size: 0.73rem;
     font-weight: 600;
     color: var(--ink-muted);
     white-space: nowrap;
@@ -1561,47 +1745,45 @@
     font-size: 0.875rem;
   }
 
-  /* --- Access Note Block (Pure Frosted Glass) --- */
+  /* --- Access Note Block --- */
   .access-box {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     justify-content: space-between;
     gap: var(--space-3);
-    padding: var(--space-4);
+    padding: var(--space-3);
     border-radius: var(--radius-lg);
-    background-color: var(--surface);
-    -webkit-backdrop-filter: var(--blur-glass);
-    backdrop-filter: var(--blur-glass);
+    background-color: var(--surface-solid);
     border: 1px solid var(--border-strong);
-    box-shadow: inset 0 1px 0 var(--glass-specular), var(--shadow-glass);
-  }
-
-  .access-box h2 {
-    font-size: 1.25rem;
-    margin-block-end: 0.375rem;
-  }
-
-  .access-box p {
-    font-size: 0.95rem;
+    box-shadow: var(--shadow-sm);
   }
 
   @media (min-width: 48rem) {
     .access-box {
       flex-direction: row;
       align-items: center;
+      padding: var(--space-4);
     }
   }
 
-  /* --- Single-Line Footer & Animated Back-to-Top Bubble --- */
+  .access-box h2 {
+    font-size: 1.25rem;
+    margin-block-end: 0.35rem;
+  }
+
+  .access-box p {
+    font-size: 0.95rem;
+  }
+
+  /* --- Single-Line Footer & Back-to-Top Soap Bubble --- */
   .site-footer {
     border-block-start: 1px solid var(--border);
     padding-block: var(--space-3);
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
     font-size: 0.875rem;
     color: var(--ink-subtle);
-    background-color: var(--surface);
-    -webkit-backdrop-filter: var(--blur-glass);
-    backdrop-filter: var(--blur-glass);
+    background-color: var(--bg-subtle);
   }
 
   .footer-inner {
@@ -1623,47 +1805,19 @@
     text-decoration: none;
     padding: 0.375rem 0.65rem;
     border-radius: var(--radius-pill);
-    transition: transform var(--dur-mid) var(--ease-hop), color var(--dur-fast) var(--ease-smooth), background-color var(--dur-fast) var(--ease-smooth);
+    transition: transform var(--dur-mid) var(--ease-bubble), color var(--dur-fast) var(--ease-smooth), background-color var(--dur-fast) var(--ease-smooth);
   }
 
   .footer-links > a:not(.back-to-top):hover {
     color: var(--ink);
-    background-color: var(--bubble-bg);
-    transform: translateY(-2px);
+    background-color: var(--glass-fill);
+    transform: translateY(-1px);
   }
 
   .back-to-top {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    min-block-size: 2.35rem;
-    padding: 0.35rem 0.95rem;
-    border-radius: var(--radius-pill);
-    background-color: var(--bubble-bg);
-    border: 1px solid var(--border-strong);
-    box-shadow: var(--shadow-bubble);
-    color: var(--ink);
-    font-weight: 600;
+    min-block-size: 2.5rem;
+    padding: 0.35rem 1rem;
     font-size: 0.84rem;
-    text-decoration: none;
-    overflow: hidden;
-    transition:
-      transform 320ms var(--ease-hop),
-      border-color var(--dur-fast) var(--ease-smooth),
-      background-color var(--dur-fast) var(--ease-smooth),
-      box-shadow var(--dur-fast) var(--ease-smooth);
-  }
-
-  .back-to-top:hover {
-    color: var(--ink);
-    border-color: var(--accent);
-    background-color: var(--bubble-bg-hover);
-    box-shadow: var(--shadow-bubble-hover);
-    transform: translateY(-4px) scale(1.04);
-  }
-
-  .back-to-top:active {
-    transform: translateY(0) scale(0.95);
   }
 
   .back-to-top .btt-arrow {
@@ -1684,16 +1838,16 @@
      Tool Documentation Page Layout
      ======================================================================== */
   .doc-shell {
-    padding-block: var(--space-5) var(--space-8);
+    padding-block: var(--space-4) var(--space-8);
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-6);
+    gap: var(--space-5);
     align-items: start;
   }
 
   @media (min-width: 60rem) {
     .doc-shell {
-      padding-block: var(--space-8) var(--space-10);
+      padding-block: var(--space-6) var(--space-10);
       grid-template-columns: minmax(0, 1fr) 14rem;
       gap: var(--space-8);
     }
@@ -1706,7 +1860,8 @@
   .breadcrumb {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    flex-wrap: wrap;
+    gap: 0.45rem;
     margin-block-end: var(--space-3);
     font-size: 0.875rem;
     color: var(--ink-subtle);
@@ -1734,25 +1889,24 @@
   }
 
   .doc-icon {
-    inline-size: 3.25rem;
-    block-size: 3.25rem;
+    inline-size: 3rem;
+    block-size: 3rem;
     border-radius: var(--radius-md);
     object-fit: contain;
     flex-shrink: 0;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
   }
 
   .doc-badges {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: 0.45rem;
     margin-block-start: var(--space-2);
   }
 
   .doc-summary {
     margin-block-start: var(--space-2);
-    font-size: 1.08rem;
+    font-size: 1.05rem;
     line-height: 1.6;
   }
 
@@ -1760,11 +1914,9 @@
     margin: var(--space-4) 0 0;
     padding: 0.5rem;
     border-radius: var(--radius-lg);
-    background-color: var(--surface);
-    -webkit-backdrop-filter: var(--blur-glass);
-    backdrop-filter: var(--blur-glass);
+    background-color: var(--surface-solid);
     border: 1px solid var(--border);
-    box-shadow: inset 0 1px 0 var(--glass-specular), var(--shadow-glass);
+    box-shadow: var(--shadow-sm);
   }
 
   .doc-media > img {
@@ -1778,13 +1930,13 @@
   }
 
   .doc-media figcaption {
-    padding: 0.75rem 0.5rem 0.25rem;
+    padding: 0.7rem 0.5rem 0.25rem;
     font-size: 0.84rem;
     color: var(--ink-subtle);
   }
 
   .doc-section {
-    padding-block-start: var(--space-6);
+    padding-block-start: var(--space-5);
   }
 
   .doc-section h2 {
@@ -1836,9 +1988,7 @@
     border-radius: var(--radius-sm);
     font-size: 0.8125rem;
     color: var(--ink-subtle);
-    background-color: var(--surface);
-    -webkit-backdrop-filter: var(--blur-glass);
-    backdrop-filter: var(--blur-glass);
+    background-color: var(--surface-solid);
   }
 
   .stage-chip.is-current {
@@ -1856,57 +2006,37 @@
   }
 
   .neighbor-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.375rem;
-    min-block-size: 2.4rem;
-    padding: 0.3rem 0.95rem;
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius-pill);
-    background-color: var(--bubble-bg);
-    -webkit-backdrop-filter: var(--blur-glass);
-    backdrop-filter: var(--blur-glass);
-    box-shadow: var(--shadow-bubble);
-    color: var(--ink);
+    min-block-size: 2.5rem;
+    padding: 0.35rem 1rem;
     font-size: 0.875rem;
-    font-weight: 600;
-    text-decoration: none;
-    transition:
-      transform 320ms var(--ease-hop),
-      border-color var(--dur-fast) var(--ease-smooth),
-      background-color var(--dur-fast) var(--ease-smooth),
-      color var(--dur-fast) var(--ease-smooth);
-  }
-
-  .neighbor-link:hover {
-    border-color: var(--accent);
-    background-color: var(--bubble-bg-hover);
-    color: var(--accent);
-    transform: translateY(-3px) scale(1.03);
-  }
-
-  .neighbor-link:active {
-    transform: scale(0.95);
   }
 
   .spec-dl {
     margin: 0;
     max-inline-size: var(--measure);
-    padding: 0.25rem var(--space-3);
+    padding: 0.25rem var(--space-2);
     border-radius: var(--radius-md);
-    background-color: var(--surface);
-    -webkit-backdrop-filter: var(--blur-glass);
-    backdrop-filter: var(--blur-glass);
+    background-color: var(--surface-solid);
     border: 1px solid var(--border);
-    box-shadow: inset 0 1px 0 var(--glass-specular);
+    box-shadow: var(--shadow-sm);
   }
 
   .spec-row {
     display: grid;
-    grid-template-columns: minmax(7.5rem, 10.5rem) minmax(0, 1fr);
-    gap: var(--space-2);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
     padding-block: 0.75rem;
-    font-size: 0.9375rem;
+    font-size: 0.93rem;
+  }
+
+  @media (min-width: 36rem) {
+    .spec-dl {
+      padding: 0.25rem var(--space-3);
+    }
+    .spec-row {
+      grid-template-columns: minmax(7.5rem, 10rem) minmax(0, 1fr);
+      gap: var(--space-2);
+    }
   }
 
   .spec-row:not(:last-child) {
@@ -1915,12 +2045,14 @@
 
   .spec-row dt {
     color: var(--ink-subtle);
-    font-weight: 500;
+    font-weight: 600;
+    font-size: 0.84rem;
   }
 
   .spec-row dd {
     margin: 0;
     color: var(--ink);
+    min-inline-size: 0;
   }
 
   .doc-actions {
@@ -1941,23 +2073,31 @@
 
   .changelog-list {
     margin: 0;
-    padding: 0.25rem var(--space-3);
+    padding: 0.25rem var(--space-2);
     list-style: none;
     max-inline-size: var(--measure);
     border-radius: var(--radius-md);
-    background-color: var(--surface);
-    -webkit-backdrop-filter: var(--blur-glass);
-    backdrop-filter: var(--blur-glass);
+    background-color: var(--surface-solid);
     border: 1px solid var(--border);
-    box-shadow: inset 0 1px 0 var(--glass-specular);
+    box-shadow: var(--shadow-sm);
   }
 
   .changelog-item {
     display: grid;
-    grid-template-columns: 5.75rem minmax(0, 1fr);
-    gap: var(--space-2);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
     padding-block: 0.85rem;
-    font-size: 0.93rem;
+    font-size: 0.92rem;
+  }
+
+  @media (min-width: 36rem) {
+    .changelog-list {
+      padding: 0.25rem var(--space-3);
+    }
+    .changelog-item {
+      grid-template-columns: 6rem minmax(0, 1fr);
+      gap: var(--space-2);
+    }
   }
 
   .changelog-item:not(:last-child) {
@@ -1974,18 +2114,17 @@
 
   .changelog-note {
     color: var(--ink-muted);
+    min-inline-size: 0;
   }
 
-  /* Sticky Frosted Glass TOC */
+  /* Sticky TOC */
   .doc-toc {
     order: -1;
     padding: var(--space-2);
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
-    background-color: var(--surface);
-    -webkit-backdrop-filter: var(--blur-glass);
-    backdrop-filter: var(--blur-glass);
-    box-shadow: inset 0 1px 0 var(--glass-specular);
+    background-color: var(--surface-solid);
+    box-shadow: var(--shadow-sm);
   }
 
   @media (min-width: 60rem) {
@@ -2010,7 +2149,7 @@
   .doc-toc-nav {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.25rem 0.5rem;
+    gap: 0.25rem 0.45rem;
     scroll-target-group: auto;
   }
 
@@ -2024,9 +2163,9 @@
   .doc-toc-nav a {
     display: inline-flex;
     align-items: center;
-    min-block-size: 2rem;
+    min-block-size: 2.1rem;
     padding: 0.25rem 0.625rem;
-    font-size: 0.86rem;
+    font-size: 0.85rem;
     color: var(--ink-muted);
     text-decoration: none;
     border-radius: var(--radius-sm);
@@ -2036,7 +2175,7 @@
 
   .doc-toc-nav a:hover {
     color: var(--ink);
-    background-color: var(--glass-tint);
+    background-color: var(--bg-subtle);
   }
 
   .doc-toc-nav a:is(:target-current, .target-current) {
@@ -2048,7 +2187,7 @@
 
   /* Previous / Next Tool Pager */
   .doc-pager {
-    margin-block-start: var(--space-8);
+    margin-block-start: var(--space-6);
     padding-block-start: var(--space-4);
     border-block-start: 1px solid var(--border);
     display: grid;
@@ -2069,25 +2208,21 @@
     padding: var(--space-2) var(--space-3);
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
-    background-color: var(--surface);
-    -webkit-backdrop-filter: var(--blur-glass);
-    backdrop-filter: var(--blur-glass);
-    box-shadow: inset 0 1px 0 var(--glass-specular), var(--shadow-sm);
+    background-color: var(--surface-solid);
+    box-shadow: var(--shadow-sm);
     text-decoration: none;
     transition:
-      transform 320ms var(--ease-hop),
-      border-color var(--dur-fast) var(--ease-smooth),
-      background-color var(--dur-fast) var(--ease-smooth);
+      transform 280ms var(--ease-bubble),
+      border-color var(--dur-fast) var(--ease-smooth);
   }
 
   .pager-link:hover {
     border-color: var(--accent);
-    background-color: var(--surface-hover);
-    transform: translateY(-3px);
+    transform: translateY(-2px);
   }
 
   .pager-link--prev:hover {
-    transform: translateY(-3px) translateX(-3px);
+    transform: translateY(-2px) translateX(-2px);
   }
 
   .pager-link--next {
@@ -2096,7 +2231,7 @@
   }
 
   .pager-link--next:hover {
-    transform: translateY(-3px) translateX(3px);
+    transform: translateY(-2px) translateX(2px);
   }
 
   .pager-label {
@@ -2109,6 +2244,16 @@
     font-size: 0.96rem;
     font-weight: 700;
     color: var(--ink);
+  }
+
+  /* Grapheme-level character morph span */
+  .char-glyph {
+    display: inline-block;
+    will-change: transform, opacity;
+  }
+
+  .char-glyph.is-morph-in {
+    animation: glyph-morph-in 210ms var(--ease-smooth) both;
   }
 
   @media (forced-colors: active) {
@@ -2125,10 +2270,9 @@
 }
 
 /* ==========================================================================
-   6. Motion: Cross-Document Page Transitions, Directional Language Wipe & FX
+   6. Motion — Soap-Bubble Physics, Grapheme Morph & View Transitions
    ========================================================================== */
 @layer motion {
-  /* Native Cross-Document View Transitions (Chrome/Edge/Safari) */
   @media (prefers-reduced-motion: no-preference) {
     @view-transition {
       navigation: auto;
@@ -2136,7 +2280,7 @@
   }
 
   ::view-transition-group(root) {
-    animation-duration: 360ms;
+    animation-duration: 320ms;
     animation-timing-function: var(--ease-smooth);
   }
 
@@ -2144,32 +2288,28 @@
     animation: none;
   }
 
-  /* Default navbar / link page transition */
   ::view-transition-old(root) {
-    animation: page-fade-out 260ms var(--ease-smooth) both;
+    animation: page-fade-out 240ms var(--ease-smooth) both;
   }
 
   ::view-transition-new(root) {
-    animation: page-fade-in 360ms var(--ease-smooth) both;
+    animation: page-fade-in 320ms var(--ease-smooth) both;
   }
 
-  /* Directional Next -> slides in from right */
   html:active-view-transition-type(forward)::view-transition-old(root) {
-    animation: page-slide-to-left 320ms var(--ease-smooth) both;
+    animation: page-slide-to-left 300ms var(--ease-smooth) both;
   }
   html:active-view-transition-type(forward)::view-transition-new(root) {
-    animation: page-slide-from-right 360ms var(--ease-smooth) both;
+    animation: page-slide-from-right 320ms var(--ease-smooth) both;
   }
 
-  /* Directional Previous -> slides in from left */
   html:active-view-transition-type(backward)::view-transition-old(root) {
-    animation: page-slide-to-right 320ms var(--ease-smooth) both;
+    animation: page-slide-to-right 300ms var(--ease-smooth) both;
   }
   html:active-view-transition-type(backward)::view-transition-new(root) {
-    animation: page-slide-from-left 360ms var(--ease-smooth) both;
+    animation: page-slide-from-left 320ms var(--ease-smooth) both;
   }
 
-  /* Liquid circular theme switch keeps root clean while JS animates clip-path */
   html:active-view-transition-type(theme)::view-transition-old(root),
   html:active-view-transition-type(theme)::view-transition-new(root) {
     animation: none;
@@ -2182,51 +2322,68 @@
     z-index: 9999;
   }
 
-  /* Keyframes */
+  /* Soap-bubble near-burst surface-tension hover wobble */
+  @keyframes soap-near-burst {
+    0%   { transform: translateY(0) scale(1, 1); }
+    24%  { transform: translateY(-2.5px) scale(1.045, 0.965); }
+    50%  { transform: translateY(-3px) scale(0.985, 1.03); }
+    74%  { transform: translateY(-2px) scale(1.022, 0.99); }
+    100% { transform: translateY(-2px) scale(1.015, 1.01); }
+  }
+
+  /* Old navbar soap bubble swells under tension and pops */
+  @keyframes soap-bubble-pop {
+    0%   { transform: scale(1, 1); opacity: 1; }
+    42%  { transform: scale(1.13, 0.90); opacity: 0.92; }
+    100% { transform: scale(1.26, 1.18); opacity: 0; }
+  }
+
+  /* New navbar soap bubble inflates with soft spring overshoot */
+  @keyframes soap-bubble-form {
+    0%   { transform: scale(0.58, 0.72); opacity: 0; }
+    56%  { transform: scale(1.06, 0.95); opacity: 1; }
+    80%  { transform: scale(0.985, 1.02); opacity: 1; }
+    100% { transform: scale(1, 1); opacity: 1; }
+  }
+
+  /* Micro-droplets dispersing outward on bubble pop */
+  @keyframes soap-droplet-burst {
+    0%   { transform: translate(-50%, -50%) translate(0, 0) scale(0.55); opacity: 0.95; }
+    65%  { opacity: 0.75; }
+    100% { transform: translate(-50%, -50%) translate(var(--dx, 14px), var(--dy, -10px)) scale(0.15); opacity: 0; }
+  }
+
+  /* Pointer-spawned button soap bubble swells near burst and pops */
+  @keyframes soap-orb-burst {
+    0%   { transform: translate(-50%, -50%) scale(0.28, 0.28); opacity: 0.85; }
+    48%  { transform: translate(-50%, -50%) scale(1.32, 1.16); opacity: 0.78; }
+    72%  { transform: translate(-50%, -50%) scale(1.18, 1.34); opacity: 0.65; }
+    100% { transform: translate(-50%, -50%) scale(1.75, 1.75); opacity: 0; }
+  }
+
+  /* Grapheme-by-grapheme character swap micro-animation */
+  @keyframes glyph-morph-in {
+    0%   { opacity: 0; transform: translateY(3px) scale(0.92); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
   @keyframes page-fade-out {
-    to { opacity: 0; transform: translateY(-8px) scale(0.992); }
+    to { opacity: 0; transform: translateY(-6px); }
   }
   @keyframes page-fade-in {
-    from { opacity: 0; transform: translateY(12px) scale(0.992); }
+    from { opacity: 0; transform: translateY(10px); }
   }
   @keyframes page-slide-to-left {
-    to { opacity: 0; transform: translateX(-6%); }
+    to { opacity: 0; transform: translateX(-5%); }
   }
   @keyframes page-slide-from-right {
-    from { opacity: 0; transform: translateX(8%); }
+    from { opacity: 0; transform: translateX(6%); }
   }
   @keyframes page-slide-to-right {
-    to { opacity: 0; transform: translateX(6%); }
+    to { opacity: 0; transform: translateX(5%); }
   }
   @keyframes page-slide-from-left {
-    from { opacity: 0; transform: translateX(-8%); }
-  }
-
-  /* Directional Language Wipe: EN -> ZH (Left to Right), ZH -> EN (Right to Left) */
-  @keyframes lang-wipe-ltr {
-    0% {
-      clip-path: inset(0 100% 0 0);
-      opacity: 0.35;
-      transform: translateX(-8px);
-    }
-    100% {
-      clip-path: inset(0 0 0 0);
-      opacity: 1;
-      transform: translateX(0);
-    }
-  }
-
-  @keyframes lang-wipe-rtl {
-    0% {
-      clip-path: inset(0 0 0 100%);
-      opacity: 0.35;
-      transform: translateX(8px);
-    }
-    100% {
-      clip-path: inset(0 0 0 0);
-      opacity: 1;
-      transform: translateX(0);
-    }
+    from { opacity: 0; transform: translateX(-6%); }
   }
 
   @keyframes dl-arrow-bob {
@@ -2247,10 +2404,6 @@
     to { stroke-dashoffset: 0; }
   }
 
-  @keyframes dl-bubble-expand {
-    to { transform: translate(-50%, -50%) scale(24); opacity: 0; }
-  }
-
   @keyframes btt-float {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-3px); }
@@ -2263,47 +2416,26 @@
     100% { transform: translateY(0); opacity: 1; }
   }
 
-  @keyframes ambient-float {
-    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-    50% { transform: translate3d(0, -14px, 0) scale(1.03); }
-  }
-
   @media (prefers-reduced-motion: no-preference) {
-    body::before {
-      animation: ambient-float 18s ease-in-out infinite;
-    }
-
-    /* Directional language transform classes applied by js/i18n.js */
-    .lang-wipe-ltr {
-      animation: lang-wipe-ltr 420ms var(--ease-smooth) both;
-      animation-delay: var(--lang-delay, 0ms);
-    }
-
-    .lang-wipe-rtl {
-      animation: lang-wipe-rtl 420ms var(--ease-smooth) both;
-      animation-delay: var(--lang-delay, 0ms);
-    }
-
-    /* Fallback page-enter animation when cross-document View Transitions aren't supported */
     main.page-enter-nav {
-      animation: page-fade-in 340ms var(--ease-smooth) both;
+      animation: page-fade-in 320ms var(--ease-smooth) both;
     }
     main.page-enter-forward {
-      animation: page-slide-from-right 340ms var(--ease-smooth) both;
+      animation: page-slide-from-right 320ms var(--ease-smooth) both;
     }
     main.page-enter-backward {
-      animation: page-slide-from-left 340ms var(--ease-smooth) both;
+      animation: page-slide-from-left 320ms var(--ease-smooth) both;
     }
 
     .reveal-ready [data-reveal] {
       opacity: 0;
-      transform: translateY(16px) scale(0.988);
+      transform: translateY(12px);
     }
 
     .reveal-ready [data-reveal].is-revealed {
       opacity: 1;
-      transform: translateY(0) scale(1);
-      transition: opacity 480ms var(--ease-smooth), transform 480ms var(--ease-smooth);
+      transform: translateY(0);
+      transition: opacity 400ms var(--ease-smooth), transform 400ms var(--ease-smooth);
       transition-delay: var(--reveal-delay, 0ms);
     }
   }

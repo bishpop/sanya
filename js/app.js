@@ -214,7 +214,7 @@
 
     function syncNav(force) {
       var width = header.getBoundingClientRect().width;
-      if (!force && !isWide && width <= lastWidth) return;
+      if (!force && Math.abs(width - lastWidth) < 1) return;
       lastWidth = width;
 
       var wasOpen = menu.matches(':popover-open, .\\:popover-open');
@@ -233,6 +233,9 @@
 
       requestAnimationFrame(function () {
         header.classList.remove('is-measuring');
+        if (typeof placeBubble === 'function' && activeNavLink) {
+          placeBubble(activeNavLink);
+        }
       });
     }
 
@@ -245,15 +248,232 @@
     if ('ResizeObserver' in window) {
       var ro = new ResizeObserver(function () { syncNav(false); });
       ro.observe(header);
-      ro.observe(menu);
     } else {
       window.addEventListener('resize', function () { syncNav(true); });
     }
+
+    window.addEventListener('langchange', function () { syncNav(true); });
 
     syncNav(true);
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(function () { syncNav(true); });
     }
+
+    /* 4b. Hyper-Realistic Navbar Soap Bubble (Pop old -> Inflate new) */
+    var navLinks = Array.from(menu.querySelectorAll('a[href]:not(.github-link)'));
+    var navBubble = document.createElement('span');
+    navBubble.className = 'nav-soap-bubble';
+    navBubble.setAttribute('aria-hidden', 'true');
+    menu.insertBefore(navBubble, menu.firstChild);
+
+    var activeNavLink = null;
+    var bubbleTimer = 0;
+
+    function resolveInitialNavLink() {
+      var explicit = navLinks.find(function (a) { return a.getAttribute('aria-current') === 'page'; });
+      if (explicit) return explicit;
+      var path = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+      var byPath = navLinks.find(function (a) {
+        var href = (a.getAttribute('href') || '').toLowerCase();
+        return href === path;
+      });
+      if (byPath) return byPath;
+      if (location.hash) {
+        var byHash = navLinks.find(function (a) {
+          var href = a.getAttribute('href') || '';
+          return href === location.hash || href === '/' + location.hash;
+        });
+        if (byHash) return byHash;
+      }
+      return navLinks[0] || null;
+    }
+
+    function placeBubble(link) {
+      if (!link || !isWide) {
+        navBubble.classList.remove('is-visible');
+        return;
+      }
+      var menuRect = menu.getBoundingClientRect();
+      var linkRect = link.getBoundingClientRect();
+      if (linkRect.width <= 0) return;
+      navBubble.style.left = (linkRect.left - menuRect.left) + 'px';
+      navBubble.style.top = (linkRect.top - menuRect.top) + 'px';
+      navBubble.style.width = linkRect.width + 'px';
+      navBubble.style.height = linkRect.height + 'px';
+      navBubble.classList.add('is-visible');
+    }
+
+    function emitPopDroplets(link) {
+      if (reducedMotion.matches || !isWide || !link) return;
+      var menuRect = menu.getBoundingClientRect();
+      var linkRect = link.getBoundingClientRect();
+      var cx = (linkRect.left - menuRect.left) + linkRect.width / 2;
+      var cy = (linkRect.top - menuRect.top) + linkRect.height / 2;
+      var count = 6;
+      for (var i = 0; i < count; i++) {
+        var angle = (Math.PI * 2 * i) / count + (Math.random() * 0.45 - 0.22);
+        var dist = 16 + Math.random() * 14;
+        var size = 4 + Math.round(Math.random() * 3);
+        var drop = document.createElement('span');
+        drop.className = 'soap-droplet';
+        drop.style.left = (cx + Math.cos(angle) * (linkRect.width * 0.34)) + 'px';
+        drop.style.top = (cy + Math.sin(angle) * (linkRect.height * 0.34)) + 'px';
+        drop.style.width = size + 'px';
+        drop.style.height = size + 'px';
+        drop.style.setProperty('--dx', Math.round(Math.cos(angle) * dist) + 'px');
+        drop.style.setProperty('--dy', Math.round(Math.sin(angle) * dist) + 'px');
+        menu.appendChild(drop);
+        (function (el) {
+          setTimeout(function () { el.remove(); }, 390);
+        })(drop);
+      }
+    }
+
+    function switchNavBubble(nextLink, animatePop) {
+      if (!nextLink) return;
+      var prevLink = activeNavLink;
+      if (prevLink === nextLink && navBubble.classList.contains('is-visible')) {
+        placeBubble(nextLink);
+        return;
+      }
+
+      navLinks.forEach(function (a) { a.classList.toggle('is-nav-active', a === nextLink); });
+      activeNavLink = nextLink;
+      clearTimeout(bubbleTimer);
+
+      if (!isWide || reducedMotion.matches || !animatePop || !prevLink) {
+        navBubble.classList.remove('is-popping', 'is-forming');
+        placeBubble(nextLink);
+        return;
+      }
+
+      // 1. Pop old soap bubble at previous link with micro-droplets
+      placeBubble(prevLink);
+      navBubble.classList.remove('is-forming');
+      void navBubble.offsetWidth;
+      navBubble.classList.add('is-popping');
+      emitPopDroplets(prevLink);
+
+      // 2. Inflate fresh soap bubble under the new link
+      bubbleTimer = setTimeout(function () {
+        navBubble.classList.remove('is-popping');
+        placeBubble(nextLink);
+        void navBubble.offsetWidth;
+        navBubble.classList.add('is-forming');
+        bubbleTimer = setTimeout(function () {
+          navBubble.classList.remove('is-forming');
+        }, 360);
+      }, 155);
+    }
+
+    navLinks.forEach(function (link) {
+      link.addEventListener('click', function () {
+        switchNavBubble(link, true);
+      });
+    });
+
+    window.addEventListener('resize', function () {
+      if (activeNavLink) placeBubble(activeNavLink);
+    });
+    window.addEventListener('langchange', function () {
+      requestAnimationFrame(function () {
+        if (activeNavLink) placeBubble(activeNavLink);
+      });
+    });
+
+    requestAnimationFrame(function () {
+      switchNavBubble(resolveInitialNavLink(), false);
+    });
+  }
+
+  /* 4c. Apple WWDC25 Liquid Glass Pointer-Tracked Elastic Wobble on Buttons */
+  var finePointer = window.matchMedia('(pointer: fine)');
+  if (!reducedMotion.matches && finePointer.matches) {
+    document.querySelectorAll('.btn, .neighbor-link, .back-to-top').forEach(function (el) {
+      var targetX = 0, targetY = 0, targetSX = 1, targetSY = 1, targetRot = 0;
+      var curX = 0, curY = 0, curSX = 1, curSY = 1, curRot = 0;
+      var velX = 0, velY = 0, velSX = 0, velSY = 0, velRot = 0;
+      var raf = 0;
+      var stiffness = 0.16;
+      var damping = 0.70;
+
+      function tick() {
+        velX = (velX + (targetX - curX) * stiffness) * damping;
+        velY = (velY + (targetY - curY) * stiffness) * damping;
+        velSX = (velSX + (targetSX - curSX) * stiffness) * damping;
+        velSY = (velSY + (targetSY - curSY) * stiffness) * damping;
+        velRot = (velRot + (targetRot - curRot) * stiffness) * damping;
+
+        curX += velX;
+        curY += velY;
+        curSX += velSX;
+        curSY += velSY;
+        curRot += velRot;
+
+        el.style.setProperty('--liq-x', curX.toFixed(2) + 'px');
+        el.style.setProperty('--liq-y', curY.toFixed(2) + 'px');
+        el.style.setProperty('--liq-sx', curSX.toFixed(4));
+        el.style.setProperty('--liq-sy', curSY.toFixed(4));
+        el.style.setProperty('--liq-rot', curRot.toFixed(2) + 'deg');
+
+        var settled =
+          Math.abs(targetX - curX) < 0.04 && Math.abs(velX) < 0.04 &&
+          Math.abs(targetY - curY) < 0.04 && Math.abs(velY) < 0.04 &&
+          Math.abs(targetSX - curSX) < 0.001 && Math.abs(velSX) < 0.001 &&
+          Math.abs(targetSY - curSY) < 0.001 && Math.abs(velSY) < 0.001;
+
+        if (!settled) {
+          raf = requestAnimationFrame(tick);
+        } else {
+          raf = 0;
+        }
+      }
+
+      function kick() {
+        if (!raf) raf = requestAnimationFrame(tick);
+      }
+
+      el.addEventListener('pointerenter', function (e) {
+        var r = el.getBoundingClientRect();
+        var nx = ((e.clientX - r.left) / r.width) * 2 - 1;
+        var ny = ((e.clientY - r.top) / r.height) * 2 - 1;
+        // Initial liquid surface-tension impulse at entry point
+        velSX += 0.055;
+        velSY -= 0.042;
+        velX += nx * 2.2;
+        velY += ny * 1.4;
+        kick();
+      });
+
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        var px = ((e.clientX - r.left) / r.width) * 100;
+        var py = ((e.clientY - r.top) / r.height) * 100;
+        el.style.setProperty('--mx', px.toFixed(1) + '%');
+        el.style.setProperty('--my', py.toFixed(1) + '%');
+
+        var nx = (px / 50) - 1; // -1..1
+        var ny = (py / 50) - 1; // -1..1
+        targetX = nx * 4.5;
+        targetY = ny * 3.0;
+        targetSX = 1.035 + Math.abs(nx) * 0.025;
+        targetSY = 1.015 - Math.abs(nx) * 0.018 + Math.abs(ny) * 0.02;
+        targetRot = nx * ny * 2.2;
+        kick();
+      });
+
+      el.addEventListener('pointerleave', function () {
+        targetX = 0;
+        targetY = 0;
+        targetSX = 1;
+        targetSY = 1;
+        targetRot = 0;
+        // Gentle elastic rebound wobble on release
+        velSX -= 0.03;
+        velSY += 0.028;
+        kick();
+      });
+    });
   }
 
   /* 5. Frosted Bubble Download Button State Machine (Preparing -> Downloading -> Ready) */
@@ -520,6 +740,23 @@
 
     syncMarkers(0);
     if (canLoop) applyParking(0, true);
+
+    if ('ResizeObserver' in window) {
+      var lastTrackW = track.clientWidth;
+      var trackRo = new ResizeObserver(function () {
+        var nextW = track.clientWidth;
+        if (Math.abs(nextW - lastTrackW) < 2) return;
+        lastTrackW = nextW;
+        var activeSlide = slides[settledIndex];
+        if (activeSlide) {
+          var prevBehavior = track.style.scrollBehavior;
+          track.style.scrollBehavior = 'auto';
+          track.scrollLeft = activeSlide.offsetLeft - (track.clientWidth - activeSlide.offsetWidth) / 2;
+          track.style.scrollBehavior = prevBehavior;
+        }
+      });
+      trackRo.observe(track);
+    }
   });
 
   /* 8. Staggered Scroll Reveals */
