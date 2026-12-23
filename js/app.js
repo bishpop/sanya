@@ -759,7 +759,7 @@
     }
   });
 
-  /* 8. Staggered Scroll Reveals */
+  /* 8. Subtle, Ultra-Fluid Staggered Scroll Reveals */
   var revealNodes = Array.from(document.querySelectorAll('[data-reveal]'));
   if (revealNodes.length > 0 && 'IntersectionObserver' in window && !reducedMotion.matches) {
     document.documentElement.classList.add('reveal-ready');
@@ -767,15 +767,23 @@
       var batch = 0;
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
-          entry.target.style.setProperty('--reveal-delay', (batch * 50) + 'ms');
-          entry.target.classList.add('is-revealed');
-          revObs.unobserve(entry.target);
+          var el = entry.target;
+          el.style.setProperty('--reveal-delay', Math.min(batch * 45, 225) + 'ms');
+          el.classList.add('is-revealed');
+          revObs.unobserve(el);
           batch++;
         }
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.04 });
+    }, { rootMargin: '0px 0px -4% 0px', threshold: 0.02 });
 
-    revealNodes.forEach(function (el) { revObs.observe(el); });
+    revealNodes.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.92) {
+        el.classList.add('is-revealed');
+      } else {
+        revObs.observe(el);
+      }
+    });
   }
 
   /* 9. Sticky TOC Scrollspy ARIA Sync */
