@@ -127,7 +127,10 @@
   function applySchemeMeta(stored) {
     var content = stored === 'light' || stored === 'dark' ? stored : 'light dark';
     if (schemeMeta) schemeMeta.setAttribute('content', content);
-    var isDark = (stored || (darkQuery.matches ? 'dark' : 'light')) === 'dark';
+    var resolved = stored || (darkQuery.matches ? 'dark' : 'light');
+    var isDark = resolved === 'dark';
+    document.documentElement.setAttribute('data-theme', resolved);
+    document.documentElement.style.colorScheme = resolved;
     themeSwitches.forEach(function (sw) {
       sw.setAttribute('aria-checked', isDark ? 'true' : 'false');
     });
@@ -144,7 +147,8 @@
   });
 
   themeSwitches.forEach(function (sw) {
-    sw.addEventListener('click', function () {
+    sw.addEventListener('click', function (e) {
+      e.stopPropagation();
       var target = getRenderedScheme() === 'dark' ? 'light' : 'dark';
       var system = darkQuery.matches ? 'dark' : 'light';
 
@@ -203,32 +207,45 @@
     });
   });
 
-  /* 4. Responsive Single-Tree Navbar */
+  /* 4. Responsive Single-Tree Navbar (Rock-Solid Mobile Menu without popover hit-test bugs) */
   var header = document.querySelector('.site-header');
   var inner = header && header.querySelector('.header-inner');
   var menu = document.getElementById('site-menu');
+  var menuBtn = header && header.querySelector('.menu-button');
 
   if (header && inner && menu) {
     var lastWidth = 0;
     var isWide = false;
+
+    // Remove native popover attribute so iOS Safari / Android WebView never swallow taps inside sticky header
+    menu.removeAttribute('popover');
+    if (menuBtn) {
+      menuBtn.removeAttribute('popovertarget');
+      menuBtn.removeAttribute('popovertargetaction');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    function setMobileMenuOpen(open) {
+      menu.classList.toggle('is-open', open);
+      if (menuBtn) menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
 
     function syncNav(force) {
       var width = header.getBoundingClientRect().width;
       if (!force && Math.abs(width - lastWidth) < 1) return;
       lastWidth = width;
 
-      var wasOpen = menu.matches(':popover-open, .\\:popover-open');
+      var wasOpen = menu.classList.contains('is-open');
       header.classList.add('is-measuring', 'is-wide');
-      menu.removeAttribute('popover');
+      menu.classList.remove('is-open');
 
       isWide = inner.scrollWidth <= inner.clientWidth + 1;
       header.classList.toggle('is-wide', isWide);
 
-      if (!isWide) {
-        menu.setAttribute('popover', 'auto');
-        if (wasOpen && typeof menu.showPopover === 'function') {
-          try { menu.showPopover(); } catch (e) {}
-        }
+      if (isWide) {
+        if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+      } else if (wasOpen) {
+        setMobileMenuOpen(true);
       }
 
       requestAnimationFrame(function () {
@@ -239,9 +256,32 @@
       });
     }
 
+    if (menuBtn) {
+      menuBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (isWide) return;
+        setMobileMenuOpen(!menu.classList.contains('is-open'));
+      });
+    }
+
     menu.addEventListener('click', function (e) {
-      if (!isWide && e.target.closest('a') && typeof menu.hidePopover === 'function') {
-        try { menu.hidePopover(); } catch (err) {}
+      if (!isWide && e.target.closest('a')) {
+        setMobileMenuOpen(false);
+      }
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!isWide && menu.classList.contains('is-open')) {
+        if (!menu.contains(e.target) && !(menuBtn && menuBtn.contains(e.target))) {
+          setMobileMenuOpen(false);
+        }
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !isWide && menu.classList.contains('is-open')) {
+        setMobileMenuOpen(false);
+        if (menuBtn) menuBtn.focus();
       }
     });
 
@@ -386,10 +426,9 @@
     });
   }
 
-  /* 4c. Apple WWDC25 Liquid Glass Pointer-Tracked Elastic Wobble on Buttons */
-  var finePointer = window.matchMedia('(pointer: fine)');
-  if (!reducedMotion.matches && finePointer.matches) {
-    document.querySelectorAll('.btn, .neighbor-link, .back-to-top').forEach(function (el) {
+  /* 4c. Apple WWDC25 Liquid Glass Pointer & Touch Elastic Wobble on Buttons */
+  if (!reducedMotion.matches) {
+    document.querySelectorAll('.btn, .neighbor-link, .back-to-top, .menu-button, .carousel-nav-btn').forEach(function (el) {
       var targetX = 0, targetY = 0, targetSX = 1, targetSY = 1, targetRot = 0;
       var curX = 0, curY = 0, curSX = 1, curSY = 1, curRot = 0;
       var velX = 0, velY = 0, velSX = 0, velSY = 0, velRot = 0;
@@ -434,10 +473,10 @@
       }
 
       el.addEventListener('pointerenter', function (e) {
+        if (e.pointerType !== 'mouse') return;
         var r = el.getBoundingClientRect();
         var nx = ((e.clientX - r.left) / r.width) * 2 - 1;
         var ny = ((e.clientY - r.top) / r.height) * 2 - 1;
-        // Initial liquid surface-tension impulse at entry point
         velSX += 0.055;
         velSY -= 0.042;
         velX += nx * 2.2;
@@ -446,19 +485,37 @@
       });
 
       el.addEventListener('pointermove', function (e) {
+        if (e.pointerType !== 'mouse') return;
         var r = el.getBoundingClientRect();
         var px = ((e.clientX - r.left) / r.width) * 100;
         var py = ((e.clientY - r.top) / r.height) * 100;
         el.style.setProperty('--mx', px.toFixed(1) + '%');
         el.style.setProperty('--my', py.toFixed(1) + '%');
 
-        var nx = (px / 50) - 1; // -1..1
-        var ny = (py / 50) - 1; // -1..1
+        var nx = (px / 50) - 1;
+        var ny = (py / 50) - 1;
         targetX = nx * 4.5;
         targetY = ny * 3.0;
         targetSX = 1.035 + Math.abs(nx) * 0.025;
         targetSY = 1.015 - Math.abs(nx) * 0.018 + Math.abs(ny) * 0.02;
         targetRot = nx * ny * 2.2;
+        kick();
+      });
+
+      el.addEventListener('pointerdown', function (e) {
+        var r = el.getBoundingClientRect();
+        var px = r.width ? ((e.clientX - r.left) / r.width) * 100 : 50;
+        var py = r.height ? ((e.clientY - r.top) / r.height) * 100 : 50;
+        el.style.setProperty('--mx', px.toFixed(1) + '%');
+        el.style.setProperty('--my', py.toFixed(1) + '%');
+        velSX += 0.07;
+        velSY -= 0.055;
+        kick();
+      });
+
+      el.addEventListener('pointerup', function () {
+        velSX -= 0.04;
+        velSY += 0.04;
         kick();
       });
 
@@ -468,7 +525,6 @@
         targetSX = 1;
         targetSY = 1;
         targetRot = 0;
-        // Gentle elastic rebound wobble on release
         velSX -= 0.03;
         velSY += 0.028;
         kick();

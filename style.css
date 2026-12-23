@@ -262,17 +262,74 @@
     scrollbar-color: var(--scroll-thumb) var(--scroll-track);
   }
 
+  :root[data-theme="dark"],
   :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+    --bg: var(--d-bg);
+    --bg-subtle: var(--d-bg-subtle);
+    --stage-bg: var(--d-stage-bg);
+    --surface: var(--d-surface);
+    --surface-solid: var(--d-surface-solid);
+    --surface-hover: var(--d-surface-hover);
+    --ink: var(--d-ink);
+    --ink-muted: var(--d-ink-muted);
+    --ink-subtle: var(--d-ink-subtle);
+    --border: var(--d-border);
+    --border-strong: var(--d-border-strong);
+    --accent: var(--d-accent);
+    --accent-hover: var(--d-accent-hover);
+    --accent-ink: var(--d-accent-ink);
+    --accent-soft: var(--d-accent-soft);
+    --glass-fill: var(--d-glass-fill);
+    --glass-fill-hover: var(--d-glass-fill-hover);
+    --glass-rim: var(--d-glass-rim);
+    --glass-edge-outer: var(--d-glass-edge-outer);
+    --glass-edge-hover: var(--d-glass-edge-hover);
+    --glass-spec: var(--d-glass-spec);
+    --glass-caustic-a: var(--d-glass-caustic-a);
+    --glass-caustic-b: var(--d-glass-caustic-b);
+    --glass-caustic-c: var(--d-glass-caustic-c);
     --shadow-sm: var(--d-shadow-sm);
     --shadow-glass: var(--d-shadow-glass);
     --shadow-liquid: var(--d-shadow-liquid);
     --shadow-liquid-hover: var(--d-shadow-liquid-hover);
+    --scroll-track: var(--d-scroll-track);
+    --scroll-thumb: var(--d-scroll-thumb);
   }
+
+  :root[data-theme="light"],
   :root:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+    --bg: var(--l-bg);
+    --bg-subtle: var(--l-bg-subtle);
+    --stage-bg: var(--l-stage-bg);
+    --surface: var(--l-surface);
+    --surface-solid: var(--l-surface-solid);
+    --surface-hover: var(--l-surface-hover);
+    --ink: var(--l-ink);
+    --ink-muted: var(--l-ink-muted);
+    --ink-subtle: var(--l-ink-subtle);
+    --border: var(--l-border);
+    --border-strong: var(--l-border-strong);
+    --accent: var(--l-accent);
+    --accent-hover: var(--l-accent-hover);
+    --accent-ink: var(--l-accent-ink);
+    --accent-soft: var(--l-accent-soft);
+    --glass-fill: var(--l-glass-fill);
+    --glass-fill-hover: var(--l-glass-fill-hover);
+    --glass-rim: var(--l-glass-rim);
+    --glass-edge-outer: var(--l-glass-edge-outer);
+    --glass-edge-hover: var(--l-glass-edge-hover);
+    --glass-spec: var(--l-glass-spec);
+    --glass-caustic-a: var(--l-glass-caustic-a);
+    --glass-caustic-b: var(--l-glass-caustic-b);
+    --glass-caustic-c: var(--l-glass-caustic-c);
     --shadow-sm: var(--l-shadow-sm);
     --shadow-glass: var(--l-shadow-glass);
     --shadow-liquid: var(--l-shadow-liquid);
     --shadow-liquid-hover: var(--l-shadow-liquid-hover);
+    --scroll-track: var(--l-scroll-track);
+    --scroll-thumb: var(--l-scroll-thumb);
   }
 
   @media (prefers-reduced-transparency: reduce) {
@@ -551,6 +608,11 @@
   }
 
   .menu-button {
+    --liq-x: 0px;
+    --liq-y: 0px;
+    --liq-sx: 1;
+    --liq-sy: 1;
+    --liq-rot: 0deg;
     position: relative;
     display: inline-flex;
     align-items: center;
@@ -566,8 +628,10 @@
     font-size: 0.875rem;
     font-weight: 600;
     color: var(--ink);
+    cursor: pointer;
     touch-action: manipulation;
-    transition: transform var(--dur-mid) var(--ease-bubble), border-color var(--dur-fast) var(--ease-smooth), background-color var(--dur-fast) var(--ease-smooth);
+    transform: translate3d(var(--liq-x), var(--liq-y), 0) scale(var(--liq-sx), var(--liq-sy)) rotate(var(--liq-rot));
+    transition: border-color var(--dur-fast) var(--ease-smooth), background-color var(--dur-fast) var(--ease-smooth);
   }
 
   .menu-button:hover {
@@ -576,12 +640,14 @@
     transform: translateY(-1px);
   }
 
-  /* Rock-solid Mobile Popover Menu */
+  /* Rock-solid Mobile Menu Sheet (zero popover/backdrop-filter hit-test bugs on iOS/Android) */
   .site-menu {
+    display: none;
     margin: 0;
     padding: 0.625rem;
     list-style: none;
     position: fixed;
+    z-index: 120;
     inset: auto;
     inset-block-start: calc(var(--header-h) + 0.5rem);
     inset-inline-end: max(0.75rem, env(safe-area-inset-right));
@@ -593,6 +659,7 @@
     border: 1px solid var(--border-strong);
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-glass);
+    transform-origin: top right;
   }
 
   @supports (backdrop-filter: blur(12px)) {
@@ -603,10 +670,23 @@
     }
   }
 
+  .site-menu.is-open,
   .site-menu:where(:popover-open, .\:popover-open) {
     display: flex;
     flex-direction: column;
     gap: 0.2rem;
+    animation: mobile-menu-in 220ms var(--ease-spring) both;
+  }
+
+  @keyframes mobile-menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(-6px) scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
   }
 
   .site-menu > li {

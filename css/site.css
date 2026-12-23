@@ -257,6 +257,7 @@
     }
 
     /* Reflect <meta name="color-scheme"> override back into CSS cascade */
+    &[data-theme="dark"],
     &:has(> head > meta[name="color-scheme"][content="dark"]) {
       color-scheme: dark;
       --shadow: var(--d-shadow-card);
@@ -299,6 +300,7 @@
       }
     }
 
+    &[data-theme="light"],
     &:has(> head > meta[name="color-scheme"][content="light"]) {
       color-scheme: light;
       --shadow: var(--l-shadow-card);
@@ -3922,10 +3924,12 @@
   }
 
   .site-menu {
+    display: none;
     margin: 0;
     padding: 10px;
     list-style: none;
     position: fixed;
+    z-index: 120;
     inset: auto;
     inset-block-start: calc(var(--nav-h, 64px) + 8px);
     inset-inline-end: max(12px, env(safe-area-inset-right));
@@ -3939,6 +3943,7 @@
     box-shadow: var(--shadow-overlay);
   }
 
+  .site-menu.is-open,
   .site-menu:where(:popover-open, .\:popover-open) {
     display: flex;
     flex-direction: column;

@@ -920,7 +920,8 @@
     if (saved === 'zh' || saved === 'en') initial = saved;
   } catch (e) { /* English remains the default. */ }
   document.querySelectorAll('.lang-btn').forEach(function (btn) {
-    btn.addEventListener('click', function () {
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
       var next = btn.getAttribute('data-lang') === 'zh' ? 'zh' : 'en';
       if (next !== currentLang) applyLanguage(next, true);
     });
