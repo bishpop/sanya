@@ -12,14 +12,14 @@ try {
   }
 } catch (e) {}
 </script>
-<title>Engine Launcher v1.4.1 — Engine Launcher</title>
-<meta name="description" content="Engine Launcher v1.4.1 (Rust + Tauri 2): standalone Windows desktop hub for HWID authentication, Stable &amp; Beta release channels, encrypted .enc delivery, Theme Studio, and DPAPI SSO.">
+<title>Engine Launcher v1.6.1.0 — Engine Launcher</title>
+<meta name="description" content="Engine Launcher v1.6.1.0 (Rust + Tauri 2): Liquid Glass Windows desktop hub with Update All, Moonlight Jade themes, Stable &amp; Beta release channels, Compact List View, and Ctrl+K Search.">
 <link rel="canonical" href="https://web.beatupengine.workers.dev/engine-launcher">
 <link rel="icon" type="image/png" href="assets/web/icons/el.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Engine Launcher">
-<meta property="og:title" content="Engine Launcher v1.4.1 — Engine Launcher">
-<meta property="og:description" content="Rust + Tauri 2 desktop hub managing HWID sign-in, Stable/Beta release channels, encrypted .enc delivery, and DPAPI single sign-on.">
+<meta property="og:title" content="Engine Launcher v1.6.1.0 — Engine Launcher">
+<meta property="og:description" content="Liquid Glass Rust + Tauri 2 desktop hub managing HWID sign-in, Update All, Moonlight Jade themes, and Stable/Beta release channels.">
 <meta property="og:image" content="https://web.beatupengine.workers.dev/assets/web/og-home.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -93,29 +93,29 @@ try {
         </div>
         <div class="doc-badges">
           <span class="badge">Private</span>
-          <span class="badge badge-accent">v1.4.1</span>
+          <span class="badge badge-accent">v1.6.1.0</span>
         </div>
-        <p class="doc-summary">Rust + Tauri 2 hub for HWID sign-in, Beta channels, and updates.</p>
+        <p class="doc-summary">Liquid Glass Rust + Tauri 2 hub with Update All, Moonlight Jade themes, and Stable/Beta channels.</p>
       </header>
 
       <figure class="doc-media">
-        <img src="assets/karussel/enginelauncher.png" alt="Engine Launcher v1.4.1 screenshot" width="1222" height="792" fetchpriority="high" decoding="async">
-        <figcaption>Native Windows Glass hub managing HWID approval, Stable/Beta channels, and encrypted .enc updates.</figcaption>
+        <img src="assets/karussel/enginelauncher.png" alt="Engine Launcher v1.6.1.0 screenshot" width="1222" height="792" fetchpriority="high" decoding="async">
+        <figcaption>Liquid Glass Windows hub managing HWID sign-in, Stable/Beta channels, Update All, and theme sync.</figcaption>
       </figure>
 
       <section class="doc-section" data-reveal id="what-it-does" tabindex="-1">
         <h2>What it does</h2>
-        <p>Engine Launcher v1.4.1 is a standalone Rust + Tauri 2 desktop hub (zero external DLLs) for installing, unlocking, and updating every private tool on Windows. Accounts are hardware-bound with per-module permissions and support switching cleanly between Stable and Beta channels (such as BeatUp <code>v2.0.0 Beta</code> and Shooting Star <code>v1.1.7b</code>). Once signed in, it delivers encrypted <code>.enc</code> packages and shares one DPAPI-protected SSO session across all installed apps.</p>
+        <p>Engine Launcher <code>v1.6.1.0</code> is a standalone Rust + Tauri 2 Liquid Glass desktop hub (zero external DLLs) for installing, unlocking, and batch-updating every private suite tool on Windows. Accounts are hardware-bound with per-module permissions and support switching cleanly between Stable and Beta channels (including BeatUp <code>v2.5.3 Beta</code>, Shooting Star <code>v1.1.9b_900 Beta</code>, and AuPiano <code>v2.2.1 Beta</code>).</p>
       </section>
 
       <section class="doc-section" data-reveal id="features" tabindex="-1">
         <h2>Features</h2>
         <ul class="feature-list">
-          <li><strong>Rust + Tauri 2 standalone rewrite</strong> — single-file native Windows Glass app (<code>Acrylic</code> / <code>Blur</code> / <code>Clear</code>), 256×256 Shared Profile Avatar, 13-color Theme Studio, and Compact Hub Mode.</li>
-          <li><strong>Stable &amp; Beta release channels</strong> — toggle <code>Beta: ON / OFF</code> in the Hub header or Settings to switch supported tools cleanly between Stable and Beta builds in both directions.</li>
+          <li><strong>Liquid Glass redesign &amp; Moonlight Jade themes (v1.6.0–1.6.1)</strong> — native Windows 11 <code>Acrylic</code> / <code>Blur</code> / <code>Clear</code> translucency, Moonlight Jade Dark &amp; Light presets, Compact List View, Filter Pills, <code>Ctrl+K</code> Search, Holiday &amp; Season pill, and unified Chibi-Bear app icons.</li>
+          <li><strong>One-click Update All &amp; Stable/Beta release channels</strong> — batch-update only your authorized installed apps or toggle <code>Beta: ON / OFF</code> in the Hub header to switch BeatUp, Shooting Star, and AuPiano cleanly in both directions.</li>
           <li><strong>Hardware-bound auth &amp; per-tool permissions</strong> — ties accounts to a deterministic PC HWID and unlocks only approved engines and tools assigned to your account.</li>
-          <li><strong>Encrypted <code>.enc</code> delivery &amp; atomic updates</strong> — compares live manifest versions against PE headers and <code>installed_versions.cfg</code>, unpacks into <code>apps/</code>, and preserves user charts.</li>
-          <li><strong>DPAPI Single Sign-On</strong> — stores an encrypted <code>.bue_session</code> carrying your <code>Username</code>, <code>CharterName</code>, and avatar metadata consumed automatically by downstream tools.</li>
+          <li><strong>Isolated per-tool updates &amp; chart safety</strong> — compares live manifest versions against PE headers and <code>installed_versions.cfg</code>, unpacks into <code>apps/</code>, and preserves user charts.</li>
+          <li><strong>Shared charter profile &amp; theme sync</strong> — shares your charter identity, 256×256 avatar, and active theme palette automatically across downstream suite tools.</li>
           <li><strong>Self-updating, diagnostics &amp; full uninstall</strong> — atomic self-update with automatic cleanup of old binaries, built-in Connection Diagnostics, and clean Full Uninstall.</li>
         </ul>
       </section>
@@ -179,16 +179,16 @@ try {
         <h2>Changelog</h2>
         <ul class="changelog-list" role="list">
           <li class="changelog-item">
+            <span class="changelog-ver">v1.6.1.0</span>
+            <span class="changelog-note">Added <code>Update All</code> in Suite Hub &amp; Versions &amp; Updates to batch-update only authorized installed apps, refined access request notifications, and switched all packages to isolated per-tool keys.</span>
+          </li>
+          <li class="changelog-item">
+            <span class="changelog-ver">v1.6.0.0</span>
+            <span class="changelog-note">Full Liquid Glass redesign with native Win11 translucency, Moonlight Jade Dark &amp; Light themes, Compact List View, Filter Pills, <code>Ctrl+K</code> Search, Holiday &amp; Season pill, and unified Chibi-Bear app icons.</span>
+          </li>
+          <li class="changelog-item">
             <span class="changelog-ver">v1.4.1</span>
-            <span class="changelog-note">Added data-driven Stable &amp; Beta Release Channel switching (<code>Beta: ON / OFF</code>) supporting bi-directional channel switches for BeatUp Beta and Shooting Star Beta.</span>
-          </li>
-          <li class="changelog-item">
-            <span class="changelog-ver">v1.4.0</span>
-            <span class="changelog-note">Complete Rust + Tauri 2 standalone rewrite with native Windows Glass UI, 13-color Theme Studio, Compact Hub Mode, Connection Diagnostics, and DPAPI SSO.</span>
-          </li>
-          <li class="changelog-item">
-            <span class="changelog-ver">v1.3.7</span>
-            <span class="changelog-note">Added top-level crash dialogs, Full Uninstaller, and fixed PE vs. config version comparison loops.</span>
+            <span class="changelog-note">Added data-driven Stable &amp; Beta Release Channel switching (<code>Beta: ON / OFF</code>) supporting bi-directional channel switches across multi-channel engines.</span>
           </li>
         </ul>
       </section>

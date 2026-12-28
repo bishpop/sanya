@@ -98,7 +98,14 @@ try {
       <section class="carousel" data-carousel aria-roledescription="carousel" aria-label="Program screenshots">
         <div class="carousel-bar">
           <span class="carousel-heading">Screenshots</span>
-          <span class="carousel-counter" aria-hidden="true">01 / 08</span>
+          <div class="carousel-bar-tools">
+            <div class="channel-switch channel-switch--compact is-beta" role="group" aria-label="Release channel">
+              <span class="channel-thumb" aria-hidden="true"></span>
+              <button type="button" class="channel-btn" data-channel="stable" aria-pressed="false" data-en="Stable" data-zh="稳定版">Stable</button>
+              <button type="button" class="channel-btn is-active" data-channel="beta" aria-pressed="true"><span class="channel-dot" aria-hidden="true"></span><span data-en="Beta" data-zh="测试版">Beta</span></button>
+            </div>
+            <span class="carousel-counter" aria-hidden="true">01 / 08</span>
+          </div>
         </div>
 
         <div class="carousel-stage">
@@ -112,9 +119,9 @@ try {
           </div>
 
           <div class="carousel-track" tabindex="0" role="group" aria-label="Slides">
-            <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 of 8" data-slide-title="BeatUp v2.0.0 Beta" data-marker-name="Show BeatUp">
+            <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 of 8" data-ch-slide data-ch-stable-title="BeatUp v2.3.0" data-ch-beta-title="BeatUp v2.5.3 Beta" data-slide-title="BeatUp v2.5.3 Beta" data-marker-name="Show BeatUp">
               <div class="carousel-media-wrap">
-                <img src="assets/karussel/beatupengine.png" alt="BeatUp v2.0.0 Beta screenshot" width="1600" height="900" fetchpriority="high" decoding="async">
+                <img src="assets/karussel/beatupengine.png" alt="BeatUp v2.5.3 Beta screenshot" width="1600" height="900" fetchpriority="high" decoding="async">
               </div>
               <figcaption class="carousel-caption">
                 <div class="carousel-caption-main">
@@ -122,17 +129,17 @@ try {
                     <img class="carousel-caption-icon" src="assets/web/icons/bu.png" alt="" width="34" height="34">
                   </div>
                   <div class="carousel-caption-text">
-                    <div class="carousel-caption-title"><strong>BeatUp</strong><span class="badge badge-accent">v2.0.0 Beta</span></div>
-                    <span class="carousel-caption-sub">6K rhythm engine with 4:3/16:9 modes, Multi-Window Studio, and Auditor.</span>
+                    <div class="carousel-caption-title"><strong>BeatUp</strong><span class="badge badge-accent" data-ch-stable-ver="v2.3.0" data-ch-beta-ver="v2.5.3 Beta">v2.5.3 Beta</span></div>
+                    <span class="carousel-caption-sub" data-ch-stable-en="6K rhythm engine with Unified Chart Statistics, 25/75 Split View, Liquid Glass UI, and Diagnostics HUD." data-ch-beta-en="ArrowVortex monotonic clock, 1:1 live placement, 3D BeatUp Dancer, 6-step tutorial, and Mirrored Max 2 Jacks." data-ch-stable-zh="6键节奏引擎，提供统一谱面统计、25/75分屏、液态玻璃界面与诊断面板。" data-ch-beta-zh="ArrowVortex 单调时钟、1:1 实时打点、3D 舞者舞台、6步引导与镜像 Max 2 Jacks 随机化。">ArrowVortex monotonic clock, 1:1 live placement, 3D BeatUp Dancer, 6-step tutorial, and Mirrored Max 2 Jacks.</span>
                   </div>
                 </div>
                 <a class="neighbor-link" href="bue.html">Details →</a>
               </figcaption>
             </figure>
 
-            <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 of 8" data-slide-title="Shooting Star v1.1.7b Beta" data-marker-name="Show Shooting Star">
+            <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 of 8" data-ch-slide data-ch-stable-title="Shooting Star v0.6.6.1" data-ch-beta-title="Shooting Star v1.1.9b_900 Beta" data-slide-title="Shooting Star v1.1.9b_900 Beta" data-marker-name="Show Shooting Star">
               <div class="carousel-media-wrap">
-                <img src="assets/karussel/shootingstar.png" alt="Shooting Star v1.1.7b Beta screenshot" width="1442" height="882" loading="lazy" decoding="async">
+                <img src="assets/karussel/shootingstar.png" alt="Shooting Star v1.1.9b_900 Beta screenshot" width="1442" height="882" loading="lazy" decoding="async">
               </div>
               <figcaption class="carousel-caption">
                 <div class="carousel-caption-main">
@@ -140,17 +147,17 @@ try {
                     <img class="carousel-caption-icon" src="assets/web/icons/se.png" alt="" width="34" height="34" loading="lazy">
                   </div>
                   <div class="carousel-caption-text">
-                    <div class="carousel-caption-title"><strong>Shooting Star</strong><span class="badge badge-accent">v1.1.7b Beta</span></div>
-                    <span class="carousel-caption-sub">Rust + Tauri 2 XY chain workbench with Choreo-Brush and audit.</span>
+                    <div class="carousel-caption-title"><strong>Shooting Star</strong><span class="badge badge-accent" data-ch-stable-ver="v0.6.6.1" data-ch-beta-ver="v1.1.9b_900 Beta">v1.1.9b_900 Beta</span></div>
+                    <span class="carousel-caption-sub" data-ch-stable-en="C++20 Shooting Star workbench with 256 px Start-Star SLK export and 44 px top ribbon." data-ch-beta-en="Rust + Tauri 2 XY chain workbench with CFG hardening, OGG SFX, Choreo-Brush, and Pre-Flight Audit." data-ch-stable-zh="C++20 稳定版 Shooting Star 工作台，支持 256px Start-Star SLK 导出与 44px 顶部功能栏。" data-ch-beta-zh="Rust + Tauri 2 XY 链式工作台，集成 CFG 加固、OGG 音效、舞台画笔与发前校验。">Rust + Tauri 2 XY chain workbench with CFG hardening, OGG SFX, Choreo-Brush, and Pre-Flight Audit.</span>
                   </div>
                 </div>
                 <a class="neighbor-link" href="shooting-star.html">Details →</a>
               </figcaption>
             </figure>
 
-            <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="3 of 8" data-slide-title="Engine Launcher v1.4.1" data-marker-name="Show Engine Launcher">
+            <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="3 of 8" data-slide-title="Engine Launcher v1.6.1.0" data-marker-name="Show Engine Launcher">
               <div class="carousel-media-wrap">
-                <img src="assets/karussel/enginelauncher.png" alt="Engine Launcher v1.4.1 screenshot" width="1222" height="792" loading="lazy" decoding="async">
+                <img src="assets/karussel/enginelauncher.png" alt="Engine Launcher v1.6.1.0 screenshot" width="1222" height="792" loading="lazy" decoding="async">
               </div>
               <figcaption class="carousel-caption">
                 <div class="carousel-caption-main">
@@ -158,17 +165,17 @@ try {
                     <img class="carousel-caption-icon" src="assets/web/icons/el.png" alt="" width="34" height="34" loading="lazy">
                   </div>
                   <div class="carousel-caption-text">
-                    <div class="carousel-caption-title"><strong>Engine Launcher</strong><span class="badge">v1.4.1</span></div>
-                    <span class="carousel-caption-sub">Rust + Tauri 2 hub for HWID sign-in, Beta channels, and updates.</span>
+                    <div class="carousel-caption-title"><strong>Engine Launcher</strong><span class="badge">v1.6.1.0</span></div>
+                    <span class="carousel-caption-sub">Liquid Glass Rust + Tauri 2 hub with Update All, Moonlight Jade themes, and Stable/Beta channels.</span>
                   </div>
                 </div>
                 <a class="neighbor-link" href="engine-launcher.html">Details →</a>
               </figcaption>
             </figure>
 
-            <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="4 of 8" data-slide-title="Silencer v2.2.4" data-marker-name="Show Silencer">
+            <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="4 of 8" data-slide-title="Silencer v3.0.0" data-marker-name="Show Silencer">
               <div class="carousel-media-wrap">
-                <img src="assets/karussel/silencer.png" alt="Silencer v2.2.4 screenshot" width="1140" height="740" loading="lazy" decoding="async">
+                <img src="assets/karussel/silencer.png" alt="Silencer v3.0.0 screenshot" width="1140" height="740" loading="lazy" decoding="async">
               </div>
               <figcaption class="carousel-caption">
                 <div class="carousel-caption-main">
@@ -176,17 +183,17 @@ try {
                     <img class="carousel-caption-icon" src="assets/web/icons/sl.png" alt="" width="34" height="34" loading="lazy">
                   </div>
                   <div class="carousel-caption-text">
-                    <div class="carousel-caption-title"><strong>Silencer</strong><span class="badge">v2.2.4</span></div>
-                    <span class="carousel-caption-sub">Audio prep tool for BPM detection, offset alignment, and loudness.</span>
+                    <div class="carousel-caption-title"><strong>Silencer</strong><span class="badge">v3.0.0</span></div>
+                    <span class="carousel-caption-sub">Rust + Tauri 2 Liquid Glass audio studio with inline 60 FPS waveform timing and EBU R128 LUFS.</span>
                   </div>
                 </div>
                 <a class="neighbor-link" href="silencer.html">Details →</a>
               </figcaption>
             </figure>
 
-            <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="5 of 8" data-slide-title="Ballroom Converter v2.0.0" data-marker-name="Show Ballroom Converter">
+            <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="5 of 8" data-slide-title="Ballroom Converter v2.1.0" data-marker-name="Show Ballroom Converter">
               <div class="carousel-media-wrap">
-                <img src="assets/karussel/ballroom.png" alt="Ballroom Converter v2.0.0 screenshot" width="1342" height="852" loading="lazy" decoding="async">
+                <img src="assets/karussel/ballroom.png" alt="Ballroom Converter v2.1.0 screenshot" width="1342" height="852" loading="lazy" decoding="async">
               </div>
               <figcaption class="carousel-caption">
                 <div class="carousel-caption-main">
@@ -194,17 +201,17 @@ try {
                     <img class="carousel-caption-icon" src="assets/web/icons/bc.png" alt="" width="34" height="34" loading="lazy">
                   </div>
                   <div class="carousel-caption-text">
-                    <div class="carousel-caption-title"><strong>Ballroom Converter</strong><span class="badge">v2.0.0</span></div>
-                    <span class="carousel-caption-sub">Rust + Tauri 2 Ballroom SLK studio with integrated tempo DSP.</span>
+                    <div class="carousel-caption-title"><strong>Ballroom Converter</strong><span class="badge">v2.1.0</span></div>
+                    <span class="carousel-caption-sub">Liquid Glass Ballroom SLK studio with Moonlight Jade themes, 60 FPS waveform, and Silencer DSP.</span>
                   </div>
                 </div>
                 <a class="neighbor-link" href="ballroom-converter.html">Details →</a>
               </figcaption>
             </figure>
 
-            <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="6 of 8" data-slide-title="Au Converter v1.5.5" data-marker-name="Show Au Converter">
+            <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="6 of 8" data-slide-title="Au Converter v1.5.6" data-marker-name="Show Au Converter">
               <div class="carousel-media-wrap">
-                <img src="assets/karussel/auconverter.png" alt="Au Converter v1.5.5 screenshot" width="1090" height="720" loading="lazy" decoding="async">
+                <img src="assets/karussel/auconverter.png" alt="Au Converter v1.5.6 screenshot" width="1090" height="720" loading="lazy" decoding="async">
               </div>
               <figcaption class="carousel-caption">
                 <div class="carousel-caption-main">
@@ -212,17 +219,17 @@ try {
                     <img class="carousel-caption-icon" src="assets/web/icons/ac.png" alt="" width="34" height="34" loading="lazy">
                   </div>
                   <div class="carousel-caption-text">
-                    <div class="carousel-caption-title"><strong>Au Converter</strong><span class="badge">v1.5.5</span></div>
-                    <span class="carousel-caption-sub">Five-mode chart converter and SLK-to-SSC revert utility.</span>
+                    <div class="carousel-caption-title"><strong>Au Converter</strong><span class="badge">v1.5.6</span></div>
+                    <span class="carousel-caption-sub">Five-mode chart converter and SLK-to-SSC revert utility with unified suite icon.</span>
                   </div>
                 </div>
                 <a class="neighbor-link" href="au-converter.html">Details →</a>
               </figcaption>
             </figure>
 
-            <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="7 of 8" data-slide-title="One-Two Party v0.2.7.1" data-marker-name="Show One-Two Party">
+            <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="7 of 8" data-slide-title="One-Two Party v0.3.0" data-marker-name="Show One-Two Party">
               <div class="carousel-media-wrap">
-                <img src="assets/karussel/onetwoparty.png" alt="One-Two Party v0.2.7.1 screenshot" width="1280" height="800" loading="lazy" decoding="async">
+                <img src="assets/karussel/onetwoparty.png" alt="One-Two Party v0.3.0 screenshot" width="1280" height="800" loading="lazy" decoding="async">
               </div>
               <figcaption class="carousel-caption">
                 <div class="carousel-caption-main">
@@ -230,17 +237,17 @@ try {
                     <img class="carousel-caption-icon" src="assets/web/icons/otp.png" alt="" width="34" height="34" loading="lazy">
                   </div>
                   <div class="carousel-caption-text">
-                    <div class="carousel-caption-title"><strong>One-Two Party</strong><span class="badge">v0.2.7.1</span></div>
-                    <span class="carousel-caption-sub">Turn-based call-and-response rhythm engine with integrated timeline editor.</span>
+                    <div class="carousel-caption-title"><strong>One-Two Party</strong><span class="badge">v0.3.0</span></div>
+                    <span class="carousel-caption-sub">Liquid Glass 3D avatar stage engine with 131 clips, .otp projects, and 1000 FPS D3D11 playback.</span>
                   </div>
                 </div>
                 <a class="neighbor-link" href="onetwo-party.html">Details →</a>
               </figcaption>
             </figure>
 
-            <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="8 of 8" data-slide-title="AuPiano v1.0.5" data-marker-name="Show AuPiano">
+            <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="8 of 8" data-ch-slide data-ch-stable-title="AuPiano v1.1.0" data-ch-beta-title="AuPiano v2.2.1 Beta" data-slide-title="AuPiano v2.2.1 Beta" data-marker-name="Show AuPiano">
               <div class="carousel-media-wrap">
-                <img src="assets/karussel/aupiano.png" alt="AuPiano v1.0.5 screenshot" width="1400" height="880" loading="lazy" decoding="async">
+                <img src="assets/karussel/aupiano.png" alt="AuPiano v2.2.1 Beta screenshot" width="1400" height="880" loading="lazy" decoding="async">
               </div>
               <figcaption class="carousel-caption">
                 <div class="carousel-caption-main">
@@ -248,8 +255,8 @@ try {
                     <img class="carousel-caption-icon" src="assets/web/icons/ap.png" alt="" width="34" height="34" loading="lazy">
                   </div>
                   <div class="carousel-caption-text">
-                    <div class="carousel-caption-title"><strong>AuPiano</strong><span class="badge">v1.0.5</span></div>
-                    <span class="carousel-caption-sub">1000 FPS 4K and 8K piano engine with live keyboard recording.</span>
+                    <div class="carousel-caption-title"><strong>AuPiano</strong><span class="badge badge-accent" data-ch-stable-ver="v1.1.0" data-ch-beta-ver="v2.2.1 Beta">v2.2.1 Beta</span></div>
+                    <span class="carousel-caption-sub" data-ch-stable-en="C++17 1000 FPS 4K/8K piano engine with Frosted Liquid Glass UI and Launcher theme sync." data-ch-beta-en="Rust + Tauri 2 rewrite with Bento Hub, 1:1 Play Mode, 153 classic textures, and byte-exact CP949 SYLK." data-ch-stable-zh="C++17 1000 FPS 4K/8K 钢琴引擎，配磨砂液态玻璃界面与启动器主题同步。" data-ch-beta-zh="Rust + Tauri 2 重构版，集成 Bento 中心、1:1 游玩模式、153 张经典贴图与字节级 CP949 SYLK。">Rust + Tauri 2 rewrite with Bento Hub, 1:1 Play Mode, 153 classic textures, and byte-exact CP949 SYLK.</span>
                   </div>
                 </div>
                 <a class="neighbor-link" href="aupiano.html">Details →</a>
@@ -300,23 +307,33 @@ try {
   <!-- 3. TOOLS -->
   <section class="section" id="tools">
     <div class="container">
-      <div class="section-head" data-reveal>
-        <h2>Tools</h2>
-        <p>Open any module for version details, Beta channels, and system requirements.</p>
+      <div class="section-head section-head--split" data-reveal>
+        <div class="section-head-copy">
+          <h2>Tools</h2>
+          <p>Switch between Stable and Beta releases or open any module for specs and changelogs.</p>
+        </div>
+        <div class="channel-bar">
+          <div class="channel-switch is-beta" role="group" aria-label="Release channel">
+            <span class="channel-thumb" aria-hidden="true"></span>
+            <button type="button" class="channel-btn" data-channel="stable" aria-pressed="false" data-en="Stable" data-zh="稳定版">Stable</button>
+            <button type="button" class="channel-btn is-active" data-channel="beta" aria-pressed="true"><span class="channel-dot" aria-hidden="true"></span><span data-en="Beta" data-zh="测试版">Beta</span><span class="channel-count" aria-hidden="true">3</span></button>
+          </div>
+          <span class="visually-hidden" data-channel-status role="status" aria-live="polite">Showing Beta channel where available (BeatUp, Shooting Star, AuPiano)</span>
+        </div>
       </div>
 
       <div class="tool-group" id="engines">
         <h3 class="tool-group-title">Engines</h3>
         <div class="tool-grid">
-          <article class="tool-card" data-reveal>
+          <article class="tool-card is-beta-active" data-reveal data-has-beta="true">
             <header class="tool-card-head">
               <img class="tool-icon" src="assets/web/icons/bu.png" alt="" width="36" height="36" loading="lazy" decoding="async">
               <div class="tool-card-title-wrap">
                 <h4><a class="card-link" href="bue.html">BeatUp</a></h4>
-                <span class="tool-ver tool-ver--beta">v2.0.0 Beta</span>
+                <span class="tool-ver tool-ver--beta" data-ch-stable-ver="v2.3.0" data-ch-beta-ver="v2.5.3 Beta">v2.5.3 Beta</span>
               </div>
             </header>
-            <p>6K rhythm engine with 4:3/16:9 modes, Multi-Window Studio, and Auditor.</p>
+            <p data-ch-stable-en="6K rhythm engine with Unified Chart Statistics, 25/75 Split View, Liquid Glass UI, and movable Diagnostics HUD." data-ch-beta-en="ArrowVortex monotonic clock, 1:1 live note placement, 3D BeatUp Dancer, 6-step tutorial, and Mirrored Max 2 Jacks." data-ch-stable-zh="6键节奏引擎，提供统一谱面统计、25/75分屏、液态玻璃界面与可移动诊断面板。" data-ch-beta-zh="ArrowVortex 单调时钟、1:1 实时打点、3D 舞者舞台、6步引导与镜像 Max 2 Jacks 随机化。">ArrowVortex monotonic clock, 1:1 live note placement, 3D BeatUp Dancer, 6-step tutorial, and Mirrored Max 2 Jacks.</p>
             <span class="tool-more" aria-hidden="true">Details →</span>
           </article>
 
@@ -325,34 +342,34 @@ try {
               <img class="tool-icon" src="assets/web/icons/otp.png" alt="" width="36" height="36" loading="lazy" decoding="async">
               <div class="tool-card-title-wrap">
                 <h4><a class="card-link" href="onetwo-party.html">One-Two Party</a></h4>
-                <span class="tool-ver">v0.2.7.1</span>
+                <span class="tool-ver">v0.3.0</span>
               </div>
             </header>
-            <p>Turn-based call-and-response rhythm engine with integrated timeline editor.</p>
+            <p>Liquid Glass 3D avatar stage engine with 131 clips, .otp projects, and 1000 FPS D3D11 playback.</p>
             <span class="tool-more" aria-hidden="true">Details →</span>
           </article>
 
-          <article class="tool-card" data-reveal>
+          <article class="tool-card is-beta-active" data-reveal data-has-beta="true">
             <header class="tool-card-head">
               <img class="tool-icon" src="assets/web/icons/ap.png" alt="" width="36" height="36" loading="lazy" decoding="async">
               <div class="tool-card-title-wrap">
                 <h4><a class="card-link" href="aupiano.html">AuPiano</a></h4>
-                <span class="tool-ver">v1.0.5</span>
+                <span class="tool-ver tool-ver--beta" data-ch-stable-ver="v1.1.0" data-ch-beta-ver="v2.2.1 Beta">v2.2.1 Beta</span>
               </div>
             </header>
-            <p>1000 FPS 4K and 8K piano engine with live keyboard recording.</p>
+            <p data-ch-stable-en="C++17 1000 FPS 4K/8K piano engine with Frosted Liquid Glass UI, Moonlight Jade themes, and Launcher sync." data-ch-beta-en="Rust + Tauri 2 rewrite with Bento Hub, 1:1 Play Mode, 153 classic textures, Base64 audio, and CP949 SYLK." data-ch-stable-zh="C++17 1000 FPS 4K/8K 钢琴引擎，配磨砂液态玻璃界面与启动器主题同步。" data-ch-beta-zh="Rust + Tauri 2 重构版，集成 Bento 中心、1:1 游玩模式、153 张经典贴图与字节级 CP949 SYLK。">Rust + Tauri 2 rewrite with Bento Hub, 1:1 Play Mode, 153 classic textures, Base64 audio, and CP949 SYLK.</p>
             <span class="tool-more" aria-hidden="true">Details →</span>
           </article>
 
-          <article class="tool-card" data-reveal>
+          <article class="tool-card is-beta-active" data-reveal data-has-beta="true">
             <header class="tool-card-head">
               <img class="tool-icon" src="assets/web/icons/se.png" alt="" width="36" height="36" loading="lazy" decoding="async">
               <div class="tool-card-title-wrap">
                 <h4><a class="card-link" href="shooting-star.html">Shooting Star</a></h4>
-                <span class="tool-ver tool-ver--beta">v1.1.7b Beta</span>
+                <span class="tool-ver tool-ver--beta" data-ch-stable-ver="v0.6.6.1" data-ch-beta-ver="v1.1.9b_900 Beta">v1.1.9b_900 Beta</span>
               </div>
             </header>
-            <p>Rust + Tauri 2 XY chain workbench with Choreo-Brush and audit.</p>
+            <p data-ch-stable-en="C++20 1:1 Shooting Star editor with 256 px Start-Star SLK export and 44 px top ribbon." data-ch-beta-en="Rust + Tauri 2 XY chain workbench with CFG hardening, OGG SFX, Choreo-Brush, and Pre-Flight Audit." data-ch-stable-zh="C++20 稳定版 Shooting Star 工作台，支持 256px Start-Star SLK 导出与 44px 顶部功能栏。" data-ch-beta-zh="Rust + Tauri 2 XY 链式工作台，集成 CFG 加固、OGG 音效、舞台画笔与发前校验。">Rust + Tauri 2 XY chain workbench with CFG hardening, OGG SFX, Choreo-Brush, and Pre-Flight Audit.</p>
             <span class="tool-more" aria-hidden="true">Details →</span>
           </article>
         </div>
@@ -366,10 +383,10 @@ try {
               <img class="tool-icon" src="assets/web/icons/sl.png" alt="" width="36" height="36" loading="lazy" decoding="async">
               <div class="tool-card-title-wrap">
                 <h4><a class="card-link" href="silencer.html">Silencer</a></h4>
-                <span class="tool-ver">v2.2.4</span>
+                <span class="tool-ver">v3.0.0</span>
               </div>
             </header>
-            <p>Audio prep tool for BPM detection, offset alignment, and loudness.</p>
+            <p>Rust + Tauri 2 Liquid Glass audio studio with inline 60 FPS waveform timing and EBU R128 LUFS.</p>
             <span class="tool-more" aria-hidden="true">Details →</span>
           </article>
 
@@ -378,10 +395,10 @@ try {
               <img class="tool-icon" src="assets/web/icons/ac.png" alt="" width="36" height="36" loading="lazy" decoding="async">
               <div class="tool-card-title-wrap">
                 <h4><a class="card-link" href="au-converter.html">Au Converter</a></h4>
-                <span class="tool-ver">v1.5.5</span>
+                <span class="tool-ver">v1.5.6</span>
               </div>
             </header>
-            <p>Five-mode chart converter and SLK-to-SSC revert utility.</p>
+            <p>Five-mode chart converter and SLK-to-SSC revert utility with unified suite icon.</p>
             <span class="tool-more" aria-hidden="true">Details →</span>
           </article>
 
@@ -390,10 +407,10 @@ try {
               <img class="tool-icon" src="assets/web/icons/bc.png" alt="" width="36" height="36" loading="lazy" decoding="async">
               <div class="tool-card-title-wrap">
                 <h4><a class="card-link" href="ballroom-converter.html">Ballroom Converter</a></h4>
-                <span class="tool-ver">v2.0.0</span>
+                <span class="tool-ver">v2.1.0</span>
               </div>
             </header>
-            <p>Rust + Tauri 2 Ballroom SLK studio with integrated tempo DSP.</p>
+            <p>Liquid Glass Ballroom SLK studio with Moonlight Jade themes, 60 FPS waveform, and Silencer DSP.</p>
             <span class="tool-more" aria-hidden="true">Details →</span>
           </article>
         </div>
@@ -407,10 +424,10 @@ try {
               <img class="tool-icon" src="assets/web/icons/el.png" alt="" width="36" height="36" loading="lazy" decoding="async">
               <div class="tool-card-title-wrap">
                 <h4><a class="card-link" href="engine-launcher.html">Engine Launcher</a></h4>
-                <span class="tool-ver">v1.4.1</span>
+                <span class="tool-ver">v1.6.1.0</span>
               </div>
             </header>
-            <p>Rust + Tauri 2 hub for HWID sign-in, Beta channels, and updates.</p>
+            <p>Liquid Glass Rust + Tauri 2 hub with Update All, Moonlight Jade themes, and Stable/Beta channels.</p>
             <span class="tool-more" aria-hidden="true">Details →</span>
           </article>
         </div>

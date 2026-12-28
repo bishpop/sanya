@@ -12,14 +12,14 @@ try {
   }
 } catch (e) {}
 </script>
-<title>Shooting Star v1.1.7b Beta — Engine Launcher</title>
-<meta name="description" content="Shooting Star v1.1.7b_7070 Beta (Rust + Tauri 2, Stable v0.6.6 C++20): XY chain workbench with Stage Choreo-Brush, Dual-Lane choreography patterns, Pre-Flight Safety Audit, and 30-column _star.slk export.">
+<title>Shooting Star v1.1.9b_900 Beta — Engine Launcher</title>
+<meta name="description" content="Shooting Star v1.1.9b_900 Beta (Rust + Tauri 2, Stable v0.6.6.1 C++20): CFG-hardened XY chain workbench with OGG SFX, Stage Choreo-Brush, Dual-Lane choreography, Pre-Flight Safety Audit, and 30-column _star.slk export.">
 <link rel="canonical" href="https://web.beatupengine.workers.dev/shooting-star">
 <link rel="icon" type="image/png" href="assets/web/icons/el.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Engine Launcher">
-<meta property="og:title" content="Shooting Star v1.1.7b Beta — Engine Launcher">
-<meta property="og:description" content="Rust + Tauri 2 XY chain workbench with Stage Choreo-Brush, Pre-Flight Safety Audit, 3-in-1 Difficulty Sync, and 30-column _star.slk export.">
+<meta property="og:title" content="Shooting Star v1.1.9b_900 Beta — Engine Launcher">
+<meta property="og:description" content="Rust + Tauri 2 XY chain workbench with CFG hardening, OGG SFX, Stage Choreo-Brush, Pre-Flight Safety Audit, and 3-in-1 Difficulty Sync.">
 <meta property="og:image" content="https://web.beatupengine.workers.dev/assets/web/og-home.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -93,20 +93,33 @@ try {
         </div>
         <div class="doc-badges">
           <span class="badge">Private</span>
-          <span class="badge badge-accent">Beta v1.1.7b_7070</span>
-          <span class="badge">Stable v0.6.6</span>
+          <span class="badge badge-accent" data-ch-stable-ver="Stable v0.6.6.1" data-ch-beta-ver="Beta v1.1.9b_900">Beta v1.1.9b_900</span>
+          <span class="badge" data-ch-stable-ver="Beta v1.1.9b_900 available" data-ch-beta-ver="Stable v0.6.6.1">Stable v0.6.6.1</span>
         </div>
-        <p class="doc-summary">Rust + Tauri 2 XY chain workbench with Choreo-Brush and audit.</p>
+        <div class="doc-channel-bar">
+          <p class="doc-channel-note" data-ch-stable-en="Viewing Stable channel (shootingstarstudio.enc · C++20 v0.6.6.1)." data-ch-beta-en="Viewing Beta channel (shootingstarstudio_beta.enc · Rust + Tauri 2 v1.1.9b_900)." data-ch-stable-zh="当前查看稳定通道（shootingstarstudio.enc · C++20 v0.6.6.1）。" data-ch-beta-zh="当前查看测试通道（shootingstarstudio_beta.enc · Rust + Tauri 2 v1.1.9b_900）。">Viewing Beta channel (shootingstarstudio_beta.enc · Rust + Tauri 2 v1.1.9b_900).</p>
+          <div class="channel-switch channel-switch--compact is-beta" role="group" aria-label="Release channel">
+            <span class="channel-thumb" aria-hidden="true"></span>
+            <button type="button" class="channel-btn" data-channel="stable" aria-pressed="false" data-en="Stable" data-zh="稳定版">Stable</button>
+            <button type="button" class="channel-btn is-active" data-channel="beta" aria-pressed="true"><span class="channel-dot" aria-hidden="true"></span><span data-en="Beta" data-zh="测试版">Beta</span></button>
+          </div>
+        </div>
+        <p class="doc-summary" data-ch-stable-en="C++20 Shooting Star workbench with 256 px Start-Star SLK export and 44 px top ribbon." data-ch-beta-en="Rust + Tauri 2 XY chain workbench with CFG hardening, OGG SFX, Choreo-Brush, and Pre-Flight Audit." data-ch-stable-zh="C++20 稳定版 Shooting Star 工作台，支持 256px Start-Star SLK 导出与 44px 顶部功能栏。" data-ch-beta-zh="Rust + Tauri 2 XY 链式工作台，集成 CFG 加固、OGG 音效、舞台画笔与发前校验。">Rust + Tauri 2 XY chain workbench with CFG hardening, OGG SFX, Choreo-Brush, and Pre-Flight Audit.</p>
       </header>
 
       <figure class="doc-media">
-        <img src="assets/karussel/shootingstar.png" alt="Shooting Star v1.1.7b Beta screenshot" width="1442" height="882" fetchpriority="high" decoding="async">
+        <img src="assets/karussel/shootingstar.png" alt="Shooting Star v1.1.9b_900 Beta screenshot" width="1442" height="882" fetchpriority="high" decoding="async">
         <figcaption>1024×768 XY Stage Canvas with Choreo-Brush (B), 12-column sequencer, and Pre-Flight Health Strip.</figcaption>
       </figure>
 
       <section class="doc-section" data-reveal id="what-it-does" tabindex="-1">
         <h2>What it does</h2>
-        <p>Shooting Star is a 1:1 workbench for Audition Online's Shooting Star mode, available in Stable (C++20 <code>v0.6.6</code>) and a Rust + Tauri 2 Beta (<code>v1.1.7b_7070</code>). It pairs a 12-column sequencer with a <code>1024×768</code> XY stage canvas, a freehand Choreo-Brush, Dual-Lane choreography generators, and a live Pre-Flight Safety Audit. Exports write client-accurate 30-column CP949 <code>_star.slk</code> charts and <code>ShootingStarMusic.slk</code> rows.</p>
+        <div class="doc-channel-panel" data-channel="beta">
+          <p>Shooting Star <code>v1.1.9b_900 BETA</code> is a Rust + Tauri 2 workbench for Audition Online's Shooting Star mode featuring Control Flow Guard (<code>CFG</code>) Defender-clean hardening, Ogg Vorbis SFX compression (<code>−2.3 MB</code> binary size), a 12-column sequencer paired with a <code>1024×768</code> XY stage canvas, Stage Choreo-Brush, Dual-Lane choreography generators, and a live Pre-Flight Safety Audit.</p>
+        </div>
+        <div class="doc-channel-panel" data-channel="stable" hidden>
+          <p>Shooting Star <code>v0.6.6.1 Stable</code> is the classic native C++20 / SDL2 / ImGui workbench with 256 px / 8-tick Start-Star SLK export, 44 px top ribbon, Profile Hub overview, and the unified Moonlight Jade Chibi-Bear app icon.</p>
+        </div>
       </section>
 
       <section class="doc-section" data-reveal id="features" tabindex="-1">
@@ -142,7 +155,7 @@ try {
         <dl class="spec-dl">
           <div class="spec-row"><dt>Platform</dt><dd>Windows 10 / 11 (x64)</dd></div>
           <div class="spec-row"><dt>Stack</dt><dd>Rust + Tauri 2 (Beta) · C++20 / SDL2 / ImGui (Stable)</dd></div>
-          <div class="spec-row"><dt>Channels</dt><dd>Beta <code>v1.1.7b_7070</code> (<code>shootingstarstudio_beta.enc</code>) · Stable <code>v0.6.6</code></dd></div>
+          <div class="spec-row"><dt>Channels</dt><dd>Beta <code>v1.1.9b_900</code> (<code>shootingstarstudio_beta.enc</code>) · Stable <code>v0.6.6.1</code> (<code>shootingstarstudio.enc</code>)</dd></div>
           <div class="spec-row"><dt>Access</dt><dd>Private · Approved HWID required</dd></div>
           <div class="spec-row"><dt>Installation</dt><dd>Delivered via <a href="engine-launcher.html">Engine Launcher</a> (toggle Beta ON/OFF)</dd></div>
         </dl>
@@ -173,17 +186,17 @@ try {
       <section class="doc-section" data-reveal id="changelog" tabindex="-1">
         <h2>Changelog</h2>
         <ul class="changelog-list" role="list">
-          <li class="changelog-item">
-            <span class="changelog-ver">v1.1.7b β</span>
-            <span class="changelog-note">Split Gen Tab (<code>Random Chart</code> | <code>BeatUp .slk</code>), dedicated <code>Options</code> tab with <code>Tab</code> Auto-Wrap START/END, Stage Choreo-Brush (<code>B</code>), Coherent Spacebar Generator, Pre-Flight Safety Audit + Live Health Strip, and 3-in-1 Difficulty Sync.</span>
+          <li class="changelog-item is-channel-match" data-ch-tag="beta">
+            <span class="changelog-ver">v1.1.9b_900 β</span>
+            <span class="changelog-note">Eliminated Windows Defender false positives with Control Flow Guard (<code>CFG</code>) and clean publisher metadata, and compressed embedded SFX to 160 kbps Ogg Vorbis (<code>−2.34 MB</code> binary size).</span>
           </li>
-          <li class="changelog-item">
-            <span class="changelog-ver">v1.1.4b β</span>
-            <span class="changelog-note">Dual-Lane Choreography Patterns, Stage Drag Distance-Lock (<code>32 px/tick</code>), Auto-Start + Missing-END fix banner, Silencer metadata parsing, and Render-Performance Overhaul with live FPS badge.</span>
+          <li class="changelog-item" data-ch-tag="beta">
+            <span class="changelog-ver">v1.1.7b–1.1.8b β</span>
+            <span class="changelog-note">Moonlight Jade Chibi-Bear icon, Split Gen Tab (<code>Random Chart</code> | <code>BeatUp .slk</code>), dedicated <code>Options</code> tab, Stage Choreo-Brush (<code>B</code>), Coherent Spacebar Generator, Pre-Flight Safety Audit + Live Health Strip, and 3-in-1 Difficulty Sync.</span>
           </li>
-          <li class="changelog-item">
-            <span class="changelog-ver">v0.6.6</span>
-            <span class="changelog-note">C++20 Stable release: fixed Start-Star <code>256 px</code> / 8-tick lead distance (<code>R=0</code>), redesigned 44 px top ribbon, and Profile Hub overview.</span>
+          <li class="changelog-item" data-ch-tag="stable">
+            <span class="changelog-ver">v0.6.6.1</span>
+            <span class="changelog-note">C++20 Stable release: unified Moonlight Jade Chibi-Bear icon, Start-Star <code>256 px</code> / 8-tick lead distance (<code>R=0</code>), redesigned 44 px top ribbon, and Profile Hub overview.</span>
           </li>
         </ul>
       </section>

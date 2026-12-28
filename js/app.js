@@ -815,9 +815,10 @@
     }
   });
 
-  /* 8. Subtle, Ultra-Fluid Staggered Scroll Reveals */
+  /* 8. Subtle, Ultra-Fluid Staggered Scroll Reveals (Native CSS view() primary, IO fallback) */
+  var supportsViewTimeline = window.CSS && CSS.supports && CSS.supports('(animation-timeline: view()) and (animation-range: entry)');
   var revealNodes = Array.from(document.querySelectorAll('[data-reveal]'));
-  if (revealNodes.length > 0 && 'IntersectionObserver' in window && !reducedMotion.matches) {
+  if (!supportsViewTimeline && revealNodes.length > 0 && 'IntersectionObserver' in window && !reducedMotion.matches) {
     document.documentElement.classList.add('reveal-ready');
     var revObs = new IntersectionObserver(function (entries) {
       var batch = 0;
@@ -882,5 +883,330 @@
         targets.forEach(function (sec) { io.observe(sec); });
       }
     }
+  }
+
+  /* 10. Global Stable / Beta Release Channel Switch (Persisted + EN/ZH Synced + Animated) */
+  var channelSwitches = Array.from(document.querySelectorAll('.channel-switch'));
+  var channelBoundNodes = Array.from(document.querySelectorAll('[data-ch-stable-ver], [data-ch-stable-en], [data-ch-slide], .doc-channel-panel[data-channel], .changelog-item[data-ch-tag], [data-has-beta="true"]'));
+
+  if (channelSwitches.length > 0 || channelBoundNodes.length > 0) {
+    var CHANNEL_KEY = 'sanya-release-channel';
+
+    function getStoredChannel() {
+      try {
+        var v = localStorage.getItem(CHANNEL_KEY);
+        if (v === 'stable' || v === 'beta') return v;
+      } catch (e) {}
+      return 'beta';
+    }
+
+    function getCurrentLang() {
+      return document.documentElement.lang && document.documentElement.lang.toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
+    }
+
+    function pulseMorph(el) {
+      if (!el || reducedMotion.matches) return;
+      el.classList.remove('is-ch-morph');
+      void el.offsetWidth;
+      el.classList.add('is-ch-morph');
+      el.addEventListener('animationend', function () {
+        el.classList.remove('is-ch-morph');
+      }, { once: true });
+    }
+
+    function applyChannel(channel, animate) {
+      var isBeta = channel === 'beta';
+      var lang = getCurrentLang();
+      document.documentElement.setAttribute('data-release-channel', channel);
+
+      channelSwitches.forEach(function (sw) {
+        sw.classList.remove('is-gliding-beta', 'is-gliding-stable');
+        sw.classList.toggle('is-beta', isBeta);
+        if (animate && !reducedMotion.matches) {
+          void sw.offsetWidth;
+          var glideCls = isBeta ? 'is-gliding-beta' : 'is-gliding-stable';
+          sw.classList.add(glideCls);
+          var thumb = sw.querySelector('.channel-thumb');
+          if (thumb) {
+            thumb.addEventListener('animationend', function () {
+              sw.classList.remove('is-gliding-beta', 'is-gliding-stable');
+            }, { once: true });
+          } else {
+            setTimeout(function () { sw.classList.remove('is-gliding-beta', 'is-gliding-stable'); }, 480);
+          }
+        }
+        sw.querySelectorAll('.channel-btn').forEach(function (btn) {
+          var active = btn.getAttribute('data-channel') === channel;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+      });
+
+      // Version badges (tool cards, carousel captions, doc hero badges)
+      document.querySelectorAll('[data-ch-stable-ver][data-ch-beta-ver]').forEach(function (el) {
+        var nextVer = isBeta ? el.getAttribute('data-ch-beta-ver') : el.getAttribute('data-ch-stable-ver');
+        if (el.textContent !== nextVer) {
+          el.textContent = nextVer;
+          if (animate) pulseMorph(el);
+        }
+        if (el.classList.contains('tool-ver')) {
+          el.classList.toggle('tool-ver--beta', isBeta);
+        }
+        if (el.classList.contains('badge')) {
+          el.classList.toggle('badge-accent', isBeta);
+        }
+      });
+
+      // Localized channel descriptions, summaries, hints, and specs
+      document.querySelectorAll('[data-ch-stable-en][data-ch-beta-en]').forEach(function (el) {
+        var attr = isBeta
+          ? (lang === 'zh' ? 'data-ch-beta-zh' : 'data-ch-beta-en')
+          : (lang === 'zh' ? 'data-ch-stable-zh' : 'data-ch-stable-en');
+        var fallbackAttr = isBeta ? 'data-ch-beta-en' : 'data-ch-stable-en';
+        var nextText = el.getAttribute(attr) || el.getAttribute(fallbackAttr) || '';
+        if (nextText && el.textContent !== nextText) {
+          el.textContent = nextText;
+          if (animate) pulseMorph(el);
+        }
+      });
+
+      // Carousel slide metadata
+      document.querySelectorAll('[data-ch-slide]').forEach(function (slide) {
+        var titleAttr = isBeta ? 'data-ch-beta-title' : 'data-ch-stable-title';
+        var nextTitle = slide.getAttribute(titleAttr);
+        if (nextTitle) {
+          slide.setAttribute('data-slide-title', nextTitle);
+          var img = slide.querySelector('img');
+          if (img) img.setAttribute('alt', nextTitle + ' screenshot');
+        }
+      });
+
+      // Highlight cards with active Beta builds + staggered liquid refraction wave on switch
+      var betaCards = Array.from(document.querySelectorAll('[data-has-beta="true"]'));
+      betaCards.forEach(function (card, idx) {
+        card.classList.toggle('is-beta-active', isBeta);
+        if (animate && !reducedMotion.matches) {
+          setTimeout(function () {
+            card.classList.remove('is-channel-pulse');
+            void card.offsetWidth;
+            card.classList.add('is-channel-pulse');
+            card.addEventListener('animationend', function () {
+              card.classList.remove('is-channel-pulse');
+            }, { once: true });
+
+            var wave = document.createElement('span');
+            wave.className = 'water-channel-wave';
+            wave.setAttribute('aria-hidden', 'true');
+            card.appendChild(wave);
+            wave.addEventListener('animationend', function () { wave.remove(); }, { once: true });
+          }, idx * 65);
+        }
+      });
+
+      // Multi-channel detail panels on tool pages
+      document.querySelectorAll('.doc-channel-panel[data-channel]').forEach(function (panel) {
+        var show = panel.getAttribute('data-channel') === channel;
+        panel.hidden = !show;
+        if (show && animate) pulseMorph(panel);
+      });
+
+      // Changelog row channel indicator
+      document.querySelectorAll('.changelog-item[data-ch-tag]').forEach(function (item) {
+        item.classList.toggle('is-channel-match', item.getAttribute('data-ch-tag') === channel);
+      });
+
+      // Accessible live status announcement
+      document.querySelectorAll('[data-channel-status]').forEach(function (statusNode) {
+        if (lang === 'zh') {
+          statusNode.textContent = isBeta ? '当前显示 Beta 通道（BeatUp、Shooting Star、AuPiano）' : '当前显示 Stable 稳定通道';
+        } else {
+          statusNode.textContent = isBeta ? 'Showing Beta channel where available (BeatUp, Shooting Star, AuPiano)' : 'Showing Stable releases only';
+        }
+      });
+    }
+
+    var currentChannel = getStoredChannel();
+    applyChannel(currentChannel, false);
+
+    channelSwitches.forEach(function (sw) {
+      sw.querySelectorAll('.channel-btn').forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var next = btn.getAttribute('data-channel') === 'stable' ? 'stable' : 'beta';
+          if (next === currentChannel) return;
+          currentChannel = next;
+          try { localStorage.setItem(CHANNEL_KEY, next); } catch (err) {}
+          applyChannel(next, true);
+        });
+      });
+    });
+
+    window.addEventListener('langchange', function () {
+      applyChannel(currentChannel, false);
+    });
+
+    window.addEventListener('storage', function (e) {
+      if (e.key === CHANNEL_KEY) {
+        currentChannel = getStoredChannel();
+        applyChannel(currentChannel, true);
+      }
+    });
+  }
+
+  /* 11. Apple Liquid Glass Water-Bubble Spring Membrane Physics (Hover-Capable Desktop Only)
+         - Spring-damped 3D water indentation toward cursor tip (needle-on-water feel)
+         - Fluid lagging caustic dimple + meniscus halo (.water-meniscus)
+         - Concentric water-surface wake ripples on entry, swift glide & press (.water-ripple)
+         - Auto-sleeps rAF loop when settled (0% idle CPU) */
+  if (window.matchMedia('(hover: hover)').matches && !reducedMotion.matches) {
+    document.querySelectorAll('.tool-card, .workflow-step').forEach(function (card) {
+      var meniscus = document.createElement('span');
+      meniscus.className = 'water-meniscus';
+      meniscus.setAttribute('aria-hidden', 'true');
+      card.insertBefore(meniscus, card.firstChild);
+
+      var isToolCard = card.classList.contains('tool-card');
+      var maxTilt = isToolCard ? 4.0 : 3.0;
+      var stiffness = 0.14;
+      var damping = 0.72;
+
+      var s = {
+        rx: 0, ry: 0, vrx: 0, vry: 0, trx: 0, try_: 0,
+        sx: 1, sy: 1, vsx: 0, vsy: 0, tsx: 1, tsy: 1,
+        lx: 50, ly: 50, tlx: 50, tly: 50,
+        hovering: false,
+        raf: 0,
+        lastX: 0, lastY: 0, lastRippleTs: 0
+      };
+
+      function spawnRipple(x, y) {
+        if (card.querySelectorAll('.water-ripple').length >= 3) return;
+        var r = document.createElement('span');
+        r.className = 'water-ripple';
+        r.setAttribute('aria-hidden', 'true');
+        r.style.left = Math.round(x) + 'px';
+        r.style.top = Math.round(y) + 'px';
+        card.insertBefore(r, meniscus.nextSibling);
+        r.addEventListener('animationend', function () { r.remove(); }, { once: true });
+      }
+
+      function tick() {
+        s.raf = 0;
+        // Damped harmonic spring for tilt + elastic surface-tension stretch
+        s.vrx = (s.vrx + (s.trx - s.rx) * stiffness) * damping;
+        s.vry = (s.vry + (s.try_ - s.ry) * stiffness) * damping;
+        s.rx += s.vrx;
+        s.ry += s.vry;
+
+        s.vsx = (s.vsx + (s.tsx - s.sx) * stiffness) * damping;
+        s.vsy = (s.vsy + (s.tsy - s.sy) * stiffness) * damping;
+        s.sx += s.vsx;
+        s.sy += s.vsy;
+
+        // Fluid lag on refractive water dimple position
+        s.lx += (s.tlx - s.lx) * 0.22;
+        s.ly += (s.tly - s.ly) * 0.22;
+
+        // Return elastic squash gently back toward 1 while hovering
+        if (s.hovering) {
+          s.tsx += (1.008 - s.tsx) * 0.14;
+          s.tsy += (1.008 - s.tsy) * 0.14;
+        }
+
+        card.style.setProperty('--wx', s.lx.toFixed(1) + '%');
+        card.style.setProperty('--wy', s.ly.toFixed(1) + '%');
+        card.style.setProperty('--px', (s.ry * 0.65).toFixed(2) + 'px');
+        card.style.setProperty('--py', (-s.rx * 0.65).toFixed(2) + 'px');
+
+        var settled =
+          !s.hovering &&
+          Math.abs(s.rx) < 0.02 && Math.abs(s.ry) < 0.02 &&
+          Math.abs(s.vrx) < 0.02 && Math.abs(s.vry) < 0.02 &&
+          Math.abs(s.sx - 1) < 0.0008 && Math.abs(s.sy - 1) < 0.0008;
+
+        if (settled) {
+          card.style.transform = '';
+          return;
+        }
+
+        if (!card.classList.contains('is-channel-pulse')) {
+          card.style.transform =
+            'perspective(900px) rotateX(' + s.rx.toFixed(2) + 'deg) rotateY(' + s.ry.toFixed(2) + 'deg) ' +
+            'scale3d(' + s.sx.toFixed(4) + ',' + s.sy.toFixed(4) + ',1)';
+        }
+        s.raf = requestAnimationFrame(tick);
+      }
+
+      function wake() {
+        if (!s.raf) s.raf = requestAnimationFrame(tick);
+      }
+
+      card.addEventListener('pointerenter', function (e) {
+        var rect = card.getBoundingClientRect();
+        var x = e.clientX - rect.left;
+        var y = e.clientY - rect.top;
+        s.hovering = true;
+        s.lastX = x;
+        s.lastY = y;
+        s.lx = s.tlx = (x / Math.max(1, rect.width)) * 100;
+        s.ly = s.tly = (y / Math.max(1, rect.height)) * 100;
+        // Brief surface-tension cushion impulse on contact (no hover circle spam!)
+        s.tsx = 1.012;
+        s.tsy = 0.994;
+        card.style.setProperty('--w-op', '1');
+        wake();
+      });
+
+      card.addEventListener('pointermove', function (e) {
+        var rect = card.getBoundingClientRect();
+        var x = e.clientX - rect.left;
+        var y = e.clientY - rect.top;
+        var nx = (x / Math.max(1, rect.width)) * 2 - 1;
+        var ny = (y / Math.max(1, rect.height)) * 2 - 1;
+
+        var dx = x - s.lastX;
+        var dy = y - s.lastY;
+        var speed = Math.hypot(dx, dy);
+        s.lastX = x;
+        s.lastY = y;
+
+        // Smooth elastic membrane tilt toward pointer tip
+        s.trx = -ny * maxTilt;
+        s.try_ = nx * maxTilt;
+        s.tlx = (x / Math.max(1, rect.width)) * 100;
+        s.tly = (y / Math.max(1, rect.height)) * 100;
+
+        // Velocity-driven elastic surface-tension stretch along pointer travel axis
+        if (speed > 2) {
+          var stretch = Math.min(0.014, speed * 0.00045);
+          if (Math.abs(dx) >= Math.abs(dy)) {
+            s.tsx = 1.006 + stretch;
+            s.tsy = 1.006 - stretch * 0.65;
+          } else {
+            s.tsx = 1.006 - stretch * 0.65;
+            s.tsy = 1.006 + stretch;
+          }
+        }
+        wake();
+      }, { passive: true });
+
+      card.addEventListener('pointerdown', function (e) {
+        var rect = card.getBoundingClientRect();
+        s.tsx = 0.982;
+        s.tsy = 0.982;
+        spawnRipple(e.clientX - rect.left, e.clientY - rect.top);
+        wake();
+      });
+
+      card.addEventListener('pointerleave', function () {
+        s.hovering = false;
+        s.trx = 0;
+        s.try_ = 0;
+        s.tsx = 1;
+        s.tsy = 1;
+        card.style.setProperty('--w-op', '0');
+        wake();
+      });
+    });
   }
 })();

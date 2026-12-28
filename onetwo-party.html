@@ -12,14 +12,14 @@ try {
   }
 } catch (e) {}
 </script>
-<title>One-Two Party v0.2.7.1 — Engine Launcher</title>
-<meta name="description" content="One-Two Party v0.2.7.1 simulates Audition's Call &amp; Response party mode with NPC/Player turn sync, GO!/YEAH! cues, integrated chart editor, and 1:1 SLK export.">
+<title>One-Two Party v0.3.0 — Engine Launcher</title>
+<meta name="description" content="One-Two Party v0.3.0: Liquid Glass redesign, real 3D Audition avatars (30 outfits + 131 dance clips), 1:1 NPC/Player stage switches, .otp project files, and locked 1000 FPS D3D11 + Diagnostics HUD.">
 <link rel="canonical" href="https://web.beatupengine.workers.dev/onetwo-party">
 <link rel="icon" type="image/png" href="assets/web/icons/el.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Engine Launcher">
-<meta property="og:title" content="One-Two Party v0.2.7.1 — Engine Launcher">
-<meta property="og:description" content="Turn-based call-and-response rhythm engine with NPC Demo sync, integrated timeline editor, and 1:1 SLK export.">
+<meta property="og:title" content="One-Two Party v0.3.0 — Engine Launcher">
+<meta property="og:description" content="Liquid Glass 3D avatar stage engine with 131 dance clips, 1:1 NPC/Player camera switches, .otp projects, and 1000 FPS D3D11 playback.">
 <meta property="og:image" content="https://web.beatupengine.workers.dev/assets/web/og-home.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -93,30 +93,30 @@ try {
         </div>
         <div class="doc-badges">
           <span class="badge">Private</span>
-          <span class="badge badge-accent">v0.2.7.1</span>
+          <span class="badge badge-accent">v0.3.0</span>
         </div>
-        <p class="doc-summary">Turn-based call-and-response rhythm engine with integrated timeline editor.</p>
+        <p class="doc-summary">Liquid Glass 3D avatar stage engine with 131 clips, .otp projects, and 1000 FPS D3D11 playback.</p>
       </header>
 
       <figure class="doc-media">
-        <img src="assets/karussel/onetwoparty.png" alt="One-Two Party v0.2.7.1 screenshot" width="1280" height="800" fetchpriority="high" decoding="async">
-        <figcaption>NPC Demo / Player Turn playback paired with the integrated OtpChartEditor timeline.</figcaption>
+        <img src="assets/karussel/onetwoparty.png" alt="One-Two Party v0.3.0 screenshot" width="1280" height="800" fetchpriority="high" decoding="async">
+        <figcaption>3D Audition stage switches paired with the Liquid Glass OtpChartEditor timeline and F10 Diagnostics HUD.</figcaption>
       </figure>
 
       <section class="doc-section" data-reveal id="what-it-does" tabindex="-1">
         <h2>What it does</h2>
-        <p>One-Two Party reproduces Audition's call-and-response party mode on Windows with strict NPC demonstration and player reply synchronization. Charters edit Notes, Changes, Dance Breaks, and GO!/YEAH! spacebar cues directly inside OtpChartEditor with real-time segment validation. Completed charts export as 1:1 BeatUp-compatible <code>.slk</code> files ready for the client.</p>
+        <p>One-Two Party <code>v0.3.0</code> combines the BeatUp v2.4 Liquid Glass Studio redesign with real-time 3D Audition avatars (30 embedded <code>.glb</code> outfits, custom <code>.rgm/.dds</code> support, and 131 hand &amp; Level 1–11 dance clips) and 1:1 NPC ↔ Player camera switches. It renders at locked 500/1000 FPS via Direct3D 11 + an async 3D rasterizer, bundles self-contained <code>.otp</code> projects, and exports 1:1 client-ready <code>.slk</code> charts.</p>
       </section>
 
       <section class="doc-section" data-reveal id="features" tabindex="-1">
         <h2>Features</h2>
         <ul class="feature-list">
-          <li><strong>Authentic Call &amp; Response loop</strong> — runs the 4-field party structure (Notes, Changes, Dance Breaks, GO!/YEAH! cues) with exact NPC-to-player turn alignment.</li>
-          <li><strong>Integrated OtpChartEditor &amp; validator</strong> — interactive timeline editing with multi-length segments and crash-safe boundary checks before writing to disk.</li>
-          <li><strong>4-Key &amp; 8-Key input modes</strong> — isolated configurable keymaps in OptionsPanel supporting both 4-Key Arrows and 8-Key Numpad with diagonals.</li>
-          <li><strong>1:1 SLK interoperability</strong> — <code>OtpSlkWriter</code> preserves exact <code>Beat</code> and <code>BeatTime</code> coordinates compatible with the official client and BeatUp tools.</li>
-          <li><strong>A26 watermark &amp; DPAPI SSO</strong> — embeds A26 watermarks and reads DPAPI-protected <code>CharterName</code> sessions from Engine Launcher.</li>
-          <li><strong>Hardened shutdown &amp; CleanUI</strong> — CFG-safe startup, clean texture/font teardown on exit, SDL fallbacks, and shared ThemePresets.</li>
+          <li><strong>Real 3D Audition avatars &amp; 1:1 stage switches (v0.3.0)</strong> — centered NPC ↔ Player camera cuts with 30 embedded <code>.glb</code> outfits, native <code>.rgm/.dds</code> custom outfit support, 131 hand/dance clips, and real Dance Break choreography with <code>maskOfFail</code>.</li>
+          <li><strong>BeatUp v2.4 Liquid Glass Studio redesign</strong> — redesigned Main Menu, Options (<code>Ctrl+S</code>), 4:3/16:9 Display &amp; Visual Comfort, 17 themes with auto-wallpapers, Liquid Glass Editor Canvas (<code>F2/F3</code>), and custom sprite score HUD.</li>
+          <li><strong>Authentic gameplay &amp; <code>.otp</code> container</strong> — optional Hide Player Key HUD (reveal-on-press), authentic Turn Change sound, automatic Silencer BPM/Madi detection on OGG import, Break streak counter preserving Perfect chains, and self-contained <code>.otp</code> project files.</li>
+          <li><strong>Direct3D 11 1000 FPS &amp; Diagnostics HUD (<code>F10</code>)</strong> — 1 ms Windows timer + async background-threaded 3D avatar rasterizer for locked 500/1000 FPS alongside the Valorant-style Liquid Glass Diagnostics HUD (<code>F10</code> / <code>Shift+F10</code> CSV/TXT export).</li>
+          <li><strong>Integrated OtpChartEditor &amp; 1:1 SLK export</strong> — interactive timeline editing for Notes, Changes, Dance Breaks, and GO!/YEAH! cues with segment validation and exact <code>Beat</code>/<code>BeatTime</code> SLK parity.</li>
+          <li><strong>4-Key / 8-Key layouts &amp; Launcher profile sync</strong> — isolated keymaps in OptionsPanel plus automatic charter profile sync via Engine Launcher <code>v1.6.1.0</code>.</li>
         </ul>
       </section>
 
@@ -140,7 +140,7 @@ try {
         <h2>Requirements &amp; access</h2>
         <dl class="spec-dl">
           <div class="spec-row"><dt>Platform</dt><dd>Windows 10 / 11 (x64)</dd></div>
-          <div class="spec-row"><dt>Stack</dt><dd>C++ / CMake · SDL2 · Dear ImGui</dd></div>
+          <div class="spec-row"><dt>Stack</dt><dd>C++17 / CMake · SDL2 Direct3D 11 · Dear ImGui · Async 3D Rasterizer</dd></div>
           <div class="spec-row"><dt>Access</dt><dd>Private · Approved HWID required</dd></div>
           <div class="spec-row"><dt>Installation</dt><dd>Delivered via <a href="engine-launcher.html">Engine Launcher</a></dd></div>
           <div class="spec-row"><dt>Package</dt><dd><code>OTPEngine.enc</code> → <code>apps\OneTwoParty\OTPEngine.exe</code></dd></div>
@@ -173,12 +173,12 @@ try {
         <h2>Changelog</h2>
         <ul class="changelog-list" role="list">
           <li class="changelog-item">
-            <span class="changelog-ver">v0.2.7.1</span>
-            <span class="changelog-note">Fixed <code>0xC0000005</code> exit crashes (ImGui font ownership and texture release before renderer teardown), CFG-safe startup, and DPAPI SSO.</span>
+            <span class="changelog-ver">v0.3.0</span>
+            <span class="changelog-note">BeatUp v2.4 Liquid Glass redesign, real 3D Audition avatars (30 outfits, custom <code>.rgm/.dds</code>, 131 clips) with 1:1 NPC ↔ Player camera switches, Hide Player Key HUD, authentic Turn Change sound, <code>.otp</code> project container, Direct3D 11 + async 3D 1000 FPS fix, and <code>F10</code> Diagnostics HUD.</span>
           </li>
           <li class="changelog-item">
-            <span class="changelog-ver">v0.2.3</span>
-            <span class="changelog-note">Turn-based call &amp; response playback, integrated OtpChartEditor with segment validation, and 1:1 SLK export.</span>
+            <span class="changelog-ver">v0.2.7.2</span>
+            <span class="changelog-note">Unified Moonlight Jade Chibi-Bear app icon, fixed <code>0xC0000005</code> exit crashes, and CFG-safe startup.</span>
           </li>
         </ul>
       </section>

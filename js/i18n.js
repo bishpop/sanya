@@ -680,21 +680,31 @@
     'Windows engines and chart tools for rhythm games.': '面向节奏游戏的 Windows 引擎与制谱工具。',
     'Eight private desktop tools delivered through Engine Launcher, alongside open charting guides for each mode.': '八款通过 Engine Launcher 分发的私有桌面工具，搭配各模式的公开制谱指南。',
     'Four connected stages from raw audio to a playtested chart.': '从原始音频到实测完成的四个衔接步骤。',
-    'Open any module for version details, Beta channels, and system requirements.': '打开任意模块查看版本详情、Beta 通道与系统要求。'
+    'Open any module for version details, Beta channels, and system requirements.': '打开任意模块查看版本详情、Beta 通道与系统要求。',
+    'Switch between Stable and Beta releases or open any module for specs and changelogs.': '切换稳定版与测试版发布通道，或打开任意模块查看规格与更新日志。',
+    'Release channel': '发布通道',
+    'Stable': '稳定版',
+    'Beta': '测试版',
+    'Liquid Glass Rust + Tauri 2 hub with Update All, Moonlight Jade themes, and Stable/Beta channels.': '液态玻璃 Rust + Tauri 2 中心，支持一键更新全部、月光翡翠主题与稳定/测试通道切换。',
+    'Rust + Tauri 2 Liquid Glass audio studio with inline 60 FPS waveform timing and EBU R128 LUFS.': 'Rust + Tauri 2 液态玻璃音频工作台，内置 60 FPS 波形对齐与 EBU R128 响度标准化。',
+    'Liquid Glass Ballroom SLK studio with Moonlight Jade themes, 60 FPS waveform, and Silencer DSP.': '液态玻璃 Ballroom SLK 工作台，内置月光翡翠主题、60 FPS 波形与 Silencer DSP。',
+    'Five-mode chart converter and SLK-to-SSC revert utility with unified suite icon.': '五模式谱面转换器与 SLK 转 SSC 还原工具，配备统一套件图标。',
+    'Liquid Glass 3D avatar stage engine with 131 clips, .otp projects, and 1000 FPS D3D11 playback.': '液态玻璃 3D 角色舞台引擎，内置 131 段动作、.otp 工程与 1000 FPS D3D11 播放。'
   };
 
   var titles = {
     'index.html': 'Engine Launcher — 节奏游戏工具与制谱指南',
-    'bue.html': 'BeatUp v2.0.0 Beta — Engine Launcher',
+    'bue.html': 'BeatUp v2.5.3 Beta — Engine Launcher',
     'sanconverter.html': 'SanConverter v1.4.4 — Engine Launcher',
     'launchers.html': '套件中心 — Engine Launcher',
-    'engine-launcher.html': 'Engine Launcher v1.4.1 — Engine Launcher',
-    'silencer.html': 'Silencer v2.2.4 — Engine Launcher',
-    'au-converter.html': 'Au Converter v1.5.5 — Engine Launcher',
-    'ballroom-converter.html': 'Ballroom Converter v2.0.0 — Engine Launcher',
-    'onetwo-party.html': 'One-Two Party v0.2.7.1 — Engine Launcher',
-    'aupiano.html': 'AuPiano v1.0.5 — Engine Launcher',
-    'shooting-star.html': 'Shooting Star v1.1.7b Beta — Engine Launcher',
+    'engine-launcher.html': 'Engine Launcher v1.6.1.0 — Engine Launcher',
+    'silencer.html': 'Silencer v3.0.0 — Engine Launcher',
+    'au-converter.html': 'Au Converter v1.5.6 — Engine Launcher',
+    'ballroom-converter.html': 'Ballroom Converter v2.1.0 — Engine Launcher',
+    'onetwo-party.html': 'One-Two Party v0.3.0 — Engine Launcher',
+    'aupiano.html': 'AuPiano v2.2.1 Beta — Engine Launcher',
+    'shooting-star.html': 'Shooting Star v1.1.9b_900 Beta — Engine Launcher',
+    'guitar-engine.html': 'Guitar v0.1.5.2 — Engine Launcher',
     'guide-beatup.html': 'BeatUp 制谱指南 — Engine Launcher',
     'guide-shooting-star.html': 'Shooting Star 制谱指南 — Engine Launcher',
     'guide-onetwo-party.html': 'One-Two Party 制谱指南 — Engine Launcher',
@@ -707,7 +717,7 @@
   while (walker.nextNode()) {
     var node = walker.currentNode;
     var parent = node.parentElement;
-    if (!parent || parent.closest('script,style,code,kbd,pre,svg,.language-switch,.lang-switch,.theme-toggle,.liquid-theme-switch')) continue;
+    if (!parent || parent.closest('script,style,code,kbd,pre,svg,.language-switch,.lang-switch,.theme-toggle,.liquid-theme-switch,.channel-switch,[data-ch-stable-ver],[data-ch-stable-en],[data-channel-status]')) continue;
     if (!node.nodeValue.trim()) continue;
     textNodes.push({ node: node, original: node.nodeValue, key: node.nodeValue.trim().replace(/\s+/g, ' ') });
   }

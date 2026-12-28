@@ -12,14 +12,14 @@ try {
   }
 } catch (e) {}
 </script>
-<title>BeatUp v2.0.0 Beta — Engine Launcher</title>
-<meta name="description" content="BeatUp v2.0.0 Beta (Stable v1.7.3): 6-key rhythm engine with symmetric 4:3/16:9 playfield, locked 1000 FPS Multi-Window Studio, 8 embedded asset packs, multi-frame GIFs, and Auditor Mode.">
+<title>BeatUp v2.5.3 Beta — Engine Launcher</title>
+<meta name="description" content="BeatUp v2.5.3 Beta (Stable v2.3.0): 6-key rhythm engine with ArrowVortex monotonic clock, 1:1 live note placement, 3D BeatUp Dancer, 6-step setup tutorial, and Mirrored Max 2 Jacks.">
 <link rel="canonical" href="https://web.beatupengine.workers.dev/bue">
 <link rel="icon" type="image/png" href="assets/web/icons/el.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Engine Launcher">
-<meta property="og:title" content="BeatUp v2.0.0 Beta — Engine Launcher">
-<meta property="og:description" content="6K rhythm engine with symmetric 4:3/16:9 display modes, native Multi-Window Studio at 1000 FPS, 8 asset packs, and Auditor Mode.">
+<meta property="og:title" content="BeatUp v2.5.3 Beta — Engine Launcher">
+<meta property="og:description" content="6K rhythm engine with ArrowVortex monotonic clock, 1:1 live note placement, 3D BeatUp Dancer, 6-step tutorial, and Unified Chart Statistics.">
 <meta property="og:image" content="https://web.beatupengine.workers.dev/assets/web/og-bue.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -93,31 +93,44 @@ try {
         </div>
         <div class="doc-badges">
           <span class="badge">Private</span>
-          <span class="badge badge-accent">Beta v2.0.0</span>
-          <span class="badge">Stable v1.7.3</span>
+          <span class="badge badge-accent" data-ch-stable-ver="Stable v2.3.0" data-ch-beta-ver="Beta v2.5.3">Beta v2.5.3</span>
+          <span class="badge" data-ch-stable-ver="Beta v2.5.3 available" data-ch-beta-ver="Stable v2.3.0">Stable v2.3.0</span>
         </div>
-        <p class="doc-summary">6K rhythm engine with 4:3/16:9 modes, Multi-Window Studio, and Auditor.</p>
+        <div class="doc-channel-bar">
+          <p class="doc-channel-note" data-ch-stable-en="Viewing Stable channel (BeatUpEngine.enc · v2.3.0)." data-ch-beta-en="Viewing Beta channel (buenginebeta.enc · v2.5.3 BETA)." data-ch-stable-zh="当前查看稳定通道（BeatUpEngine.enc · v2.3.0）。" data-ch-beta-zh="当前查看测试通道（buenginebeta.enc · v2.5.3 BETA）。">Viewing Beta channel (buenginebeta.enc · v2.5.3 BETA).</p>
+          <div class="channel-switch channel-switch--compact is-beta" role="group" aria-label="Release channel">
+            <span class="channel-thumb" aria-hidden="true"></span>
+            <button type="button" class="channel-btn" data-channel="stable" aria-pressed="false" data-en="Stable" data-zh="稳定版">Stable</button>
+            <button type="button" class="channel-btn is-active" data-channel="beta" aria-pressed="true"><span class="channel-dot" aria-hidden="true"></span><span data-en="Beta" data-zh="测试版">Beta</span></button>
+          </div>
+        </div>
+        <p class="doc-summary" data-ch-stable-en="6K rhythm engine with Unified Chart Statistics, 25/75 Split View, Liquid Glass Studio, and movable Diagnostics HUD." data-ch-beta-en="6K rhythm engine with ArrowVortex monotonic clock, 1:1 live placement, 3D BeatUp Dancer, 6-step tutorial, and Mirrored Max 2 Jacks." data-ch-stable-zh="6键节奏引擎，配备统一谱面统计、25/75分屏、液态玻璃界面与可移动诊断面板。" data-ch-beta-zh="6键节奏引擎，新增 ArrowVortex 单调时钟、1:1 实时打点、3D 舞者舞台、6步引导与镜像 Max 2 Jacks。">6K rhythm engine with ArrowVortex monotonic clock, 1:1 live placement, 3D BeatUp Dancer, 6-step tutorial, and Mirrored Max 2 Jacks.</p>
       </header>
 
       <figure class="doc-media">
-        <img src="assets/karussel/beatupengine.png" alt="BeatUp v2.0.0 Beta screenshot" width="1600" height="900" fetchpriority="high" decoding="async">
+        <img src="assets/karussel/beatupengine.png" alt="BeatUp v2.5.3 Beta screenshot" width="1600" height="900" fetchpriority="high" decoding="async">
         <figcaption>Split View in BeatUp: waveform strip, 8-column grid (7·4·1·9·6·3·Space·Finish), and live gameplay preview.</figcaption>
       </figure>
 
       <section class="doc-section" data-reveal id="what-it-does" tabindex="-1">
         <h2>What it does</h2>
-        <p>BeatUp combines a locked 1000 FPS 6-key rhythm engine, a Split View chart editor, and Auditor Mode on a unified visual-and-judgment clock. In the v2.0.0 Beta channel, it adds symmetric <code>4:3</code>/<code>16:9</code> display modes, native Windows 11 Multi-Window pop-outs without frame freezes, and a minimalist floating Score Dock. Projects bundle audio, timing, and notes into <code>.bu</code> files and export client-ready <code>.slk</code> charts.</p>
+        <div class="doc-channel-panel" data-channel="beta">
+          <p>BeatUp <code>v2.5.3 BETA</code> combines a locked 1000 FPS 6-key rhythm engine, Split View chart editor, and Auditor Mode on an ArrowVortex-style monotonic <code>steady_clock</code> with exact 1:1 <code>SNAP_CLOSEST</code> live note placement. It includes an interactive 6-step first-launch tutorial with Welcome Morph, a <code>1600×900 (16:9)</code> default workspace, a real-time 3D BeatUp Dancer with 131+6 shuffled moves, Mirrored Max 2 Jacks randomizers, and read-only <code>.kbe</code> import.</p>
+        </div>
+        <div class="doc-channel-panel" data-channel="stable" hidden>
+          <p>BeatUp <code>v2.3.0 Stable</code> delivers a locked 1000 FPS 6-key rhythm engine, 25/75 Split View chart editor, and Auditor Mode with Liquid Frosted-Glass UI, global <code>F1–F11</code> hotkeys, Unified Chart Statistics (<code>Ctrl+Shift+A</code>), and a movable Valorant-style Diagnostics HUD (<code>F10</code>). Projects bundle audio, timing, and notes into <code>.bu</code> files and export client-ready <code>.slk</code> charts.</p>
+        </div>
       </section>
 
       <section class="doc-section" data-reveal id="features" tabindex="-1">
         <h2>Features</h2>
         <ul class="feature-list">
-          <li><strong>Symmetric playfield &amp; pixel timing (v2.0.0 Beta)</strong> — rebuilt receptor symmetry, unified visual+judgment clock (<code>offset 0.7</code> neutral), calibrated pixel hit windows, frozen hit feedback, 2-pass bursts, and sealed right-edge lane cover.</li>
-          <li><strong>Dual <code>4:3</code> &amp; <code>16:9</code> display modes (v2.0.0 Beta)</strong> — switch between Classic <code>1024×768</code>, Widescreen <code>1366×768</code>, custom <code>W×H</code> resolutions, and non-topmost <code>F11</code> 16:9 fullscreen with native <code>299×256</code> black bars.</li>
-          <li><strong>Native Multi-Window Studio at 1000 FPS</strong> — Options, Theme Studio, Chart Assistant, Analytics, Health Validator, and Auditor open as native Win11 pop-out windows with zero-freeze non-modal dragging and 1-click docking.</li>
-          <li><strong>8 embedded asset packs &amp; multi-frame GIFs</strong> — includes Hanami Dusk, Cherry Blossom, Aurora, Ember, Lavender, and more with mix-and-match overrides, native WIC GIF support, 5 GPU-cached 1000 FPS animations, and Minimalist Floating Score Dock.</li>
-          <li><strong>Pro charting toolkit &amp; Auditor Mode</strong> — Command Palette (<code>Ctrl+K</code>), A–B Practice Loop (<code>[ / ] / \</code>), Chart Analytics (<code>Ctrl+Shift+A</code>), Quick-Bookmarks (<code>Ctrl+1..9</code>), side-by-side Auditor diffing, and CSV audit logs.</li>
-          <li><strong>Engine Launcher Beta channel &amp; AutoChart</strong> — switch seamlessly between Stable (<code>v1.7.3</code>) and Beta (<code>v2.0.0</code>) inside Engine Launcher, paired with BeatUp AutoChart (<code>v1.0.1</code>) and Silencer integration.</li>
+          <li><strong>ArrowVortex monotonic clock &amp; 1:1 live placement (v2.5.3 Beta)</strong> — replaces audio buffer cursor drift with an anchored <code>steady_clock</code> (seek-before-start, seamless speed re-anchoring, crystal-drift guard), exact <code>SNAP_CLOSEST</code> live placement on <code>SDL_KEYDOWN</code>, fixed waveform alignment, and optional <code>Live Tap Sync</code> offset (<code>0 ms</code> default).</li>
+          <li><strong>Mirrored Max 2 Jacks &amp; 6-Step Setup Tutorial (v2.5.2 Beta)</strong> — delayed/follow-up mirror randomizers (<code>Shift+Alt+M/K/L</code> for Half, 2-MADI, and 4-MADI cycles) plus a Liquid Glass Welcome-Morph setup wizard with live asset-pack and 3D dancer previews, defaulting to <code>1600×900 (16:9)</code>.</li>
+          <li><strong>3D BeatUp Dancer &amp; custom wardrobe (v2.5.0–2.5.1 Beta)</strong> — async background-threaded 3D dancer performing 131+6 shuffled BeatUp clips on Spacebar hits with head-tracking <code>UP</code> orb, Male/Female presets, and custom <code>.glb/.rgm</code> outfit support at 1000 FPS.</li>
+          <li><strong>Liquid Glass Studio &amp; Unified Chart Statistics (v2.3.0 Stable+)</strong> — background-adaptive Frosted Ice-Glass menus, 25/75 Split View default, global F-key hotkeys, fused Chart Statistics &amp; 48-bucket NPS timeline (<code>Ctrl+Shift+A</code>), and movable Diagnostics HUD (<code>F10</code>).</li>
+          <li><strong>15 embedded asset packs, seasonal FX &amp; <code>.kbe</code> import</strong> — includes Hanami Dusk, Elemental &amp; Seasonal anime packs with Adaptive Season Mode, custom <code>space/</code> combo animations, and read-only <code>.kbe</code> chart import alongside <code>.bu</code> and <code>.slk</code>.</li>
+          <li><strong>Engine Launcher Stable &amp; Beta channels</strong> — switch cleanly between Stable (<code>v2.3.0</code>) and Beta (<code>v2.5.3</code>) inside Engine Launcher <code>v1.6.1.0</code>, paired with BeatUp AutoChart (<code>v1.0.2</code>) and Silencer (<code>v3.0.0</code>).</li>
         </ul>
       </section>
 
@@ -141,8 +154,8 @@ try {
         <h2>Requirements &amp; access</h2>
         <dl class="spec-dl">
           <div class="spec-row"><dt>Platform</dt><dd>Windows 10 / 11 (x64)</dd></div>
-          <div class="spec-row"><dt>Stack</dt><dd>C++17 / CMake · SDL2 · Dear ImGui · Win11 DWM Multi-Window</dd></div>
-          <div class="spec-row"><dt>Channels</dt><dd>Stable <code>v1.7.3</code> (<code>BeatUpEngine.enc</code>) · Beta <code>v2.0.0</code> (<code>buenginebeta.enc</code>)</dd></div>
+          <div class="spec-row"><dt>Stack</dt><dd>C++20 / CMake · SDL2 · Dear ImGui · Win11 DWM Multi-Window</dd></div>
+          <div class="spec-row"><dt>Channels</dt><dd>Stable <code>v2.3.0</code> (<code>BeatUpEngine.enc</code>) · Beta <code>v2.5.3</code> (<code>buenginebeta.enc</code>)</dd></div>
           <div class="spec-row"><dt>Access</dt><dd>Private · Approved HWID required</dd></div>
           <div class="spec-row"><dt>Installation</dt><dd>Delivered via <a href="engine-launcher.html">Engine Launcher</a></dd></div>
         </dl>
@@ -185,17 +198,21 @@ try {
       <section class="doc-section" data-reveal id="changelog" tabindex="-1">
         <h2>Changelog</h2>
         <ul class="changelog-list" role="list">
-          <li class="changelog-item">
-            <span class="changelog-ver">v2.0.0 β</span>
-            <span class="changelog-note">Symmetric playfield &amp; unified visual+judgment clock, sealed right-edge lane clipping, dual <code>4:3</code>/<code>16:9</code> &amp; custom resolutions, non-topmost <code>F11</code> fullscreen, fluid-scaling Main Menu, and Minimalist Floating Score Dock.</span>
+          <li class="changelog-item is-channel-match" data-ch-tag="beta">
+            <span class="changelog-ver">v2.5.3 β</span>
+            <span class="changelog-note">ArrowVortex-style monotonic <code>steady_clock</code> playback engine (seek-before-start, seamless speed re-anchoring, crystal-drift guard), exact 1:1 <code>SNAP_CLOSEST</code> live note placement on <code>SDL_KEYDOWN</code>, fixed <code>-0.5</code>-beat waveform offset, sub-ms <code>curTimeMs</code>, and optional <code>Live Tap Sync</code> offset slider in Settings.</span>
           </li>
-          <li class="changelog-item">
-            <span class="changelog-ver">v1.8.2 β</span>
-            <span class="changelog-note">4 new embedded asset packs (Cherry Blossom, Aurora, Ember, Lavender — 8 packs total), 2 new GPU-cached 1000 FPS animations, mix-and-match overrides, and zero-freeze non-modal Win11 Multi-Window Studio.</span>
+          <li class="changelog-item" data-ch-tag="beta">
+            <span class="changelog-ver">v2.5.2 β</span>
+            <span class="changelog-note">Mirrored Max 2 Jacks Randomizer (<code>Shift+Alt+M/K/L</code>), interactive 6-step Setup Tutorial with Welcome Morph &amp; live asset/3D dancer previews, <code>1600×900 (16:9)</code> default, and 3D BeatUp Dancer active by default.</span>
           </li>
-          <li class="changelog-item">
-            <span class="changelog-ver">v1.7.3</span>
-            <span class="changelog-note">Stable release: locked 1000 FPS across all modes &amp; Auditor (WASAPI stall eliminated), Hanami Dusk 154-sprite pack, native multi-frame GIF support, Command Palette (<code>Ctrl+K</code>), A–B Loop, and Chart Analytics.</span>
+          <li class="changelog-item" data-ch-tag="beta">
+            <span class="changelog-ver">v2.5.0–2.5.1 β</span>
+            <span class="changelog-note">Real-time 3D BeatUp Dancer with 131+6 freshly shuffled dance clips per song start, head-tracking <code>UP</code> orb, custom <code>.glb/.rgm</code> wardrobe support, Liquid Glass Studio Bento Hub redesign (<code>v2.4.0 β</code>), and read-only <code>.kbe</code> import (<code>v2.3.1 β</code>).</span>
+          </li>
+          <li class="changelog-item" data-ch-tag="stable">
+            <span class="changelog-ver">v2.3.0</span>
+            <span class="changelog-note">Stable release: Unified Chart Statistics (<code>Ctrl+Shift+A</code>), global <code>F1–F11</code> hotkeys, 25/75 Split View default, Liquid Frosted-Glass transport &amp; Play your chart redesign, O(1) 1000 FPS hotfix, and movable Valorant-style Diagnostics HUD (<code>F10</code>).</span>
           </li>
         </ul>
       </section>

@@ -12,14 +12,14 @@ try {
   }
 } catch (e) {}
 </script>
-<title>Silencer v2.2.4 — Engine Launcher</title>
-<meta name="description" content="Silencer v2.2.4 pairs a WPF workstation with a native C++17 non-causal DSP engine for BPM detection, measure-zero offset alignment, −8.0 LUFS normalization, OGG Vorbis prep, and DPAPI SSO.">
+<title>Silencer v3.0.0 — Engine Launcher</title>
+<meta name="description" content="Silencer v3.0.0 (Rust + Tauri 2): Liquid Glass single-file audio studio with inline 60 FPS timing &amp; waveform editor, non-causal BPM/MADI detection, EBU R128 LUFS normalization, and Vorbis 64k–320k.">
 <link rel="canonical" href="https://web.beatupengine.workers.dev/silencer">
 <link rel="icon" type="image/png" href="assets/web/icons/el.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Engine Launcher">
-<meta property="og:title" content="Silencer v2.2.4 — Engine Launcher">
-<meta property="og:description" content="Audio preparation tool for non-causal BPM detection, measure-zero offset calibration, −8.0 LUFS normalization, and OGG Vorbis encoding.">
+<meta property="og:title" content="Silencer v3.0.0 — Engine Launcher">
+<meta property="og:description" content="Rust + Tauri 2 Liquid Glass audio workstation with inline 60 FPS waveform timing, BPM/MADI prep, and EBU R128 LUFS normalization.">
 <meta property="og:image" content="https://web.beatupengine.workers.dev/assets/web/og-home.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -93,30 +93,30 @@ try {
         </div>
         <div class="doc-badges">
           <span class="badge">Private</span>
-          <span class="badge badge-accent">v2.2.4</span>
+          <span class="badge badge-accent">v3.0.0</span>
         </div>
-        <p class="doc-summary">Audio prep tool for BPM detection, offset alignment, and loudness.</p>
+        <p class="doc-summary">Rust + Tauri 2 Liquid Glass audio studio with inline 60 FPS waveform timing and EBU R128 LUFS.</p>
       </header>
 
       <figure class="doc-media">
-        <img src="assets/karussel/silencer.png" alt="Silencer v2.2.4 screenshot" width="1140" height="740" fetchpriority="high" decoding="async">
-        <figcaption>Drag-and-drop audio analysis, Timing Editor, and real-time DSP diagnostics inside Silencer.</figcaption>
+        <img src="assets/karussel/silencer.png" alt="Silencer v3.0.0 screenshot" width="1140" height="740" fetchpriority="high" decoding="async">
+        <figcaption>All-in-One Liquid Glass workspace with inline 60 FPS Timing &amp; Waveform Studio and native DSP self-test.</figcaption>
       </figure>
 
       <section class="doc-section" data-reveal id="what-it-does" tabindex="-1">
         <h2>What it does</h2>
-        <p>Silencer prepares raw music tracks before chart conversion or editing. It pairs a WPF desktop workstation with a native C++17 non-causal audio engine to measure exact BPM, measure-zero offset, and MADI counts without phase lag. Tracks are automatically loudness-normalized and encoded into client-ready OGG Vorbis or WAV output.</p>
+        <p>Silencer <code>v3.0.0</code> is a ground-up Rust + Tauri 2 standalone single-file studio matching Engine Launcher's Frosted Liquid Glass design language. It embeds the native C++17 non-causal DSP engine (<code>SilencerNative.dll</code>) to measure exact BPM, measure-zero offset, and MADI counts, normalize loudness via EBU R128 LUFS, and verify beats live in an inline 60 FPS vertical waveform studio.</p>
       </section>
 
       <section class="doc-section" data-reveal id="features" tabindex="-1">
         <h2>Features</h2>
         <ul class="feature-list">
-          <li><strong>C++17 non-causal BPM &amp; offset engine</strong> — estimates tempo, sub-millisecond measure-zero offset (e.g. <code>−0.353 s</code>), Start MADI, and Total MADI across the full track.</li>
-          <li><strong>Integrated LUFS normalization</strong> — ITU-R BS.1770 loudness metering with a one-click <code>−8.0 LUFS</code> target toggle for consistent in-game playback levels.</li>
-          <li><strong>Smart format routing &amp; Silence Wav</strong> — accepts <code>WAV</code>, <code>FLAC</code>, <code>OGG</code>, <code>MP3</code>, and <code>M4A</code>; routes <code>WAV → Silence OGG</code> and lossless/lossy files to normalized <code>WAV</code>.</li>
-          <li><strong>Selectable Vorbis bitrates</strong> — exports client-compatible <code>OGG Vorbis</code> across 7 bitrates (<code>64k</code>–<code>320k</code>, <code>96k</code> recommended).</li>
-          <li><strong>Interactive Timing Editor</strong> — verify downbeats aurally with <code>1/4</code>, <code>1/8</code>, and <code>1/16</code> beat grid snaps plus <code>±0.001 s</code> fine offset nudging.</li>
-          <li><strong>Explorer context menu &amp; DPAPI SSO</strong> — right-click Windows Explorer actions, real-time DSP diagnostics, and DPAPI-encrypted <code>.bue_session</code> SSO with Engine Launcher.</li>
+          <li><strong>Rust + Tauri 2 Liquid Glass studio (v3.0.0)</strong> — single-file app with native Win11 Acrylic/Blur/Clear translucency, Moonlight Jade Dark &amp; Light themes, Theme Studio, and clean single-axis scrolling.</li>
+          <li><strong>Inline 60 FPS Timing &amp; Waveform Studio</strong> — vertical 4/4 beat grid with clickable <code>[M#]</code> Start MADI lock, math-capable BPM editor, all 10 fractional beat jumps, zoom/seek sliders, and live <code>F3</code> metronome preview.</li>
+          <li><strong>C++17 non-causal BPM &amp; offset engine</strong> — estimates tempo, sub-millisecond measure-zero offset, Start MADI, and Total MADI across the full track.</li>
+          <li><strong>EBU R128 Target LUFS &amp; Vorbis bitrates</strong> — adjustable target LUFS slider and selectable <code>OGG Vorbis</code> bitrates (<code>64k</code>–<code>320k</code>) plus normalized <code>WAV</code> output.</li>
+          <li><strong>Windows Explorer context menu</strong> — right-click Explorer actions for fast silencing, WAV conversion, and track analysis.</li>
+          <li><strong>Native DSP self-test &amp; Launcher theme sync</strong> — built-in DSP self-test diagnostics and automatic theme/profile sync with Engine Launcher <code>v1.6.1.0</code>.</li>
         </ul>
       </section>
 
@@ -141,7 +141,7 @@ try {
         <h2>Requirements &amp; access</h2>
         <dl class="spec-dl">
           <div class="spec-row"><dt>Platform</dt><dd>Windows 10 / 11 (x64)</dd></div>
-          <div class="spec-row"><dt>Stack</dt><dd>C# WPF UI + Native C++17 DSP Engine</dd></div>
+          <div class="spec-row"><dt>Stack</dt><dd>Rust + Tauri 2 · Embedded C++17 <code>SilencerNative.dll</code> DSP</dd></div>
           <div class="spec-row"><dt>Access</dt><dd>Private · Approved HWID required</dd></div>
           <div class="spec-row"><dt>Installation</dt><dd>Delivered via <a href="engine-launcher.html">Engine Launcher</a></dd></div>
           <div class="spec-row"><dt>Package</dt><dd><code>Silencer.enc</code> → <code>apps\Silencer\Silencer.exe</code></dd></div>
@@ -180,12 +180,12 @@ try {
         <h2>Changelog</h2>
         <ul class="changelog-list" role="list">
           <li class="changelog-item">
-            <span class="changelog-ver">v2.2.4</span>
-            <span class="changelog-note">Added Windows DPAPI encryption for <code>.bue_session</code> SSO and enforced strong password policy across Engine Launcher tools.</span>
+            <span class="changelog-ver">v3.0.0</span>
+            <span class="changelog-note">Rebuilt from scratch in Rust + Tauri 2 as a standalone Frosted Liquid Glass single-file studio with Moonlight Jade Dark &amp; Light themes, inline 60 FPS Timing &amp; Waveform Studio (<code>[M#]</code> Start MADI lock, math BPM editor, <code>F3</code> metronome), EBU R128 LUFS slider, and native DSP self-test.</span>
           </li>
           <li class="changelog-item">
-            <span class="changelog-ver">v2.2.1</span>
-            <span class="changelog-note">Encrypted <code>Silencer.enc</code> package delivery with shared profile pill and HWID session sync.</span>
+            <span class="changelog-ver">v2.2.5</span>
+            <span class="changelog-note">Updated to the unified Moonlight Jade Chibi-Bear app icon and hardened session verification.</span>
           </li>
           <li class="changelog-item">
             <span class="changelog-ver">v2.2.0</span>

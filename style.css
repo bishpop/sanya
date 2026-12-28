@@ -488,6 +488,18 @@
     font-size: 0.96rem;
   }
 
+  .section-head--split {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+  }
+
+  .section-head-copy {
+    flex: 1 1 20rem;
+  }
+
   @media (min-width: 48rem) {
     .section {
       padding-block: var(--space-8);
@@ -871,6 +883,226 @@
   .lang-btn.is-active,
   .lang-btn[aria-pressed="true"] {
     color: var(--ink);
+  }
+
+  /* --- Apple WWDC25 Liquid-Droplet Release Channel Switch (Stable | Beta) --- */
+  .channel-bar {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .channel-switch {
+    position: relative;
+    display: inline-grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 4px;
+    border-radius: var(--radius-pill);
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--surface-solid) 64%, transparent), color-mix(in srgb, var(--bg-subtle) 88%, transparent));
+    border: 1px solid var(--glass-edge-outer);
+    box-shadow:
+      inset 0 1.5px 2px rgba(0, 0, 0, 0.22),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.14),
+      0 2px 10px rgba(0, 0, 0, 0.14);
+    isolation: isolate;
+    transition: border-color var(--dur-mid) var(--ease-smooth), box-shadow var(--dur-mid) var(--ease-smooth);
+  }
+
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .channel-switch {
+      -webkit-backdrop-filter: saturate(170%) blur(20px);
+      backdrop-filter: saturate(170%) blur(20px);
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .channel-switch {
+      background: var(--bg-subtle);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+
+  .channel-switch:hover {
+    border-color: var(--glass-edge-hover);
+  }
+
+  /* Refractive 3D Liquid Glass Droplet Thumb */
+  .channel-thumb {
+    position: absolute;
+    z-index: 0;
+    inset-block: 4px;
+    inset-inline-start: 4px;
+    inline-size: calc(50% - 4px);
+    border-radius: var(--radius-pill);
+    pointer-events: none;
+    background:
+      radial-gradient(110% 75% at 32% 14%, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.04) 55%, transparent 72%),
+      linear-gradient(180deg, color-mix(in srgb, var(--surface-solid) 92%, #ffffff 8%), color-mix(in srgb, var(--surface-solid) 86%, var(--bg-subtle) 14%));
+    border: 1px solid color-mix(in srgb, var(--glass-edge-hover) 85%, rgba(255, 255, 255, 0.35));
+    box-shadow:
+      0 3px 10px rgba(0, 0, 0, 0.22),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.42),
+      inset 0 -1.5px 3px rgba(130, 185, 255, 0.14);
+    transform: translate3d(0, 0, 0) scale(1);
+    transform-origin: center center;
+    will-change: transform;
+    transition:
+      transform 420ms var(--ease-spring),
+      border-color 260ms var(--ease-smooth),
+      box-shadow 260ms var(--ease-smooth);
+  }
+
+  .channel-switch.is-beta .channel-thumb {
+    transform: translate3d(100%, 0, 0) scale(1);
+    border-color: color-mix(in srgb, var(--accent) 48%, rgba(255, 255, 255, 0.34));
+    box-shadow:
+      0 3px 12px color-mix(in srgb, var(--accent) 22%, rgba(0, 0, 0, 0.22)),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.46),
+      inset 0 -2px 4px color-mix(in srgb, var(--accent) 26%, transparent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .channel-switch.is-gliding-beta .channel-thumb {
+      animation: droplet-glide-beta 460ms cubic-bezier(0.22, 1.05, 0.36, 1) forwards;
+    }
+    .channel-switch.is-gliding-stable .channel-thumb {
+      animation: droplet-glide-stable 460ms cubic-bezier(0.22, 1.05, 0.36, 1) forwards;
+    }
+  }
+
+  .channel-btn {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.38rem;
+    min-block-size: 2.15rem;
+    min-inline-size: 5.25rem;
+    padding-inline: 0.85rem;
+    border-radius: var(--radius-pill);
+    color: var(--ink-subtle);
+    font-size: 0.81rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: color var(--dur-fast) var(--ease-smooth), transform 180ms var(--ease-bubble);
+  }
+
+  .channel-btn:active {
+    transform: scale(0.96);
+  }
+
+  .channel-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .channel-btn:hover,
+  .channel-btn.is-active,
+  .channel-btn[aria-pressed="true"] {
+    color: var(--ink);
+  }
+
+  .channel-btn[data-channel="beta"][aria-pressed="true"] {
+    color: var(--accent);
+  }
+
+  .channel-dot {
+    inline-size: 6px;
+    block-size: 6px;
+    border-radius: 50%;
+    background-color: var(--ink-subtle);
+    opacity: 0.48;
+    flex-shrink: 0;
+    transition:
+      background-color var(--dur-mid) var(--ease-smooth),
+      opacity var(--dur-mid) var(--ease-smooth),
+      transform var(--dur-mid) var(--ease-spring);
+  }
+
+  .channel-btn[data-channel="beta"][aria-pressed="true"] .channel-dot {
+    background-color: var(--accent);
+    opacity: 1;
+    transform: scale(1.18);
+  }
+
+  .channel-count {
+    display: inline-grid;
+    place-items: center;
+    min-inline-size: 1.15rem;
+    block-size: 1.15rem;
+    padding-inline: 0.28rem;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-mono);
+    font-size: 0.67rem;
+    font-weight: 700;
+    line-height: 1;
+    background-color: color-mix(in srgb, var(--ink-subtle) 14%, transparent);
+    color: var(--ink-subtle);
+    transition: background-color var(--dur-mid) var(--ease-smooth), color var(--dur-mid) var(--ease-smooth);
+  }
+
+  .channel-btn[data-channel="beta"][aria-pressed="true"] .channel-count {
+    background-color: color-mix(in srgb, var(--accent) 18%, transparent);
+    color: var(--accent);
+  }
+
+  .channel-switch--compact .channel-btn {
+    min-block-size: 1.82rem;
+    min-inline-size: 4.1rem;
+    padding-inline: 0.64rem;
+    font-size: 0.75rem;
+  }
+
+  .carousel-bar-tools {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .doc-channel-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-block-start: var(--space-2);
+    padding: 0.65rem 0.9rem;
+    border-radius: 20px;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 92%, transparent), color-mix(in srgb, var(--bg-subtle) 84%, transparent));
+    border: 1px solid var(--glass-edge-outer);
+    box-shadow: inset 0 1px 0 var(--glass-rim);
+  }
+
+  .doc-channel-note {
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+    margin: 0;
+  }
+
+  .doc-channel-panel[hidden] {
+    display: none;
+  }
+
+  .changelog-item.is-channel-match {
+    border-inline-start: 2px solid var(--accent);
+    padding-inline-start: 0.75rem;
+    border-radius: 2px;
+  }
+
+  @media (pointer: coarse) {
+    .channel-btn {
+      min-block-size: 2.75rem;
+      min-inline-size: 5rem;
+    }
+    .channel-switch--compact .channel-btn {
+      min-block-size: 2.35rem;
+    }
   }
 
   /* --- Solid Liquid Theme Switch (Bright <-> Dark) --- */
@@ -1671,53 +1903,215 @@
   .tool-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: var(--space-2);
+    gap: 1.1rem;
   }
 
-  @media (min-width: 38rem) {
+  @media (min-width: 40rem) {
     .tool-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
   @media (min-width: 58rem) {
-    .tool-grid {
+    /* 4 Engines -> balanced 2x2 grid (zero orphan card); 3 Tools -> 3-column row; Launcher -> wide featured bubble */
+    #engines .tool-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    #tools-list .tool-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    #launcher .tool-grid {
+      grid-template-columns: 1fr;
+    }
+    #launcher .tool-card {
+      grid-template-columns: auto 1fr auto;
+      grid-template-rows: auto;
+      align-items: center;
+      gap: var(--space-3);
+      padding: 1.35rem 1.6rem;
     }
   }
 
+  /* --- Apple Liquid Glass Water-Bubble Card --- */
   .tool-card {
+    --wx: 50%;
+    --wy: 50%;
+    --px: 0px;
+    --py: 0px;
+    --w-op: 0;
     position: relative;
     container: card / inline-size;
     display: grid;
     grid-template-rows: auto 1fr auto;
-    gap: var(--space-2);
-    padding: var(--space-3);
-    background-color: var(--surface);
-    -webkit-backdrop-filter: blur(14px) saturate(165%);
-    backdrop-filter: blur(14px) saturate(165%);
-    border: 1px solid var(--glass-edge-outer);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-sm), inset 0 1px 0 var(--glass-rim);
+    gap: 0.9rem;
+    padding: 1.35rem 1.45rem;
+    border-radius: 26px;
+    background:
+      radial-gradient(125% 90% at 18% 0%, rgba(255, 255, 255, 0.11), transparent 56%),
+      linear-gradient(180deg, color-mix(in srgb, var(--surface) 92%, rgba(255, 255, 255, 0.06)), color-mix(in srgb, var(--bg-subtle) 86%, transparent));
+    border: 1px solid color-mix(in srgb, var(--glass-edge-outer) 88%, rgba(255, 255, 255, 0.18));
+    box-shadow:
+      0 10px 30px -14px rgba(0, 0, 0, 0.34),
+      0 2px 6px rgba(0, 0, 0, 0.12),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.24),
+      inset 0 -1.5px 0 rgba(160, 210, 255, 0.08),
+      inset 1px 0 0 rgba(255, 255, 255, 0.07);
     overflow: hidden;
     cursor: pointer;
+    isolation: isolate;
+    transform-style: preserve-3d;
+    will-change: transform;
     transition:
-      transform 280ms var(--ease-bubble),
-      border-color var(--dur-fast) var(--ease-smooth),
-      background-color var(--dur-fast) var(--ease-smooth),
-      box-shadow var(--dur-mid) var(--ease-smooth);
+      border-color 260ms var(--ease-smooth),
+      box-shadow 320ms var(--ease-smooth);
   }
 
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .tool-card {
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      backdrop-filter: blur(22px) saturate(165%);
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .tool-card {
+      background: var(--surface-solid);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+
+  /* Lower iridescent Fresnel caustic rim */
   .tool-card::after {
     content: "";
     position: absolute;
+    z-index: 1;
     inset-block-end: 0;
-    inset-inline: 14%;
+    inset-inline: 12%;
     block-size: 1.5px;
-    background: linear-gradient(90deg, transparent, var(--glass-caustic-a) 28%, var(--glass-caustic-b) 54%, var(--glass-caustic-c) 80%, transparent);
-    opacity: 0;
-    transition: opacity 240ms var(--ease-smooth);
+    background: linear-gradient(90deg, transparent, var(--glass-caustic-a) 26%, var(--glass-caustic-b) 54%, var(--glass-caustic-c) 80%, transparent);
+    opacity: 0.32;
+    transition: opacity 280ms var(--ease-smooth), inset-inline 280ms var(--ease-smooth);
     pointer-events: none;
+  }
+
+  .tool-card:hover {
+    border-color: color-mix(in srgb, var(--glass-edge-hover) 85%, rgba(255, 255, 255, 0.30));
+    box-shadow:
+      0 18px 40px -16px rgba(0, 0, 0, 0.44),
+      0 4px 12px rgba(0, 0, 0, 0.16),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.34),
+      inset 0 -2px 6px rgba(145, 205, 255, 0.14);
+  }
+
+  .tool-card:hover::after {
+    opacity: 0.85;
+    inset-inline: 6%;
+  }
+
+  /* Apple Liquid Glass border refraction + ultra-subtle silk surface sheen (ZERO circular ring/donut over text!) */
+  .water-meniscus {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: var(--w-op, 0);
+    transition: opacity 260ms var(--ease-smooth);
+    /* Soft wide silk diffusion — zero sharp circle or dark hole over copy */
+    background:
+      radial-gradient(320px circle at var(--wx) var(--wy), rgba(255, 255, 255, 0.055) 0%, color-mix(in srgb, var(--accent) 5%, transparent) 42%, transparent 72%);
+  }
+
+  /* Crisp 1.5px optical Fresnel refraction strictly along the curved glass rim */
+  .water-meniscus::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1.5px;
+    border-radius: inherit;
+    background:
+      radial-gradient(170px circle at var(--wx) var(--wy), rgba(255, 255, 255, 0.62) 0%, color-mix(in srgb, var(--accent) 45%, rgba(255, 255, 255, 0.35)) 36%, transparent 72%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* Hairline translucent water ripple (click/tap only — crisp & subtle, no solid fill) */
+  .water-ripple {
+    position: absolute;
+    z-index: 1;
+    inline-size: 110px;
+    block-size: 110px;
+    border-radius: 50%;
+    pointer-events: none;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    background: transparent;
+    transform: translate(-50%, -50%) scale(0.18);
+    will-change: transform, opacity;
+    animation: water-wake-ripple 520ms cubic-bezier(0.16, 0.84, 0.36, 1) forwards;
+  }
+
+  /* Studio Alabaster (Light Mode) water optics calibration */
+  :root[data-theme="light"] .tool-card {
+    background:
+      radial-gradient(125% 90% at 18% 0%, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.35) 56%, transparent 72%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(240, 244, 250, 0.78));
+    box-shadow:
+      0 10px 28px -14px rgba(15, 23, 42, 0.16),
+      0 2px 6px rgba(15, 23, 42, 0.06),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+      inset 0 -1.5px 0 rgba(29, 78, 216, 0.08);
+  }
+
+  :root[data-theme="light"] .water-meniscus {
+    background:
+      radial-gradient(320px circle at var(--wx) var(--wy), rgba(255, 255, 255, 0.55) 0%, rgba(29, 78, 216, 0.045) 42%, transparent 72%);
+  }
+
+  :root[data-theme="light"] .water-meniscus::after {
+    background:
+      radial-gradient(170px circle at var(--wx) var(--wy), rgba(255, 255, 255, 0.95) 0%, rgba(29, 78, 216, 0.38) 40%, transparent 72%);
+  }
+
+  :root[data-theme="light"] .water-ripple {
+    border-color: rgba(29, 78, 216, 0.24);
+  }
+
+  /* Channel-switch refractive wave sweep across multi-channel bubble cards */
+  .water-channel-wave {
+    position: absolute;
+    z-index: 1;
+    inset: -20%;
+    pointer-events: none;
+    background: linear-gradient(115deg, transparent 28%, rgba(255, 255, 255, 0.06) 42%, color-mix(in srgb, var(--accent) 28%, rgba(255, 255, 255, 0.22)) 50%, rgba(255, 255, 255, 0.06) 58%, transparent 72%);
+    transform: translate3d(-110%, 0, 0);
+    will-change: transform, opacity;
+    animation: water-wave-sweep 560ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .tool-card.is-channel-pulse {
+    animation: bubble-channel-rebound 480ms var(--ease-spring);
+  }
+
+  .tool-card .water-meniscus,
+  .tool-card .water-ripple,
+  .tool-card .water-channel-wave,
+  .workflow-step .water-meniscus,
+  .workflow-step .water-ripple {
+    z-index: 0;
+  }
+
+  .tool-card::after {
+    z-index: 0;
+  }
+
+  .tool-card > .tool-card-head,
+  .tool-card > p,
+  .tool-card > .tool-more {
+    position: static;
   }
 
   .tool-card:hover {
@@ -1776,25 +2170,71 @@
     outline: none;
   }
 
-  /* Cover entire card ABOVE siblings so Details -> never flickers cursor */
+  /* Cover entire card ABOVE siblings so Details -> and whole bubble are 100% clickable */
   .tool-card a.card-link::after {
     content: "";
     position: absolute;
     inset: 0;
-    z-index: 2;
+    z-index: 3;
     cursor: pointer;
   }
 
   .tool-ver {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.16rem 0.54rem;
+    border-radius: var(--radius-pill);
     font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-size: 0.72rem;
+    font-weight: 600;
     font-variant-numeric: tabular-nums;
     color: var(--ink-subtle);
+    background-color: color-mix(in srgb, var(--ink-subtle) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--border-strong) 75%, transparent);
+    transition: background-color 240ms var(--ease-smooth), border-color 240ms var(--ease-smooth), color 240ms var(--ease-smooth);
   }
 
   .tool-ver--beta {
     color: var(--accent);
-    font-weight: 600;
+    background-color: color-mix(in srgb, var(--accent) 13%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 34%, transparent);
+  }
+
+  .tool-card.is-beta-active {
+    border-color: color-mix(in srgb, var(--accent) 32%, var(--glass-edge-outer));
+  }
+
+  .tool-card .tool-icon {
+    inline-size: 44px;
+    block-size: 44px;
+    padding: 5px;
+    border-radius: 14px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.03));
+    border: 1px solid color-mix(in srgb, var(--glass-edge-outer) 85%, rgba(255, 255, 255, 0.2));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 10px -4px rgba(0, 0, 0, 0.35);
+    transform: translate3d(var(--px, 0px), var(--py, 0px), 0);
+    transition: transform 240ms var(--ease-smooth), border-color 240ms var(--ease-smooth);
+  }
+
+  .tool-card:hover .tool-icon {
+    border-color: color-mix(in srgb, var(--glass-edge-hover) 90%, rgba(255, 255, 255, 0.34));
+  }
+
+  .workflow-step {
+    --wx: 50%;
+    --wy: 50%;
+    --w-op: 0;
+    border-radius: 22px;
+  }
+
+  .workflow-step .workflow-num {
+    transition: color var(--dur-mid) var(--ease-smooth), transform 280ms var(--ease-spring);
+  }
+
+  .workflow-step:hover .workflow-num {
+    color: var(--accent);
+    transform: translateY(-2px);
   }
 
   .tool-card p {
@@ -2590,7 +3030,100 @@
     to { transform: scaleX(1); }
   }
 
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes scroll-card-enter {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 18px, 0) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+
+  @keyframes ch-morph-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 6px, 0) scale(0.975);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+
+  @keyframes droplet-glide-beta {
+    0%   { transform: translate3d(0%, 0, 0) scaleX(1) scaleY(1); }
+    35%  { transform: translate3d(48%, 0, 0) scaleX(1.30) scaleY(0.84); }
+    72%  { transform: translate3d(103%, 0, 0) scaleX(0.94) scaleY(1.06); }
+    100% { transform: translate3d(100%, 0, 0) scaleX(1) scaleY(1); }
+  }
+
+  @keyframes droplet-glide-stable {
+    0%   { transform: translate3d(100%, 0, 0) scaleX(1) scaleY(1); }
+    35%  { transform: translate3d(52%, 0, 0) scaleX(1.30) scaleY(0.84); }
+    72%  { transform: translate3d(-3%, 0, 0) scaleX(0.94) scaleY(1.06); }
+    100% { transform: translate3d(0%, 0, 0) scaleX(1) scaleY(1); }
+  }
+
+  @keyframes water-wake-ripple {
+    0% {
+      transform: translate(-50%, -50%) scale(0.12);
+      opacity: 0.62;
+    }
+    45% {
+      opacity: 0.34;
+    }
+    100% {
+      transform: translate(-50%, -50%) scale(2.35);
+      opacity: 0;
+    }
+  }
+
+  @keyframes water-wave-sweep {
+    0%   { transform: translate3d(-110%, 0, 0); opacity: 0; }
+    20%  { opacity: 1; }
+    100% { transform: translate3d(115%, 0, 0); opacity: 0; }
+  }
+
+  @keyframes bubble-channel-rebound {
+    0%   { transform: scale3d(1, 1, 1); }
+    32%  { transform: scale3d(0.986, 0.982, 1); }
+    68%  { transform: scale3d(1.007, 1.009, 1); }
+    100% { transform: scale3d(1, 1, 1); }
+  }
+
   @media (prefers-reduced-motion: no-preference) {
+    /* Hero editorial stagger entrance (compositor-only, zero CLS) */
+    .hero-copy h1 {
+      animation: hero-rise 460ms var(--ease-smooth) 20ms both;
+    }
+    .hero-copy .hero-lead {
+      animation: hero-rise 460ms var(--ease-smooth) 90ms both;
+    }
+    .hero-copy .hero-actions {
+      animation: hero-rise 460ms var(--ease-smooth) 160ms both;
+    }
+    .hero .carousel {
+      animation: hero-rise 540ms var(--ease-smooth) 210ms both;
+    }
+
+    /* Channel switch morph micro-transition */
+    .is-ch-morph {
+      animation: ch-morph-in 240ms var(--ease-smooth) both;
+    }
+
     main.page-enter-nav {
       animation: page-fade-in 320ms var(--ease-smooth) both;
     }
@@ -2601,6 +3134,16 @@
       animation: page-slide-from-left 320ms var(--ease-smooth) both;
     }
 
+    /* Native CSS Scroll-Driven Entry Reveals (modern-web-guidance baseline) */
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      [data-reveal] {
+        animation: scroll-card-enter auto linear both;
+        animation-timeline: view(block);
+        animation-range: entry 0% entry 28%;
+      }
+    }
+
+    /* IntersectionObserver fallback when native CSS view() timeline is unsupported */
     .reveal-ready [data-reveal] {
       opacity: 0;
       transform: translate3d(0, 18px, 0) scale(0.986);
@@ -2611,8 +3154,8 @@
       opacity: 1;
       transform: translate3d(0, 0, 0) scale(1);
       transition:
-        opacity 560ms var(--ease-smooth),
-        transform 560ms var(--ease-smooth);
+        opacity 520ms var(--ease-smooth),
+        transform 520ms var(--ease-smooth);
       transition-delay: var(--reveal-delay, 0ms);
     }
   }
