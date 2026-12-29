@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<script>
+try {
+  var s = localStorage.getItem('color-scheme');
+  var t = (s === 'light' || s === 'dark') ? s : 'dark';
+  document.documentElement.setAttribute('data-theme', t);
+  document.documentElement.style.colorScheme = t;
+  var m = document.querySelector('meta[name="color-scheme"]');
+  if (m) m.content = t;
+} catch (e) {}
+</script>
+<title>Ballroom Charting Rulebook (PDF · 11p) — Engine Launcher</title>
+<meta name="description" content="Complete 11-page Ballroom Charting Rulebook PDF: dual SYLK architecture, StartMadi timing equation, Audition Hello Law, 12-column ballroommusic.slk registry, 7 dance styles, and 6-step pipeline for Ballroom Converter v2.1.1.">
+<link rel="canonical" href="https://web.beatupengine.workers.dev/ballroom-rulebook">
+<link rel="icon" type="image/png" href="assets/web/brand/favicon-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" href="assets/web/brand/favicon-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="assets/web/brand/favicon-dark.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/web/brand/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Engine Launcher">
+<meta property="og:title" content="Ballroom Charting Rulebook (PDF · 11p) — Engine Launcher">
+<meta property="og:description" content="Complete 11-page player and charter rulebook for Audition Online Ballroom timing, SYLK structure, and Partner-Change rules in Ballroom Converter v2.1.1.">
+<meta property="og:image" content="https://web.beatupengine.workers.dev/assets/doc-ballroom/ballroom001.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<a class="skip-link visually-hidden" href="#main-heading">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand brand--icon" href="/" aria-label="Home" title="Home">
+      <img src="assets/web/brand/brand-icon.png" alt="" width="28" height="28">
+    </a>
+
+    <nav class="site-nav" aria-label="Primary">
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu">
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+        <span data-en="Menu" data-zh="菜单">Menu</span>
+      </button>
+
+      <ul class="site-menu" id="site-menu">
+        <li><a href="/#engines" data-en="Engines" data-zh="引擎">Engines</a></li>
+        <li><a href="/#tools-list" data-en="Tools" data-zh="工具">Tools</a></li>
+        <li><a href="engine-launcher.html" data-en="Launcher" data-zh="启动器">Launcher</a></li>
+        <li><a href="/#guides" aria-current="page" data-en="Guides" data-zh="指南">Guides</a></li>
+        <li><a href="manual.html" data-en="Docs" data-zh="文档">Docs</a></li>
+        <li><a href="/#access" data-en="Access" data-zh="访问">Access</a></li>
+        <li class="nav-sep" aria-hidden="true"></li>
+        <li class="nav-controls-row">
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+            <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false" lang="zh-Hans">中文</button>
+          </div>
+
+          <button type="button" class="liquid-theme-switch" role="switch" aria-checked="true" aria-label="Toggle dark mode">
+            <span class="switch-icon switch-icon--sun" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+            </span>
+            <span class="switch-icon switch-icon--moon" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </span>
+            <span class="switch-thumb" aria-hidden="true"></span>
+          </button>
+        </li>
+        <li>
+          <a class="github-link" href="https://github.com/bishpop" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+            <span class="github-label">GitHub</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container rulebook-shell">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/#guides">Guides</a>
+      <span aria-hidden="true">/</span>
+      <a href="guide-ballroom.html">Ballroom Guide</a>
+      <span aria-hidden="true">/</span>
+      <span>Rulebook PDF</span>
+    </nav>
+
+    <header class="doc-hero">
+      <div class="doc-title-row">
+        <img class="doc-icon" src="assets/web/icons/bc.png" alt="" width="48" height="48">
+        <h1 id="main-heading" tabindex="-1">Ballroom Charting Rulebook</h1>
+      </div>
+      <div class="doc-badges">
+        <span class="badge badge-accent">PDF · 11 Pages</span>
+        <span class="badge">Ballroom Converter v2.1.1</span>
+        <span class="badge">7 Styles · 25 Official Charts</span>
+      </div>
+      <p class="doc-summary">Complete player and charter guide to Audition Online Ballroom timing, dual SYLK structure, Partner-Change rules, and 12-column registry formatting — rendered directly from the official 11-page PDF.</p>
+      <div class="doc-actions">
+        <a class="btn btn-primary" href="assets/Ballroom%20Charting%20Rulebook.pdf" target="_blank" rel="noopener">Download / Open PDF ↗</a>
+        <a class="neighbor-link" href="guide-ballroom.html">Read Web Reference →</a>
+        <a class="neighbor-link" href="ballroom-converter.html">Ballroom Converter →</a>
+      </div>
+    </header>
+
+    <nav class="rulebook-jump-nav" aria-label="Jump to rulebook slide">
+      <a href="#slide-1">01 Cover</a>
+      <a href="#slide-2">02 Dual SYLK</a>
+      <a href="#slide-3">03 Studio View</a>
+      <a href="#slide-4">04 StartMadi</a>
+      <a href="#slide-5">05 4x Waveform</a>
+      <a href="#slide-6">06 Hello Law</a>
+      <a href="#slide-7">07 SYLK Anatomy</a>
+      <a href="#slide-8">08 Registry (12 Cols)</a>
+      <a href="#slide-9">09 Finish Budget</a>
+      <a href="#slide-10">10 Styles &amp; Scoring</a>
+      <a href="#slide-11">11 6-Step Pipeline</a>
+    </nav>
+
+    <div class="rulebook-slides">
+      <figure class="rulebook-slide" id="slide-1" data-reveal>
+        <div class="rulebook-slide-bar">
+          <span class="rulebook-slide-num">01 / 11</span>
+          <span class="rulebook-slide-title">Ballroom Charting Rulebook — Cover &amp; Scope</span>
+        </div>
+        <img src="assets/doc-ballroom/ballroom001.webp" alt="Ballroom Charting Rulebook page 1: cover overview for Ballroom Converter v2.1.1 covering all 7 Ballroom styles and 25 official charts" width="1600" height="900" fetchpriority="high" decoding="async">
+      </figure>
+
+      <figure class="rulebook-slide" id="slide-2" data-reveal>
+        <div class="rulebook-slide-bar">
+          <span class="rulebook-slide-num">02 / 11</span>
+          <span class="rulebook-slide-title">File Architecture — Paired &lt;chart&gt;.slk + &lt;chart&gt;_s.slk</span>
+        </div>
+        <img src="assets/doc-ballroom/ballroom002.webp" alt="Ballroom Charting Rulebook page 2: Change Partner OFF (_s.slk) versus Change Partner ON (.slk) file architecture" width="1600" height="900" decoding="async">
+      </figure>
+
+      <figure class="rulebook-slide" id="slide-3" data-reveal>
+        <div class="rulebook-slide-bar">
+          <span class="rulebook-slide-num">03 / 11</span>
+          <span class="rulebook-slide-title">Studio Workspace — Silencer Sync, Live Timeline &amp; Dual Export</span>
+        </div>
+        <img src="assets/doc-ballroom/ballroom003.webp" alt="Ballroom Charting Rulebook page 3: Ballroom Converter v2.1.1 Studio workspace overview" width="1600" height="900" loading="lazy" decoding="async">
+      </figure>
+
+      <figure class="rulebook-slide" id="slide-4" data-reveal>
+        <div class="rulebook-slide-bar">
+          <span class="rulebook-slide-num">04 / 11</span>
+          <span class="rulebook-slide-title">Core Timing Equation — StartMadi = FirstSpace − 1</span>
+        </div>
+        <img src="assets/doc-ballroom/ballroom004.webp" alt="Ballroom Charting Rulebook page 4: StartMadi = FirstSpace - 1 timing equation and example timeline" width="1600" height="900" loading="lazy" decoding="async">
+      </figure>
+
+      <figure class="rulebook-slide" id="slide-5" data-reveal>
+        <div class="rulebook-slide-bar">
+          <span class="rulebook-slide-num">05 / 11</span>
+          <span class="rulebook-slide-title">Waveform Verification — 4x Timeline Zoom &amp; Beat-Grid Check</span>
+        </div>
+        <img src="assets/doc-ballroom/ballroom005.webp" alt="Ballroom Charting Rulebook page 5: 4x waveform zoom showing Ready zone M3 to M5, 1st Space M5*, and first 4-bar Hello" width="1600" height="900" loading="lazy" decoding="async">
+      </figure>
+
+      <figure class="rulebook-slide" id="slide-6" data-reveal>
+        <div class="rulebook-slide-bar">
+          <span class="rulebook-slide-num">06 / 11</span>
+          <span class="rulebook-slide-title">Partner Change Mechanics — The Audition Hello Law</span>
+        </div>
+        <img src="assets/doc-ballroom/ballroom006.webp" alt="Ballroom Charting Rulebook page 6: The Audition Hello Law Rows(_s) - Rows(.slk) = H and 4-Madi Hello row timing" width="1600" height="900" loading="lazy" decoding="async">
+      </figure>
+
+      <figure class="rulebook-slide" id="slide-7" data-reveal>
+        <div class="rulebook-slide-bar">
+          <span class="rulebook-slide-num">07 / 11</span>
+          <span class="rulebook-slide-title">SYLK File Anatomy — CP949 Headers &amp; Required Y1–Y5 Rows</span>
+        </div>
+        <img src="assets/doc-ballroom/ballroom007.webp" alt="Ballroom Charting Rulebook page 7: SLK Split-View inspector verifying CP949 headers, Y1 to Y5 opening rows, and Hello Law delta" width="1600" height="900" loading="lazy" decoding="async">
+      </figure>
+
+      <figure class="rulebook-slide" id="slide-8" data-reveal>
+        <div class="rulebook-slide-bar">
+          <span class="rulebook-slide-num">08 / 11</span>
+          <span class="rulebook-slide-title">Song Registry — 12-Column script/ballroommusic.slk Format</span>
+        </div>
+        <img src="assets/doc-ballroom/ballroom008.webp" alt="Ballroom Charting Rulebook page 8: 12-column ballroommusic.slk registry specification with float BPM and bar-based Offset" width="1600" height="900" loading="lazy" decoding="async">
+      </figure>
+
+      <figure class="rulebook-slide" id="slide-9" data-reveal>
+        <div class="rulebook-slide-bar">
+          <span class="rulebook-slide-num">09 / 11</span>
+          <span class="rulebook-slide-title">Official Song Benchmark — Finish Clip End-of-Song Budget</span>
+        </div>
+        <img src="assets/doc-ballroom/ballroom009.webp" alt="Ballroom Charting Rulebook page 9: Official benchmark across all 25 Ballroom tracks showing FinishSpace + 2 <= EndMadi" width="1600" height="900" loading="lazy" decoding="async">
+      </figure>
+
+      <figure class="rulebook-slide" id="slide-10" data-reveal>
+        <div class="rulebook-slide-bar">
+          <span class="rulebook-slide-num">10 / 11</span>
+          <span class="rulebook-slide-title">Styles &amp; Scoring — 7 Dance Pools, Clovers &amp; Bonus Roulette</span>
+        </div>
+        <img src="assets/doc-ballroom/ballroom010.webp" alt="Ballroom Charting Rulebook page 10: 7 Ballroom dance styles move limits, wait bars, Synchro-Perfect clovers, and King and Queen bonus roulette" width="1600" height="900" loading="lazy" decoding="async">
+      </figure>
+
+      <figure class="rulebook-slide" id="slide-11" data-reveal>
+        <div class="rulebook-slide-bar">
+          <span class="rulebook-slide-num">11 / 11</span>
+          <span class="rulebook-slide-title">Production Checklist — Six-Step Zero-Desync Pipeline</span>
+        </div>
+        <img src="assets/doc-ballroom/ballroom011.webp" alt="Ballroom Charting Rulebook page 11: Six-step production checklist from Silencer audio prep to verified ballroommusic.slk registration" width="1600" height="900" loading="lazy" decoding="async">
+      </figure>
+    </div>
+
+    <nav class="doc-pager" aria-label="Guide navigation">
+      <a class="pager-link pager-link--prev" href="guide-ballroom.html">
+        <span class="pager-label">← Web Guide</span>
+        <span class="pager-title">Ballroom Guide</span>
+      </a>
+      <a class="pager-link pager-link--next" href="ballroom-converter.html">
+        <span class="pager-label">Tool Docs →</span>
+        <span class="pager-title">Ballroom Converter</span>
+      </a>
+    </nav>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>© 2026 Engine Launcher</span>
+    <div class="footer-links">
+      <a href="https://github.com/bishpop" target="_blank" rel="noopener">GitHub</a>
+      <a class="back-to-top" href="#top">
+        <span class="btt-arrow" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg>
+        </span>
+        <span>Back to top</span>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/app.js" defer></script>
+<script src="js/i18n.js" defer></script>
+</body>
+</html>

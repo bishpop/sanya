@@ -1,56 +1,66 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Ballroom Charting Guide — Engine Launcher</title>
-<meta name="description" content="How to chart Ballroom Mode: song timing prep, choosing from the 7 dance styles, intro measures, 2-measure step pacing, Level 6–9 progression, and Finale moves.">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark light">
 <script>
 try {
   var s = localStorage.getItem('color-scheme');
-  if (s === 'light' || s === 'dark') {
-    document.querySelector('meta[name="color-scheme"]').content = s;
-  }
+  var t = (s === 'light' || s === 'dark') ? s : 'dark';
+  document.documentElement.setAttribute('data-theme', t);
+  document.documentElement.style.colorScheme = t;
+  var m = document.querySelector('meta[name="color-scheme"]');
+  if (m) m.content = t;
 } catch (e) {}
 </script>
-<meta name="theme-color" content="#0b0d11">
-<link rel="icon" type="image/png" href="assets/web/icons/el.png">
+<title>Ballroom Charting Guide — Engine Launcher</title>
+<meta name="description" content="Complete Audition Online Ballroom charting guide matching all 25 official tracks: paired SYLK architecture, StartMadi = FirstSpace - 1, The Audition Hello Law, 12-column ballroommusic.slk format, 7 dance styles, and 6-step production pipeline.">
+<link rel="canonical" href="https://web.beatupengine.workers.dev/guide-ballroom">
+<link rel="icon" type="image/png" href="assets/web/brand/favicon-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" href="assets/web/brand/favicon-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="assets/web/brand/favicon-dark.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/web/brand/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Engine Launcher">
+<meta property="og:title" content="Ballroom Charting Guide — Engine Launcher">
+<meta property="og:description" content="Audition Online Ballroom charting rulebook: paired SYLK files, StartMadi timing equation, Hello Law, 12-column ballroommusic.slk registry, and all 7 dance styles.">
+<meta property="og:image" content="https://web.beatupengine.workers.dev/assets/doc-ballroom/ballroom001.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
+<body id="top">
+<a class="skip-link visually-hidden" href="#main-heading">Skip to content</a>
+
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="/">
-      <img src="assets/web/icons/el.png" alt="" width="24" height="24">
-      <span data-en="Home" data-zh="首页">Home</span>
+    <a class="brand brand--icon" href="/" aria-label="Home" title="Home">
+      <img src="assets/web/brand/brand-icon.png" alt="" width="28" height="28">
     </a>
 
     <nav class="site-nav" aria-label="Primary">
-      <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu">
         <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
         <span data-en="Menu" data-zh="菜单">Menu</span>
       </button>
 
-      <ul class="site-menu" id="site-menu" popover="auto">
+      <ul class="site-menu" id="site-menu">
         <li><a href="/#engines" data-en="Engines" data-zh="引擎">Engines</a></li>
         <li><a href="/#tools-list" data-en="Tools" data-zh="工具">Tools</a></li>
         <li><a href="engine-launcher.html" data-en="Launcher" data-zh="启动器">Launcher</a></li>
-        <li><a href="/#guides" data-en="Guides" data-zh="指南">Guides</a></li>
+        <li><a href="/#guides" aria-current="page" data-en="Guides" data-zh="指南">Guides</a></li>
         <li><a href="manual.html" data-en="Docs" data-zh="文档">Docs</a></li>
         <li><a href="/#access" data-en="Access" data-zh="访问">Access</a></li>
         <li class="nav-sep" aria-hidden="true"></li>
-                <li class="nav-controls-row">
+        <li class="nav-controls-row">
           <div class="lang-switch" role="group" aria-label="Language">
             <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
             <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false" lang="zh-Hans">中文</button>
           </div>
 
-          <button type="button" class="liquid-theme-switch" role="switch" aria-checked="false" aria-label="Toggle dark mode">
+          <button type="button" class="liquid-theme-switch" role="switch" aria-checked="true" aria-label="Toggle dark mode">
             <span class="switch-icon switch-icon--sun" aria-hidden="true">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
             </span>
@@ -72,93 +82,284 @@ try {
 </header>
 
 <main id="main">
-<section class="hero-simple" id="top">
-  <div class="container">
-    <p class="label">Charting Guide · Ballroom</p>
-    <h1>How to chart Ballroom Mode.</h1>
-    <p class="lead">Instead of placing individual arrow ticks, Ballroom charting pairs a song's BPM, offset, and intro length with an ordered choreography sequence—opening with ready poses, cycling smoothly through Level 6–9 dance steps, and finishing with a Finale pose.</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="#structure">Chart Structure</a>
-      <a class="btn" href="#styles">Dance Styles</a>
-      <a class="btn" href="/#guides">← All Guides</a>
-    </div>
-    <dl class="facts">
-      <div class="fact"><dt>Step Length</dt><dd>1 Dance Step = 2 Measures</dd></div>
-      <div class="fact"><dt>Intro Pacing</dt><dd>4 to 17 Intro Measures</dd></div>
-      <div class="fact"><dt>Level Progression</dt><dd>Blocks of 6 steps (Lv 6 &rarr; 9)</dd></div>
-      <div class="fact"><dt>Supported Styles</dt><dd>7 Partner Dance Pools</dd></div>
-    </dl>
+  <div class="container doc-shell">
+    <article class="doc-article">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/#guides">Guides</a>
+        <span aria-hidden="true">/</span>
+        <span>Ballroom Guide</span>
+      </nav>
+
+      <header class="doc-hero">
+        <div class="doc-title-row">
+          <img class="doc-icon" src="assets/web/icons/bc.png" alt="" width="48" height="48">
+          <h1 id="main-heading" tabindex="-1">Ballroom Charting Rulebook</h1>
+        </div>
+        <div class="doc-badges">
+          <span class="badge">7 Styles · 245 Moves</span>
+          <span class="badge badge-accent">4K (×1.0) &amp; 8K (×1.3)</span>
+          <span class="badge">Ballroom Converter v2.1.1</span>
+        </div>
+        <p class="doc-summary">Complete player and charter reference for Audition Online Ballroom timing, paired SYLK chart structure, Partner-Change Hello rules, and 12-column registry setup — verified across all 25 official Ballroom songs (50 charts).</p>
+        <div class="doc-actions">
+          <a class="btn btn-primary" href="ballroom-rulebook.html">Open 11-Page Rulebook (PDF Slides) →</a>
+          <a class="neighbor-link" href="assets/Ballroom%20Charting%20Rulebook.pdf" target="_blank" rel="noopener">Download PDF ↗</a>
+        </div>
+      </header>
+
+      <figure class="doc-media">
+        <img src="assets/doc-ballroom/ballroom001.webp" alt="Ballroom Charting Rulebook cover showing Ballroom Converter v2.1.1 Studio" width="1600" height="900" fetchpriority="high" decoding="async">
+        <figcaption>Ballroom Charting Rulebook (11 pages) — shown step by step in Ballroom Converter v2.1.1. <a href="ballroom-rulebook.html">View all 11 slides →</a></figcaption>
+      </figure>
+
+      <section class="doc-section" data-reveal id="file-architecture" tabindex="-1">
+        <h2>1. Dual SYLK File Architecture</h2>
+        <p>Every Ballroom song requires <strong>two paired CP949 SYLK files</strong> shipped together in <code>script\채보\</code>, selected automatically by the room's <strong>Change Partner</strong> setting.</p>
+        <div class="guide-pair-grid">
+          <div class="guide-card">
+            <span class="badge">Change Partner OFF · Solo / Static Pairs</span>
+            <h3><code>&lt;chart&gt;_s.slk</code></h3>
+            <ul class="feature-list">
+              <li>Loaded automatically in 1-couple (2p) and 2-couple (4p) rooms, or whenever the DJ turns Change Partner OFF.</li>
+              <li>Contains <strong>zero <code>'c'</code> (Hello) rows</strong> — every body row is a 2-Madi dance phrase (<code>'d'</code>) plus the mandatory final Finish row (<code>'f'</code>).</li>
+              <li>Couples stay paired for the entire song and team clover totals remain visible in the HUD.</li>
+            </ul>
+          </div>
+          <div class="guide-card">
+            <span class="badge badge-accent">Change Partner ON · 3 Couples Only</span>
+            <h3><code>&lt;chart&gt;.slk</code></h3>
+            <ul class="feature-list">
+              <li>Loaded only when 3 couples (6 dancers on Red, Blue, Green) start a match with Change Partner enabled.</li>
+              <li>Inserts 4-Madi <code>'c'</code> rows (<code>Hello_M_01</code> / <code>Hello_W_01</code>) between level blocks to rotate partners and trigger Lucky Ctrl.</li>
+              <li>Clover totals remain hidden until the end screen; both files must always be shipped together.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section" data-reveal id="timing-equation" tabindex="-1">
+        <h2>2. Core Timing Equation (StartMadi)</h2>
+        <p><code>StartMadi</code> always sits exactly one bar before the first Spacebar hit, matching Normal Mode and Silencer timing parity.</p>
+        <div class="equation-box">
+          <code>StartMadi = FirstSpace − 1</code>
+          <span>1 Madi = 4 Beats = 240 / BPM sec</span>
+        </div>
+        <div class="guide-table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>Event in Game</th>
+                <th>Silencer / Charter Madi</th>
+                <th>Example (StartMadi = 4)</th>
+                <th>What Players See On Screen</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Ready loop (<code>'r'</code>, 2 bars)</strong></td>
+                <td><code>M(StartMadi − 1) .. M(StartMadi + 1)</code></td>
+                <td><code>M3 .. M5</code></td>
+                <td>Couples enter the 2-bar Ready pose</td>
+              </tr>
+              <tr>
+                <td><strong>First arrows appear</strong></td>
+                <td><code>M(StartMadi)</code></td>
+                <td><code>M4</code></td>
+                <td>Row 0 arrows open (1 full bar to type)</td>
+              </tr>
+              <tr>
+                <td><strong>1st Spacebar hit + Dance</strong></td>
+                <td><code>M(StartMadi + 1)</code></td>
+                <td><code>M5</code></td>
+                <td>First Spacebar hit &amp; Row 0 clip (2M)</td>
+              </tr>
+              <tr>
+                <td><strong>Song end (End Madi)</strong></td>
+                <td><code>M(TotalMadi − Crop)</code></td>
+                <td><code>M78</code></td>
+                <td>Finish clip ends here; HUD hides +1M</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="guide-note">Tip: Zooming the waveform to <strong>4×</strong> in Ballroom Converter verifies that the 2-bar Ready zone (<code>M3–M5</code>) closes directly on the first Spacebar marker (<code>M5*</code>). Use <code>Ctrl+Click</code> on any beat to re-lock <code>StartMadi</code>.</p>
+      </section>
+
+      <section class="doc-section" data-reveal id="hello-law" tabindex="-1">
+        <h2>3. Partner-Change Mechanics &amp; The Hello Law</h2>
+        <p>Every Hello row consumes four Madis — identical to two 2-Madi dance rows — keeping both charts locked to the exact same Finish bar.</p>
+        <div class="equation-box">
+          <code>Rows(_s) − Rows(.slk) = H</code>
+          <span>1 Hello ('c') = 4 Madis = two 2-Madi dance rows ('d')</span>
+        </div>
+        <ul class="feature-list">
+          <li><strong>+0.0 bar:</strong> Partners step apart and bow; no arrows appear during this 4-bar break.</li>
+          <li><strong>+0.5 to +1.5 bar:</strong> Pressing <code>Ctrl</code> during the Lucky window awards <strong>+2 Clovers</strong> to your previous partner.</li>
+          <li><strong>+3.5 bar:</strong> Couples finish rotating to their new partner; the next Spacebar hits 6 bars after the previous step.</li>
+          <li><strong>End-of-Song Budget:</strong> Across all 25 official Ballroom songs (<code>kb1001–kb1025</code>), every 2-bar Finish clip completes on or before End Madi (<code>FinishSpace + 2 &lt;= EndMadi</code>, typical +3 bars spare).</li>
+        </ul>
+      </section>
+
+      <section class="doc-section" data-reveal id="sylk-anatomy" tabindex="-1">
+        <h2>4. Required SYLK Structure (CP949)</h2>
+        <p>Ballroom charts require exact CP949 Korean header strings and opening rows <code>Y1–Y5</code> before level 6–9 dance steps begin.</p>
+        <dl class="spec-list">
+          <div class="spec-row"><dt>Y1–Y2</dt><dd>CP949 Korean headers (<code>레벨, 구분, 파일명</code>) + type row</dd></div>
+          <div class="spec-row"><dt>Y3 · <code>b</code></dt><dd>Level 0 — Basic clip played once at song start (<code>M0</code>)</dd></div>
+          <div class="spec-row"><dt>Y4 · <code>l</code></dt><dd>Level 0 — Ready clip looping until <code>StartMadi − 1</code></dd></div>
+          <div class="spec-row"><dt>Y5 · <code>r</code></dt><dd>Level 0 — 2-bar Ready loop closing right on 1st Space</dd></div>
+          <div class="spec-row"><dt>Y6+ · <code>d</code></dt><dd>Level 6–9 — 2-Madi dance phrase + couple animation clip</dd></div>
+          <div class="spec-row"><dt><code>c</code> (<code>.slk</code> only)</dt><dd>Level 6–9 — 4-Madi <code>Hello_M_01</code> / <code>Hello_W_01</code> (never in <code>_s.slk</code>)</dd></div>
+          <div class="spec-row"><dt>Last · <code>f</code></dt><dd>Level 9 — Mandatory Finish row (<code>+30,000</code> score bonus on clean hit)</dd></div>
+        </dl>
+      </section>
+
+      <section class="doc-section" data-reveal id="registry" tabindex="-1">
+        <h2>5. Song Registry (<code>script/ballroommusic.slk</code>)</h2>
+        <p>Registering a Ballroom song requires <strong>12 exact SYLK columns</strong> with floating-point BPM and a bar-based Offset.</p>
+        <div class="guide-table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>Col</th>
+                <th>Header</th>
+                <th>Type</th>
+                <th>Role / Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td><code>artist</code></td><td>string</td><td>Artist name (<code>"audition"</code>)</td></tr>
+              <tr><td>2</td><td><code>music</code></td><td>string</td><td>Display title (<code>"Opera"</code>)</td></tr>
+              <tr><td>3</td><td><code>File</code></td><td>string</td><td>Audio stem + <code>.tbm</code> (<code>kb1010.tbm</code>)</td></tr>
+              <tr><td>4</td><td><code>Style</code></td><td>string</td><td>Lowercase folder (<code>samba..salsa2</code>)</td></tr>
+              <tr><td>5</td><td><code>Chart</code></td><td>string</td><td>Base chart name (no <code>.slk</code> / <code>_s</code>)</td></tr>
+              <tr><td>6</td><td><strong><code>StartMadi</code></strong></td><td>int</td><td><code>FirstSpace − 1</code> (typical <code>4..17</code>)</td></tr>
+              <tr><td>7</td><td><strong><code>Crop</code></strong></td><td>int</td><td>End bars trimmed (<code>0</code> standard)</td></tr>
+              <tr><td>8</td><td><strong><code>BPM</code></strong></td><td>float</td><td>Keep decimals (<code>98.527</code>, <code>105.5</code>)</td></tr>
+              <tr><td>9</td><td><strong><code>Offset</code></strong></td><td>float</td><td><strong>In BARS, never ms!</strong> (<code>0</code> with Silencer)</td></tr>
+              <tr><td>10</td><td><code>Use</code></td><td>int</td><td><code>1</code> = playable, <code>0</code> = hidden</td></tr>
+              <tr><td>11</td><td><code>new</code></td><td>int</td><td>NEW tag (<code>0</code> standard, <code>1</code> new)</td></tr>
+              <tr><td>12</td><td><code>Charter</code></td><td>string</td><td>Charter tag (<code>"Sanya"</code> or <code>""</code>)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="guide-callout">
+          <strong>Critical Pitfall — Offset is Measured in Bars:</strong> Writing milliseconds (e.g. <code>450</code>) into Column 9 shifts the entire chart by 450 bars (~15 minutes). Always trim Beat 0 in <a href="silencer.html">Silencer</a> and keep <code>Offset = 0</code>, or use <strong>Copy ballroommusic.slk Row</strong> in Ballroom Converter v2.1.1.
+        </div>
+      </section>
+
+      <section class="doc-section" data-reveal id="styles" tabindex="-1">
+        <h2>6. Seven Ballroom Styles &amp; Scoring Rules</h2>
+        <p>All <strong>245 official dance moves</strong> are split across 7 style folders with fixed move limits and post-Finish wait bars.</p>
+        <div class="guide-table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>Style Folder</th>
+                <th>Moves</th>
+                <th>Handclap Wait</th>
+                <th>Finish Prefix</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>chacha</code></td><td>37</td><td>3 bars</td><td><code>ballroomfinish_m/w_01..02</code></td></tr>
+              <tr><td><code>jive</code></td><td>30</td><td>3 bars</td><td><code>ballroomfinish_m/w_01..02</code></td></tr>
+              <tr><td><code>paso</code></td><td>22</td><td>3 bars</td><td><code>ballroomfinish_m/w_01..02</code></td></tr>
+              <tr><td><code>rumba</code></td><td>32</td><td>3 bars</td><td><code>ballroomfinish_m/w_01..02</code></td></tr>
+              <tr><td><code>samba</code></td><td>30</td><td>3 bars</td><td><code>ballroomfinish_m/w_01..02</code></td></tr>
+              <tr><td><strong><code>salsa1</code></strong></td><td>49</td><td><strong>4 bars</strong></td><td><code>salsafinish_m/w_01..02</code></td></tr>
+              <tr><td><strong><code>salsa2</code></strong></td><td>45</td><td><strong>4 bars</strong></td><td><code>salsafinish_m/w_01..02</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="feature-list">
+          <li><strong>Shared Arrows &amp; Synchro-Perfect:</strong> Both partners receive identical arrows (length = row level 6–9; no level ladder, Crazy, or Chance). Both Perfect awards <strong>SYNCHRO PERFECT (+1 Clover each)</strong>.</li>
+          <li><strong>Miss Resolution:</strong> 1 Miss triggers <em>Lead the Dance</em> (sitter skips next row); 2 Misses triggers <em>Couple Fail</em> (both skip next row including Finish).</li>
+          <li><strong>King &amp; Queen + Bonus Roulette (2+ Couples):</strong> Highest-clover male &amp; female (&gt;0 clovers) wear the Ballroom costume in lobby &amp; next round. Roulette draws 10 tickets (3 teams: <code>5/3/1/ALL</code>; 2 teams: <code>6/4</code>) paying <code>Team Clovers × 10 Den</code>.</li>
+          <li><strong>Score Multipliers:</strong> Finish Move pays <code>+30,000 pts</code> on clean hit; 8K adds <code>×1.3</code> score and <code>×1.5</code> match Den.</li>
+        </ul>
+      </section>
+
+      <section class="doc-section" data-reveal id="pipeline" tabindex="-1">
+        <h2>7. Six-Step Zero-Desync Production Pipeline</h2>
+        <ol class="workflow-list" role="list">
+          <li class="workflow-step" data-reveal>
+            <span class="workflow-num">01</span>
+            <h3>Prepare Audio in Silencer</h3>
+            <p>Detect float BPM, align Beat 0, lock Start Madi, and export <code>S_&lt;Name&gt;_&lt;BPM&gt;_&lt;Start&gt;_&lt;Total&gt;.ogg</code>.</p>
+          </li>
+          <li class="workflow-step" data-reveal>
+            <span class="workflow-num">02</span>
+            <h3>Load into Ballroom Converter</h3>
+            <p>Drop the Silencer file into v2.1.1 — BPM, Start Madi, and <code>Offset = 0</code> populate automatically.</p>
+          </li>
+          <li class="workflow-step" data-reveal>
+            <span class="workflow-num">03</span>
+            <h3>Verify 1st Space at 4× Zoom</h3>
+            <p>Confirm <code>M(StartMadi + 1)</code> lands on the first Spacebar beat (<code>Ctrl+Click</code> to adjust <code>StartMadi = FirstSpace − 1</code>).</p>
+          </li>
+          <li class="workflow-step" data-reveal>
+            <span class="workflow-num">04</span>
+            <h3>Pick Style &amp; Inspect Hellos</h3>
+            <p>Choose one of the 7 styles, verify 4-bar <code>H 4M</code> blocks in Change ON, and confirm Finish ends before End Madi.</p>
+          </li>
+          <li class="workflow-step" data-reveal>
+            <span class="workflow-num">05</span>
+            <h3>Audit in SLK Split-View</h3>
+            <p>Verify <code>delta = HelloCount</code> rows between <code>&lt;chart&gt;.slk</code> and <code>&lt;chart&gt;_s.slk</code>, then export both CP949 files.</p>
+          </li>
+          <li class="workflow-step" data-reveal>
+            <span class="workflow-num">06</span>
+            <h3>Register in <code>ballroommusic.slk</code></h3>
+            <p>Click <em>Copy ballroommusic.slk Row</em> (12 cols: float BPM, Offset in bars, <code>Use = 1</code>) and playtest in-game.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="doc-section" data-reveal id="pdf-edition" tabindex="-1">
+        <h2>Illustrated PDF Edition (11 Pages)</h2>
+        <ul class="reading-list" role="list">
+          <li>
+            <a class="guide-link" href="ballroom-rulebook.html">
+              <span class="guide-title">Ballroom Charting Rulebook (All 11 Visual Slides)</span>
+              <span class="guide-meta"><span class="badge badge-accent">PDF · 11p</span><span class="guide-arrow" aria-hidden="true">→</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="guide-link" href="ballroom-converter.html">
+              <span class="guide-title">Ballroom Converter Tool Documentation</span>
+              <span class="guide-meta"><span class="badge">v2.1.0</span><span class="guide-arrow" aria-hidden="true">→</span></span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <nav class="doc-pager" aria-label="Guide navigation">
+        <a class="pager-link pager-link--prev" href="guide-piano.html">
+          <span class="pager-label">← Previous Guide</span>
+          <span class="pager-title">Piano Guide</span>
+        </a>
+        <a class="pager-link pager-link--next" href="ballroom-rulebook.html">
+          <span class="pager-label">PDF Edition →</span>
+          <span class="pager-title">Ballroom Rulebook (11p)</span>
+        </a>
+      </nav>
+    </article>
+
+    <aside class="doc-toc" aria-label="On this page">
+      <p class="doc-toc-title">On this page</p>
+      <nav class="doc-toc-nav" aria-label="Page sections">
+        <a href="#file-architecture">1. Dual SYLK Files</a>
+        <a href="#timing-equation">2. StartMadi Equation</a>
+        <a href="#hello-law">3. Hello Law</a>
+        <a href="#sylk-anatomy">4. SYLK Anatomy</a>
+        <a href="#registry">5. Song Registry</a>
+        <a href="#styles">6. Styles &amp; Scoring</a>
+        <a href="#pipeline">7. 6-Step Pipeline</a>
+        <a href="#pdf-edition">PDF Edition (11p)</a>
+      </nav>
+    </aside>
   </div>
-</section>
-
-<section class="section band" id="structure" aria-labelledby="str-h">
-  <div class="container">
-    <div class="section-head">
-      <div><p class="label"><b>01</b> · How a Ballroom Chart Works</p><h2 id="str-h">Every step spans two measures of music.</h2></div>
-      <p>Getting Ballroom pacing right starts with counting measures accurately from your song's BPM and downbeat offset.</p>
-    </div>
-
-    <ol class="spec">
-      <li><span class="n">01</span><h3>Calibrate BPM &amp; Beat Offset first</h3><p>Because Ballroom steps trigger strictly in 2-measure blocks, even a slight BPM drift shifts the partner poses off-beat later in the song. Measure the true BPM across the chorus before generating moves.</p></li>
-      <li><span class="n">02</span><h3>Set Intro Measures (4–17 bars)</h3><p>Count how many empty measures the track needs before the main groove begins. Standard songs use between <strong>4 and 17 intro measures</strong> so the dancers enter cleanly on the first main verse.</p></li>
-      <li><span class="n">03</span><h3>Open with Basic &amp; Ready Poses</h3><p>Every sequence begins with the three opening poses (Basic Pose &rarr; Left Ready &rarr; Right Ready) before entering the main Level 6–9 choreography rounds.</p></li>
-      <li><span class="n">04</span><h3>Progress in 6-Step Blocks (Lv 6 &rarr; 7 &rarr; 8 &rarr; 9)</h3><p>Steps advance in clean blocks of six—climbing from Level 6 through Level 9 and cycling back—and conclude with a single <strong>Finale</strong> move timed so it completes right before the song ends.</p></li>
-    </ol>
-  </div>
-</section>
-
-<section class="section" id="styles" aria-labelledby="styles-h">
-  <div class="container">
-    <div class="section-head">
-      <div><p class="label"><b>02</b> · The 7 Dance Styles</p><h2 id="styles-h">Pick the choreography pool that fits the song's feel.</h2></div>
-      <p>Each dance style brings its own animation pool size and Finale flourish. Match the style to the rhythm and tempo of your song.</p>
-    </div>
-
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Dance Style</th><th>Move Variety Pool</th><th>Musical Feel &amp; Charting Fit</th></tr></thead>
-        <tbody>
-          <tr><td><strong>Cha Cha Cha</strong></td><td>37 moves</td><td>Playful mid-tempo grooves, crisp syncopated pop, Latin funk</td></tr>
-          <tr><td><strong>Jive</strong></td><td>30 moves</td><td>Upbeat swing, bouncy fast rock/pop tempos</td></tr>
-          <tr><td><strong>Paso Doble</strong></td><td>22 moves</td><td>Dramatic orchestral, marches, bold minor-key tracks</td></tr>
-          <tr><td><strong>Rumba</strong></td><td>32 moves</td><td>Slow to mid-tempo romantic ballads and smooth R&amp;B</td></tr>
-          <tr><td><strong>Salsa 1</strong></td><td>49 moves</td><td>Vibrant Latin horns, high variety, energetic partner turns</td></tr>
-          <tr><td><strong>Salsa 2</strong></td><td>45 moves</td><td>Alternative energetic Salsa choreography &amp; spin variations</td></tr>
-          <tr><td><strong>Samba</strong></td><td>30 moves</td><td>Rolling carnival basslines, bright summer dance beats</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<section class="section band" id="checklist" aria-labelledby="check-h">
-  <div class="container">
-    <div class="section-head">
-      <div><p class="label"><b>03</b> · Final Check</p><h2 id="check-h">Pre-test Ballroom checklist.</h2></div>
-      <p>Confirm these details before testing your chart in-game.</p>
-    </div>
-
-    <div class="guide-panel">
-      <ul class="guide-checklist">
-        <li>BPM and song offset stay dead-on across the entire track length.</li>
-        <li>Intro measure count lands your first Level 6 move cleanly on Beat 1 of the verse.</li>
-        <li>Step count leaves enough room at the end of the track for the Finale move without cutting short.</li>
-        <li>Chosen dance style matches the tempo and energy of the audio.</li>
-      </ul>
-    </div>
-
-    <div style="margin-top:32px;">
-      <p class="label">Continue reading · All Charting Guides</p>
-      <div class="guide-switcher">
-        <a class="btn btn-sm" href="guide-beatup.html">BeatUp Guide</a>
-        <a class="btn btn-sm" href="guide-shooting-star.html">Shooting Star Guide</a>
-        <a class="btn btn-sm" href="guide-onetwo-party.html">One-Two Party Guide</a>
-        <a class="btn btn-sm" href="guide-piano.html">Piano Guide</a>
-        <a class="btn btn-sm" href="guide-ballroom.html" aria-current="page">Ballroom Guide</a>
-      </div>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer class="site-footer">
@@ -175,6 +376,7 @@ try {
     </div>
   </div>
 </footer>
+
 <script src="js/app.js" defer></script>
 <script src="js/i18n.js" defer></script>
 </body>

@@ -689,7 +689,16 @@
     'Rust + Tauri 2 Liquid Glass audio studio with inline 60 FPS waveform timing and EBU R128 LUFS.': 'Rust + Tauri 2 液态玻璃音频工作台，内置 60 FPS 波形对齐与 EBU R128 响度标准化。',
     'Liquid Glass Ballroom SLK studio with Moonlight Jade themes, 60 FPS waveform, and Silencer DSP.': '液态玻璃 Ballroom SLK 工作台，内置月光翡翠主题、60 FPS 波形与 Silencer DSP。',
     'Five-mode chart converter and SLK-to-SSC revert utility with unified suite icon.': '五模式谱面转换器与 SLK 转 SSC 还原工具，配备统一套件图标。',
-    'Liquid Glass 3D avatar stage engine with 131 clips, .otp projects, and 1000 FPS D3D11 playback.': '液态玻璃 3D 角色舞台引擎，内置 131 段动作、.otp 工程与 1000 FPS D3D11 播放。'
+    'Liquid Glass 3D avatar stage engine with 131 clips, .otp projects, and 1000 FPS D3D11 playback.': '液态玻璃 3D 角色舞台引擎，内置 131 段动作、.otp 工程与 1000 FPS D3D11 播放。',
+    'Ballroom Charting Rulebook': 'Ballroom 制谱规则手册',
+    'PDF · 11p': 'PDF · 11页',
+    'PDF · 11 Pages': 'PDF · 11页',
+    'Download / Open PDF ↗': '下载 / 打开 PDF ↗',
+    'Open 11-Page Rulebook (PDF Slides) →': '打开 11 页规则手册（PDF 图文页）→',
+    'Read Web Reference →': '阅读网页版参考 →',
+    'Download PDF ↗': '下载 PDF ↗',
+    'Click image to enlarge': '点击图片放大查看',
+    'Close image preview': '关闭图片预览'
   };
 
   var titles = {
@@ -710,6 +719,7 @@
     'guide-onetwo-party.html': 'One-Two Party 制谱指南 — Engine Launcher',
     'guide-piano.html': 'Piano 制谱指南 — Engine Launcher',
     'guide-ballroom.html': 'Ballroom 制谱指南 — Engine Launcher',
+    'ballroom-rulebook.html': 'Ballroom 制谱规则手册 (PDF · 11页) — Engine Launcher',
     'privacy.html': '隐私说明 — Engine Launcher'
   };
   var textNodes = [];

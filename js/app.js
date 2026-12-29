@@ -121,13 +121,12 @@
   }
 
   function getRenderedScheme() {
-    return getStoredScheme() || (darkQuery.matches ? 'dark' : 'light');
+    return getStoredScheme() || 'dark';
   }
 
   function applySchemeMeta(stored) {
-    var content = stored === 'light' || stored === 'dark' ? stored : 'light dark';
-    if (schemeMeta) schemeMeta.setAttribute('content', content);
-    var resolved = stored || (darkQuery.matches ? 'dark' : 'light');
+    var resolved = stored === 'light' || stored === 'dark' ? stored : 'dark';
+    if (schemeMeta) schemeMeta.setAttribute('content', resolved);
     var isDark = resolved === 'dark';
     document.documentElement.setAttribute('data-theme', resolved);
     document.documentElement.style.colorScheme = resolved;
@@ -138,10 +137,6 @@
 
   applySchemeMeta(getStoredScheme());
 
-  darkQuery.addEventListener('change', function () {
-    if (!getStoredScheme()) applySchemeMeta(null);
-  });
-
   window.addEventListener('storage', function (e) {
     if (e.key === 'color-scheme') applySchemeMeta(getStoredScheme());
   });
@@ -150,21 +145,15 @@
     sw.addEventListener('click', function (e) {
       e.stopPropagation();
       var target = getRenderedScheme() === 'dark' ? 'light' : 'dark';
-      var system = darkQuery.matches ? 'dark' : 'light';
 
       sw.classList.add('is-morphing');
       setTimeout(function () { sw.classList.remove('is-morphing'); }, 220);
 
       var commit = function () {
         try {
-          if (target === system) {
-            localStorage.removeItem('color-scheme');
-            applySchemeMeta(null);
-          } else {
-            localStorage.setItem('color-scheme', target);
-            applySchemeMeta(target);
-          }
-        } catch (e) {
+          localStorage.setItem('color-scheme', target);
+          applySchemeMeta(target);
+        } catch (err) {
           applySchemeMeta(target);
         }
       };
@@ -604,22 +593,37 @@
     });
   });
 
-  /* 7. Native Scroll-Snap Looping Carousel (assets/karussel/*.png) */
+  /* 7. 3D Wheel / Coverflow Showcase Carousel (assets/karussel/*.png)
+        - Main active screenshot centered at full scale; neighbor screenshots
+          arranged around a smooth 3D circular wheel left and right
+        - Smooth 3D shrink/grow rotation on Prev/Next, side-card click, dots,
+          keyboard arrows, or horizontal touch swipe
+        - Live DOM caption dock preserves i18n.js & Stable/Beta channel sync */
   document.querySelectorAll('[data-carousel]').forEach(function (root) {
+    var stage = root.querySelector('.carousel-stage');
     var track = root.querySelector('.carousel-track');
-    var slides = Array.from(track ? track.children : []);
+    var slides = Array.from(track ? track.querySelectorAll('.carousel-slide') : []);
     var prevBtn = root.querySelector('[data-direction="previous"]');
     var nextBtn = root.querySelector('[data-direction="next"]');
     var markersWrap = root.querySelector('.carousel-markers');
     var statusEl = root.querySelector('[role="status"]');
     var counterEl = root.querySelector('.carousel-counter');
 
-    if (!track || slides.length === 0) return;
+    if (!stage || !track || slides.length === 0) return;
 
-    var canLoop = slides.length >= 3;
-    if (canLoop && !(window.CSS && CSS.supports && CSS.supports('order: sibling-count()'))) {
-      track.style.setProperty('--children-count', String(slides.length));
+    // Move live <figcaption> elements into stationary frosted-glass dock below 3D wheel
+    var captionDock = root.querySelector('.carousel-caption-dock');
+    if (!captionDock) {
+      captionDock = document.createElement('div');
+      captionDock.className = 'carousel-caption-dock';
+      stage.insertAdjacentElement('afterend', captionDock);
     }
+
+    var captions = slides.map(function (slide) {
+      var cap = slide.querySelector('.carousel-caption');
+      if (cap) captionDock.appendChild(cap);
+      return cap;
+    });
 
     var markers = [];
     if (markersWrap) {
@@ -634,186 +638,329 @@
       });
     }
 
-    var settledIndex = 0;
-    var lastMarkerIndex = -1;
-    var pendingTarget = null;
-    var pendingFromScroll = null;
-    var queuedDir = 0;
-    var rafId = 0;
-    var settleTimer = 0;
+    var count = slides.length;
+    var activeIndex = 0;
+    var prevDeltas = new Array(count);
 
-    function getVisualOrder() {
-      return slides.slice().sort(function (a, b) {
-        return a.offsetLeft - b.offsetLeft;
-      });
+    function signedDelta(idx, center) {
+      var d = (idx - center) % count;
+      if (d < 0) d += count;
+      if (d > Math.floor(count / 2)) d -= count;
+      return d;
     }
 
-    function getNearestIndex() {
-      var center = track.scrollLeft + track.clientWidth / 2;
-      var bestIdx = 0;
-      var bestDist = Infinity;
+    function deltaToPos(d) {
+      if (d === 0) return '0';
+      if (d === -1 || d === 1 || d === -2 || d === 2 || d === -3 || d === 3) return String(d);
+      return 'back';
+    }
+
+    function renderWheel(targetIdx, announce) {
+      var norm = ((targetIdx % count) + count) % count;
+      activeIndex = norm;
+
       slides.forEach(function (slide, i) {
-        var sc = slide.offsetLeft + slide.offsetWidth / 2;
-        var d = Math.abs(sc - center);
-        if (d < bestDist) {
-          bestDist = d;
-          bestIdx = i;
-        }
-      });
-      return bestIdx;
-    }
+        var nextD = signedDelta(i, activeIndex);
+        var prevD = prevDeltas[i];
+        var wrapsAcrossRear = typeof prevD === 'number' && Math.abs(nextD - prevD) > 2;
 
-    function syncMarkers(idx) {
-      if (idx === lastMarkerIndex) return;
-      lastMarkerIndex = idx;
+        if (wrapsAcrossRear) {
+          slide.classList.add('is-no-transition');
+        }
+
+        slide.setAttribute('data-pos', deltaToPos(nextD));
+        slide.setAttribute('aria-hidden', nextD === 0 ? 'false' : 'true');
+
+        // Eager-load visible flanking screenshots in the 3D wheel immediately
+        if (Math.abs(nextD) <= 2) {
+          var img = slide.querySelector('img');
+          if (img && img.getAttribute('loading') === 'lazy') {
+            img.setAttribute('loading', 'eager');
+          }
+        }
+
+        if (wrapsAcrossRear) {
+          void slide.offsetWidth;
+          requestAnimationFrame(function () {
+            slide.classList.remove('is-no-transition');
+          });
+        }
+
+        prevDeltas[i] = nextD;
+      });
+
+      captions.forEach(function (cap, i) {
+        if (!cap) return;
+        var isActive = i === activeIndex;
+        cap.classList.toggle('is-active', isActive);
+        cap.setAttribute('aria-hidden', isActive ? 'false' : 'true');
+      });
+
       markers.forEach(function (m, i) {
-        if (i === idx) m.setAttribute('aria-current', 'true');
+        if (i === activeIndex) m.setAttribute('aria-current', 'true');
         else m.removeAttribute('aria-current');
       });
+
       if (counterEl) {
-        counterEl.textContent = String(idx + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+        counterEl.textContent = String(activeIndex + 1).padStart(2, '0') + ' / ' + String(count).padStart(2, '0');
+      }
+
+      if (announce && statusEl) {
+        var name = slides[activeIndex].getAttribute('data-slide-title') || ('Slide ' + (activeIndex + 1));
+        statusEl.textContent = name + ' (' + (activeIndex + 1) + ' of ' + count + ')';
       }
     }
 
-    function applyParking(idx, skipLock) {
-      if (!canLoop) return;
-      var anchor = slides[idx];
-      if (!anchor) return;
-      var before = anchor.offsetLeft;
-      var prevBehavior = track.style.scrollBehavior;
-
-      track.style.scrollSnapType = 'none';
-      track.style.scrollBehavior = 'auto';
-      if (!skipLock) track.style.overflowX = 'hidden';
-
-      if (idx === null) track.style.removeProperty('--current');
-      else track.style.setProperty('--current', String(idx));
-
-      var after = anchor.offsetLeft;
-      if (after !== before) {
-        track.scrollLeft += (after - before);
-      }
-
-      track.style.scrollSnapType = '';
-      track.style.scrollBehavior = prevBehavior;
-
-      if (!skipLock) {
-        requestAnimationFrame(function () {
-          requestAnimationFrame(function () {
-            track.style.overflowX = '';
-          });
-        });
-      }
-    }
-
-    function scrollToSlideElement(slide) {
-      var targetLeft = slide.offsetLeft - (track.clientWidth - slide.offsetWidth) / 2;
-      track.scrollTo({
-        left: targetLeft,
-        behavior: reducedMotion.matches ? 'auto' : 'smooth'
-      });
+    function goToSlide(idx, announce) {
+      var norm = ((idx % count) + count) % count;
+      if (norm === activeIndex && typeof prevDeltas[0] === 'number') return;
+      renderWheel(norm, announce);
     }
 
     function step(dir) {
-      if (pendingTarget !== null && track.style.getPropertyValue('--current') === '') {
-        queuedDir = dir;
-        return;
-      }
-      var currentIdx = pendingTarget !== null ? pendingTarget : getNearestIndex();
-      var visual = getVisualOrder();
-      var vPos = visual.indexOf(slides[currentIdx]);
-      var nextVisual = visual[vPos + dir];
-      if (!nextVisual) return;
-      var targetIdx = slides.indexOf(nextVisual);
-      pendingTarget = targetIdx;
-      pendingFromScroll = Math.round(track.scrollLeft);
-      syncMarkers(targetIdx);
-      scrollToSlideElement(nextVisual);
-    }
-
-    function goToSlide(idx, fromMarker) {
-      if (idx === getNearestIndex() && pendingTarget === null) return;
-      if (fromMarker && canLoop) {
-        var cur = getNearestIndex();
-        applyParking(null, true);
-        var anchor = slides[cur];
-        if (anchor) {
-          var targetLeftNow = anchor.offsetLeft - (track.clientWidth - anchor.offsetWidth) / 2;
-          track.scrollTo({ left: targetLeftNow, behavior: 'auto' });
-        }
-      }
-      pendingTarget = idx;
-      pendingFromScroll = Math.round(track.scrollLeft);
-      syncMarkers(idx);
-      scrollToSlideElement(slides[idx]);
-    }
-
-    function onSettled(silent) {
-      var curScroll = Math.round(track.scrollLeft);
-      if (pendingTarget !== null && pendingFromScroll !== null && curScroll === pendingFromScroll && !reducedMotion.matches) {
-        return;
-      }
-      var idx = getNearestIndex();
-      var changed = idx !== settledIndex;
-      settledIndex = idx;
-      pendingTarget = null;
-      pendingFromScroll = null;
-
-      syncMarkers(idx);
-      if (canLoop) applyParking(idx, queuedDir !== 0);
-
-      if (!silent && changed && statusEl) {
-        var name = slides[idx].getAttribute('data-slide-title') || ('Slide ' + (idx + 1));
-        statusEl.textContent = name + ' (' + (idx + 1) + ' of ' + slides.length + ')';
-      }
-
-      if (queuedDir !== 0) {
-        var replay = queuedDir;
-        queuedDir = 0;
-        step(replay);
-      }
+      renderWheel(activeIndex + dir, true);
     }
 
     if (prevBtn) prevBtn.addEventListener('click', function () { step(-1); });
     if (nextBtn) nextBtn.addEventListener('click', function () { step(1); });
 
-    track.addEventListener('scroll', function () {
-      if (pendingTarget === null && !rafId) {
-        rafId = requestAnimationFrame(function () {
-          rafId = 0;
-          syncMarkers(getNearestIndex());
-        });
+    // Touch / pointer horizontal swipe gesture on 3D stage
+    var dragStartX = 0;
+    var dragStartY = 0;
+    var dragging = false;
+    var suppressClick = false;
+
+    track.addEventListener('pointerdown', function (e) {
+      if (e.button && e.button !== 0) return;
+      dragStartX = e.clientX;
+      dragStartY = e.clientY;
+      dragging = true;
+      suppressClick = false;
+    }, { passive: true });
+
+    track.addEventListener('pointerup', function (e) {
+      if (!dragging) return;
+      dragging = false;
+      var dx = e.clientX - dragStartX;
+      var dy = e.clientY - dragStartY;
+      if (Math.abs(dx) >= 16) suppressClick = true;
+      if (Math.abs(dx) >= 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        step(dx < 0 ? 1 : -1);
       }
-      if (!('onscrollend' in window)) {
-        clearTimeout(settleTimer);
-        settleTimer = setTimeout(function () { onSettled(false); }, 140);
+      if (suppressClick) {
+        setTimeout(function () { suppressClick = false; }, 120);
       }
     }, { passive: true });
 
-    if ('onscrollend' in window) {
-      track.addEventListener('scrollend', function () { onSettled(false); });
-    }
+    track.addEventListener('pointercancel', function () {
+      dragging = false;
+    }, { passive: true });
 
-    syncMarkers(0);
-    if (canLoop) applyParking(0, true);
-
-    if ('ResizeObserver' in window) {
-      var lastTrackW = track.clientWidth;
-      var trackRo = new ResizeObserver(function () {
-        var nextW = track.clientWidth;
-        if (Math.abs(nextW - lastTrackW) < 2) return;
-        lastTrackW = nextW;
-        var activeSlide = slides[settledIndex];
-        if (activeSlide) {
-          var prevBehavior = track.style.scrollBehavior;
-          track.style.scrollBehavior = 'auto';
-          track.scrollLeft = activeSlide.offsetLeft - (track.clientWidth - activeSlide.offsetWidth) / 2;
-          track.style.scrollBehavior = prevBehavior;
+    // Clicking flanking 3D cards rotates them to center; clicking active center card opens zoom lightbox
+    slides.forEach(function (slide, idx) {
+      slide.addEventListener('click', function () {
+        if (suppressClick) return;
+        if (idx !== activeIndex) {
+          goToSlide(idx, true);
+        } else if (typeof openLightbox === 'function') {
+          var gallery = slides.map(function (s) {
+            var img = s.querySelector('img');
+            return {
+              src: img ? img.getAttribute('src') : '',
+              alt: img ? (img.getAttribute('alt') || '') : '',
+              title: s.getAttribute('data-slide-title') || (img ? img.getAttribute('alt') : '') || ''
+            };
+          });
+          openLightbox(gallery, idx);
         }
       });
-      trackRo.observe(track);
-    }
+    });
+
+    // Keyboard navigation when carousel stage has focus
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        step(-1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        step(1);
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        goToSlide(0, true);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        goToSlide(count - 1, true);
+      }
+    });
+
+    renderWheel(0, false);
   });
+
+  /* 7b. Native <dialog> Fullscreen Image Zoom Lightbox (Carousel, Tool Docs, Guides & Rulebook) */
+  var lbDialog = null;
+  var lbImg = null;
+  var lbCap = null;
+  var lbCounter = null;
+  var lbPrev = null;
+  var lbNext = null;
+  var lbItems = [];
+  var lbIndex = 0;
+
+  function ensureLightbox() {
+    if (lbDialog) return;
+    lbDialog = document.createElement('dialog');
+    lbDialog.className = 'img-lightbox';
+    lbDialog.setAttribute('aria-label', 'Image preview');
+
+    var frame = document.createElement('div');
+    frame.className = 'img-lightbox-frame';
+
+    var stage = document.createElement('div');
+    stage.className = 'img-lightbox-stage';
+    lbImg = document.createElement('img');
+    lbImg.className = 'img-lightbox-img';
+    lbImg.alt = '';
+    stage.appendChild(lbImg);
+
+    var bar = document.createElement('div');
+    bar.className = 'img-lightbox-bar';
+
+    lbCap = document.createElement('span');
+    lbCap.className = 'img-lightbox-caption';
+
+    var actions = document.createElement('div');
+    actions.className = 'img-lightbox-actions';
+
+    lbCounter = document.createElement('span');
+    lbCounter.className = 'img-lightbox-counter';
+
+    lbPrev = document.createElement('button');
+    lbPrev.type = 'button';
+    lbPrev.className = 'img-lightbox-btn';
+    lbPrev.setAttribute('aria-label', 'Previous image');
+    lbPrev.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>';
+
+    lbNext = document.createElement('button');
+    lbNext.type = 'button';
+    lbNext.className = 'img-lightbox-btn';
+    lbNext.setAttribute('aria-label', 'Next image');
+    lbNext.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>';
+
+    var closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'img-lightbox-btn';
+    closeBtn.setAttribute('aria-label', 'Close image preview');
+    closeBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+
+    actions.appendChild(lbCounter);
+    actions.appendChild(lbPrev);
+    actions.appendChild(lbNext);
+    actions.appendChild(closeBtn);
+    bar.appendChild(lbCap);
+    bar.appendChild(actions);
+    frame.appendChild(stage);
+    frame.appendChild(bar);
+    lbDialog.appendChild(frame);
+    document.body.appendChild(lbDialog);
+
+    function stepLb(dir) {
+      if (lbItems.length < 2) return;
+      lbIndex = ((lbIndex + dir) % lbItems.length + lbItems.length) % lbItems.length;
+      renderLightbox();
+    }
+
+    lbPrev.addEventListener('click', function () { stepLb(-1); });
+    lbNext.addEventListener('click', function () { stepLb(1); });
+    closeBtn.addEventListener('click', function () {
+      if (typeof lbDialog.close === 'function') lbDialog.close();
+      else lbDialog.removeAttribute('open');
+    });
+
+    lbDialog.addEventListener('click', function (e) {
+      if (e.target === lbDialog) {
+        if (typeof lbDialog.close === 'function') lbDialog.close();
+        else lbDialog.removeAttribute('open');
+      }
+    });
+
+    lbDialog.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); stepLb(-1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); stepLb(1); }
+    });
+  }
+
+  function renderLightbox() {
+    var item = lbItems[lbIndex];
+    if (!item || !lbImg) return;
+    lbImg.src = item.src;
+    lbImg.alt = item.alt || item.title || '';
+    if (lbCap) lbCap.textContent = item.title || item.alt || '';
+    var multi = lbItems.length > 1;
+    if (lbPrev) lbPrev.hidden = !multi;
+    if (lbNext) lbNext.hidden = !multi;
+    if (lbCounter) {
+      lbCounter.hidden = !multi;
+      if (multi) {
+        lbCounter.textContent = String(lbIndex + 1).padStart(2, '0') + ' / ' + String(lbItems.length).padStart(2, '0');
+      }
+    }
+  }
+
+  function openLightbox(items, startIdx) {
+    if (!items || items.length === 0) return;
+    ensureLightbox();
+    lbItems = items;
+    lbIndex = Math.max(0, Math.min(startIdx || 0, items.length - 1));
+    renderLightbox();
+    if (typeof lbDialog.showModal === 'function') {
+      if (!lbDialog.open) lbDialog.showModal();
+    } else {
+      lbDialog.setAttribute('open', '');
+    }
+  }
+
+  // Bind click-to-zoom on all standalone doc screenshots (.doc-media img)
+  document.querySelectorAll('.doc-media img').forEach(function (img) {
+    img.setAttribute('tabindex', '0');
+    img.setAttribute('role', 'button');
+    img.setAttribute('title', 'Click image to enlarge');
+    function openSingle() {
+      var fig = img.closest('figure');
+      var capEl = fig && fig.querySelector('figcaption');
+      openLightbox([{
+        src: img.getAttribute('src') || '',
+        alt: img.getAttribute('alt') || '',
+        title: (capEl && capEl.textContent.trim()) || img.getAttribute('alt') || ''
+      }], 0);
+    }
+    img.addEventListener('click', openSingle);
+    img.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openSingle(); }
+    });
+  });
+
+  // Bind gallery click-to-zoom on multi-slide rulebook pages (.rulebook-slide img)
+  var rulebookImgs = Array.from(document.querySelectorAll('.rulebook-slide img'));
+  if (rulebookImgs.length > 0) {
+    var rbGallery = rulebookImgs.map(function (img) {
+      var fig = img.closest('figure');
+      var t = fig && fig.querySelector('.rulebook-slide-title');
+      return {
+        src: img.getAttribute('src') || '',
+        alt: img.getAttribute('alt') || '',
+        title: (t && t.textContent.trim()) || img.getAttribute('alt') || ''
+      };
+    });
+    rulebookImgs.forEach(function (img, idx) {
+      img.setAttribute('tabindex', '0');
+      img.setAttribute('role', 'button');
+      img.setAttribute('title', 'Click image to enlarge');
+      img.addEventListener('click', function () { openLightbox(rbGallery, idx); });
+      img.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(rbGallery, idx); }
+      });
+    });
+  }
 
   /* 8. Subtle, Ultra-Fluid Staggered Scroll Reveals (Native CSS view() primary, IO fallback) */
   var supportsViewTimeline = window.CSS && CSS.supports && CSS.supports('(animation-timeline: view()) and (animation-range: entry)');

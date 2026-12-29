@@ -1,21 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark light">
 <script>
 try {
   var s = localStorage.getItem('color-scheme');
-  if (s === 'light' || s === 'dark') {
-    document.querySelector('meta[name="color-scheme"]').content = s;
-  }
+  var t = (s === 'light' || s === 'dark') ? s : 'dark';
+  document.documentElement.setAttribute('data-theme', t);
+  document.documentElement.style.colorScheme = t;
+  var m = document.querySelector('meta[name="color-scheme"]');
+  if (m) m.content = t;
 } catch (e) {}
 </script>
 <title>Engine Launcher v1.6.1.0 — Engine Launcher</title>
 <meta name="description" content="Engine Launcher v1.6.1.0 (Rust + Tauri 2): Liquid Glass Windows desktop hub with Update All, Moonlight Jade themes, Stable &amp; Beta release channels, Compact List View, and Ctrl+K Search.">
 <link rel="canonical" href="https://web.beatupengine.workers.dev/engine-launcher">
-<link rel="icon" type="image/png" href="assets/web/icons/el.png">
+<link rel="icon" type="image/png" href="assets/web/brand/favicon-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" href="assets/web/brand/favicon-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="assets/web/brand/favicon-dark.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/web/brand/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Engine Launcher">
 <meta property="og:title" content="Engine Launcher v1.6.1.0 — Engine Launcher">
@@ -31,18 +36,17 @@ try {
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="/">
-      <img src="assets/web/icons/el.png" alt="" width="24" height="24">
-      <span data-en="Home" data-zh="首页">Home</span>
+    <a class="brand brand--icon" href="/" aria-label="Home" title="Home">
+      <img src="assets/web/brand/brand-icon.png" alt="" width="28" height="28">
     </a>
 
     <nav class="site-nav" aria-label="Primary">
-      <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu">
         <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
         <span data-en="Menu" data-zh="菜单">Menu</span>
       </button>
 
-      <ul class="site-menu" id="site-menu" popover="auto">
+      <ul class="site-menu" id="site-menu">
         <li><a href="/#engines" data-en="Engines" data-zh="引擎">Engines</a></li>
         <li><a href="/#tools-list" data-en="Tools" data-zh="工具">Tools</a></li>
         <li><a href="engine-launcher.html" aria-current="page" data-en="Launcher" data-zh="启动器">Launcher</a></li>
@@ -56,7 +60,7 @@ try {
             <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false" lang="zh-Hans">中文</button>
           </div>
 
-          <button type="button" class="liquid-theme-switch" role="switch" aria-checked="false" aria-label="Toggle dark mode">
+          <button type="button" class="liquid-theme-switch" role="switch" aria-checked="true" aria-label="Toggle dark mode">
             <span class="switch-icon switch-icon--sun" aria-hidden="true">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
             </span>

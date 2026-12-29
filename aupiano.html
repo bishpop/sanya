@@ -1,25 +1,30 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark light">
 <script>
 try {
   var s = localStorage.getItem('color-scheme');
-  if (s === 'light' || s === 'dark') {
-    document.querySelector('meta[name="color-scheme"]').content = s;
-  }
+  var t = (s === 'light' || s === 'dark') ? s : 'dark';
+  document.documentElement.setAttribute('data-theme', t);
+  document.documentElement.style.colorScheme = t;
+  var m = document.querySelector('meta[name="color-scheme"]');
+  if (m) m.content = t;
 } catch (e) {}
 </script>
 <title>AuPiano v2.2.1 Beta — Engine Launcher</title>
-<meta name="description" content="AuPiano v2.2.1 Beta (Rust + Tauri 2, Stable v1.1.0 C++17): 4K/8K Audition Piano Mode engine with Bento Hub, 1:1 Play Mode, 153 classic textures, Base64 audio, and byte-exact CP949 SYLK.">
+<meta name="description" content="AuPiano v2.2.1 Beta (Stable v1.1.0): 4K, 6K, and 8K piano chart editor and playback engine with live keyboard recording, BPM-synced waveform, chart audit, and CP949 .slk/.ssc/.sm support.">
 <link rel="canonical" href="https://web.beatupengine.workers.dev/aupiano">
-<link rel="icon" type="image/png" href="assets/web/icons/el.png">
+<link rel="icon" type="image/png" href="assets/web/brand/favicon-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" href="assets/web/brand/favicon-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="assets/web/brand/favicon-dark.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/web/brand/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Engine Launcher">
 <meta property="og:title" content="AuPiano v2.2.1 Beta — Engine Launcher">
-<meta property="og:description" content="Rust + Tauri 2 Beta (v2.2.1) &amp; C++17 Stable (v1.1.0) piano rhythm engine with Bento Hub, 1:1 Play Mode, 153 classic textures, and byte-exact CP949 SYLK export.">
+<meta property="og:description" content="4K, 6K, and 8K piano chart editor and 1:1 playback engine with live recording, waveform sync, chart audit, and CP949 .slk/.ssc/.sm support.">
 <meta property="og:image" content="https://web.beatupengine.workers.dev/assets/web/og-home.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,18 +36,17 @@ try {
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="/">
-      <img src="assets/web/icons/el.png" alt="" width="24" height="24">
-      <span data-en="Home" data-zh="首页">Home</span>
+    <a class="brand brand--icon" href="/" aria-label="Home" title="Home">
+      <img src="assets/web/brand/brand-icon.png" alt="" width="28" height="28">
     </a>
 
     <nav class="site-nav" aria-label="Primary">
-      <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu">
         <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
         <span data-en="Menu" data-zh="菜单">Menu</span>
       </button>
 
-      <ul class="site-menu" id="site-menu" popover="auto">
+      <ul class="site-menu" id="site-menu">
         <li><a href="/#engines" data-en="Engines" data-zh="引擎">Engines</a></li>
         <li><a href="/#tools-list" data-en="Tools" data-zh="工具">Tools</a></li>
         <li><a href="engine-launcher.html" data-en="Launcher" data-zh="启动器">Launcher</a></li>
@@ -56,7 +60,7 @@ try {
             <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false" lang="zh-Hans">中文</button>
           </div>
 
-          <button type="button" class="liquid-theme-switch" role="switch" aria-checked="false" aria-label="Toggle dark mode">
+          <button type="button" class="liquid-theme-switch" role="switch" aria-checked="true" aria-label="Toggle dark mode">
             <span class="switch-icon switch-icon--sun" aria-hidden="true">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
             </span>
@@ -104,33 +108,33 @@ try {
             <button type="button" class="channel-btn is-active" data-channel="beta" aria-pressed="true"><span class="channel-dot" aria-hidden="true"></span><span data-en="Beta" data-zh="测试版">Beta</span></button>
           </div>
         </div>
-        <p class="doc-summary" data-ch-stable-en="C++17 1000 FPS 4K/8K piano engine with Frosted Liquid Glass UI and Launcher theme sync." data-ch-beta-en="Rust + Tauri 2 rewrite with Bento Hub, 1:1 Play Mode, 153 classic textures, and byte-exact CP949 SYLK." data-ch-stable-zh="C++17 1000 FPS 4K/8K 钢琴引擎，配磨砂液态玻璃界面与启动器主题同步。" data-ch-beta-zh="Rust + Tauri 2 重构版，集成 Bento 中心、1:1 游玩模式、153 张经典贴图与字节级 CP949 SYLK。">Rust + Tauri 2 rewrite with Bento Hub, 1:1 Play Mode, 153 classic textures, and byte-exact CP949 SYLK.</p>
+        <p class="doc-summary" data-ch-stable-en="Native C++17 1000 FPS 4K/8K piano chart editor and playback engine with live recording and lossless .slk export." data-ch-beta-en="4K, 6K, and 8K piano chart editor and 1:1 playback engine with live recording, waveform sync, chart audit, and CP949 .slk/.ssc/.sm support." data-ch-stable-zh="原生 C++17 1000 FPS 4K/8K 钢琴制谱与播放引擎，支持实时录制与无损 .slk 导出。" data-ch-beta-zh="4K/6K/8K 钢琴制谱编辑器与 1:1 播放引擎，支持实时录制、波形对齐、谱面校验与 CP949 .slk/.ssc/.sm。">4K, 6K, and 8K piano chart editor and 1:1 playback engine with live recording, waveform sync, chart audit, and CP949 .slk/.ssc/.sm support.</p>
       </header>
 
       <figure class="doc-media">
-        <img src="assets/karussel/aupiano.png" alt="AuPiano v2.2.1 Beta screenshot" width="1400" height="880" fetchpriority="high" decoding="async">
-        <figcaption>4K, 6K, and 8K piano playback, live Record mode, classic skin textures, and byte-exact CP949 .slk chart editor.</figcaption>
+        <img src="assets/karussel/aupiano.png" alt="AuPiano v2.2.1 Beta screenshot" width="1382" height="862" fetchpriority="high" decoding="async">
+        <figcaption>AuPiano Chart Studio: 4K/6K/8K grid editor, 1/4–1/16 snap controls, live Record/Assist/Metronome, and instant Audit.</figcaption>
       </figure>
 
       <section class="doc-section" data-reveal id="what-it-does" tabindex="-1">
         <h2>What it does</h2>
         <div class="doc-channel-panel" data-channel="beta">
-          <p>AuPiano <code>v2.2.1 BETA</code> is a complete Rust + Tauri 2 Liquid Glass rebuild with a Bento Engine Hub, 1:1 Play Mode (<code>READY / 3-2-1-START</code> countdown, <code>S+..F</code> result screen, <code>−150..+150 ms</code> offset calibration), a decluttered Chart Studio with toggleable Tools drawer, CSP-free Base64 audio decoding with native drag-and-drop, and all 153 classic Piano Mode textures across 4 frame skins.</p>
+          <p>AuPiano <code>v2.2.1 BETA</code> is a dedicated 4K, 6K, and 8K piano chart editor and 1:1 playback engine built for precise timing and direct playtesting. Load <code>OGG</code>, <code>MP3</code>, <code>WAV</code>, <code>FLAC</code>, or <code>M4A</code> audio onto a BPM-synced waveform, place or record notes live with Assist and Metronome, verify chart integrity with Pre-Flight Audit, and export client-ready CP949 <code>.slk</code> charts.</p>
         </div>
         <div class="doc-channel-panel" data-channel="stable" hidden>
-          <p>AuPiano <code>v1.1.0 Stable</code> brings Audition Piano Mode to Windows in native C++17 up to 1000 FPS with the unified Frosted Liquid Glass <code>Moonlight Jade</code> theme system, Win11 native rounded corners, automatic Engine Launcher theme sync, and lossless <code>X1..X7</code> <code>.slk</code> + <code>.sanmeta</code> export.</p>
+          <p>AuPiano <code>v1.1.0 Stable</code> delivers native C++17 Audition Piano Mode playback up to 1000 FPS for 4K and 8K charts, with live keyboard recording, playback speed and zoom controls, and lossless <code>.slk</code> export.</p>
         </div>
       </section>
 
       <section class="doc-section" data-reveal id="features" tabindex="-1">
         <h2>Features</h2>
         <ul class="feature-list">
-          <li><strong>Bento Engine Hub &amp; 1:1 Play Mode (v2.2.1 Beta)</strong> — dedicated Home Hub, authentic <code>READY / 3-2-1-START</code> countdown sprites, <code>Climax</code> / <code>lv0..9</code> combo banners, global offset calibration (<code>−150..+150 ms</code>), and <code>S+..F</code> result screen.</li>
-          <li><strong>153 classic Piano textures &amp; 4 Skins (v2.2.1 Beta)</strong> — choose from 4 Piano Frame skins, 2 Note/Spacebar skins, and 2 Combo skins with 7-frame hit bursts inside both Chart Studio and Play Mode.</li>
-          <li><strong>CSP-free Base64 audio &amp; decluttered Chart Studio</strong> — drag and drop <code>OGG</code>, <code>MP3</code>, <code>WAV</code>, <code>FLAC</code>, or <code>M4A</code> with live BPM-synced waveform, collapsible Tools drawer, and <code>R</code> Record / <code>T</code> Assist / <code>M</code> Metronome.</li>
-          <li><strong>100% byte-exact CP949 SYLK export</strong> — verified 273-byte CP949 header, lossless <code>X6</code> preservation on <code>r/f/n/a</code> rows, plus <code>.ssc</code>, <code>.sm</code> (4K/6K/8K), and legacy <code>.sanpiano</code> import.</li>
-          <li><strong>Frosted Liquid Glass C++17 Stable (v1.1.0)</strong> — locked 1000 FPS native engine with <code>Moonlight Jade</code> Dark/Light + 9 Suite presets, gliding <code>8K/4K</code> capsules, and automatic Engine Launcher theme sync.</li>
-          <li><strong>Engine Launcher Beta channel &amp; SSO</strong> — switch cleanly between Stable (<code>v1.1.0</code>) and Beta (<code>v2.2.1</code>) inside Engine Launcher <code>v1.6.1.0</code>.</li>
+          <li><strong>4K, 6K &amp; 8K Piano Chart Editor</strong> — <code>1/4</code>, <code>1/8</code>, and <code>1/16</code> snap grids, Space and Finale markers, playback rate and zoom sliders, and full Undo/Redo history.</li>
+          <li><strong>1:1 Play Mode &amp; Offset Calibration</strong> — playtest charts directly with global audio offset calibration (<code>−150..+150 ms</code>), combo tracking, and end-of-song grading (<code>S+..F</code>).</li>
+          <li><strong>Live Keyboard Recording, Assist &amp; Metronome</strong> — record notes in real time (<code>R</code>), enable timing assist (<code>T</code>) and beat metronome (<code>M</code>), and align hits against a BPM-synced waveform.</li>
+          <li><strong>Pattern Randomizer, Auto-Fill &amp; Pre-Flight Audit</strong> — randomize or auto-fill note sections and run automated chart validation to catch timing or column errors before export.</li>
+          <li><strong>Chart Format Support (<code>.slk</code>, <code>.ssc</code>, <code>.sm</code>)</strong> — byte-exact CP949 <code>.slk</code> export with <code>piano.csv</code> stem metadata, plus <code>.ssc</code>, <code>.sm</code> (4K/6K/8K), and legacy <code>.sanpiano</code> import.</li>
+          <li><strong>1000 FPS Native Stable Channel (<code>v1.1.0</code>)</strong> — switch cleanly between the native C++17 1000 FPS Stable build and the Rust + Tauri 2 Beta build inside Engine Launcher.</li>
         </ul>
       </section>
 
@@ -188,15 +192,15 @@ try {
         <ul class="changelog-list" role="list">
           <li class="changelog-item is-channel-match" data-ch-tag="beta">
             <span class="changelog-ver">v2.2.1 β</span>
-            <span class="changelog-note">Cleaned up UI branding across Home Hub, Play Mode, Chart Studio, Pre-Flight Audit, and Options &amp; Skins.</span>
+            <span class="changelog-note">Streamlined Chart Studio, Play Mode, and Pre-Flight Audit workflow for faster editing and chart verification.</span>
           </li>
           <li class="changelog-item" data-ch-tag="beta">
             <span class="changelog-ver">v2.2.0 β</span>
-            <span class="changelog-note">Complete Rust + Tauri 2 Beta: CSP-free Base64 audio decoding + native Drag &amp; Drop, Bento Home Hub, 1:1 Play Mode with countdown &amp; result screen, 153 classic textures + 4 skins, and byte-exact CP949 SYLK export.</span>
+            <span class="changelog-note">Rust + Tauri 2 Beta: 4K/6K/8K Chart Studio, drag-and-drop multi-format audio (<code>OGG/MP3/WAV/FLAC/M4A</code>), 1:1 Play Mode with <code>−150..+150 ms</code> offset calibration, live Record/Assist/Metronome, and byte-exact CP949 <code>.slk</code> export.</span>
           </li>
           <li class="changelog-item" data-ch-tag="stable">
             <span class="changelog-ver">v1.1.0</span>
-            <span class="changelog-note">C++17 Stable release: Frosted Liquid Glass redesign (Moonlight Jade Dark/Light + 9 presets, Win11 native rounded corners, automatic Launcher theme sync) and streamlined side-panel controls.</span>
+            <span class="changelog-note">Native C++17 1000 FPS Stable release for 4K/8K piano charting, live keyboard recording, and lossless <code>.slk</code> export.</span>
           </li>
         </ul>
       </section>

@@ -1,21 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark light">
 <script>
 try {
   var s = localStorage.getItem('color-scheme');
-  if (s === 'light' || s === 'dark') {
-    document.querySelector('meta[name="color-scheme"]').content = s;
-  }
+  var t = (s === 'light' || s === 'dark') ? s : 'dark';
+  document.documentElement.setAttribute('data-theme', t);
+  document.documentElement.style.colorScheme = t;
+  var m = document.querySelector('meta[name="color-scheme"]');
+  if (m) m.content = t;
 } catch (e) {}
 </script>
 <title>Engine Launcher — Rhythm-Game Tools &amp; Charting Guides</title>
 <meta name="description" content="Eight private Windows tools for rhythm-game charting, audio preparation, and format conversion delivered via Engine Launcher, paired with open mode-by-mode charting guides.">
 <link rel="canonical" href="https://web.beatupengine.workers.dev/">
-<link rel="icon" type="image/png" href="assets/web/icons/el.png">
+<link rel="icon" type="image/png" href="assets/web/brand/favicon-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" href="assets/web/brand/favicon-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="assets/web/brand/favicon-dark.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/web/brand/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Engine Launcher">
 <meta property="og:title" content="Engine Launcher — Rhythm-Game Tools &amp; Charting Guides">
@@ -36,18 +41,17 @@ try {
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="/" aria-current="page">
-      <img src="assets/web/icons/el.png" alt="" width="26" height="26">
-      <span data-en="Home" data-zh="首页">Home</span>
+    <a class="brand brand--icon" href="/" aria-label="Home" title="Home">
+      <img src="assets/web/brand/brand-icon.png" alt="" width="28" height="28">
     </a>
 
     <nav class="site-nav" aria-label="Primary">
-      <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu">
         <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
         <span data-en="Menu" data-zh="菜单">Menu</span>
       </button>
 
-      <ul class="site-menu" id="site-menu" popover="auto">
+      <ul class="site-menu" id="site-menu">
         <li><a href="#engines" data-en="Engines" data-zh="引擎">Engines</a></li>
         <li><a href="#tools-list" data-en="Tools" data-zh="工具">Tools</a></li>
         <li><a href="engine-launcher.html" data-en="Launcher" data-zh="启动器">Launcher</a></li>
@@ -61,7 +65,7 @@ try {
             <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false" lang="zh-Hans">中文</button>
           </div>
 
-          <button type="button" class="liquid-theme-switch" role="switch" aria-checked="false" aria-label="Toggle dark mode">
+          <button type="button" class="liquid-theme-switch" role="switch" aria-checked="true" aria-label="Toggle dark mode">
             <span class="switch-icon switch-icon--sun" aria-hidden="true">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
             </span>
@@ -119,7 +123,7 @@ try {
           </div>
 
           <div class="carousel-track" tabindex="0" role="group" aria-label="Slides">
-            <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 of 8" data-ch-slide data-ch-stable-title="BeatUp v2.3.0" data-ch-beta-title="BeatUp v2.5.3 Beta" data-slide-title="BeatUp v2.5.3 Beta" data-marker-name="Show BeatUp">
+            <figure class="carousel-slide" data-pos="0" role="group" aria-roledescription="slide" aria-label="1 of 8" data-ch-slide data-ch-stable-title="BeatUp v2.3.0" data-ch-beta-title="BeatUp v2.5.3 Beta" data-slide-title="BeatUp v2.5.3 Beta" data-marker-name="Show BeatUp">
               <div class="carousel-media-wrap">
                 <img src="assets/karussel/beatupengine.png" alt="BeatUp v2.5.3 Beta screenshot" width="1600" height="900" fetchpriority="high" decoding="async">
               </div>
@@ -130,16 +134,16 @@ try {
                   </div>
                   <div class="carousel-caption-text">
                     <div class="carousel-caption-title"><strong>BeatUp</strong><span class="badge badge-accent" data-ch-stable-ver="v2.3.0" data-ch-beta-ver="v2.5.3 Beta">v2.5.3 Beta</span></div>
-                    <span class="carousel-caption-sub" data-ch-stable-en="6K rhythm engine with Unified Chart Statistics, 25/75 Split View, Liquid Glass UI, and Diagnostics HUD." data-ch-beta-en="ArrowVortex monotonic clock, 1:1 live placement, 3D BeatUp Dancer, 6-step tutorial, and Mirrored Max 2 Jacks." data-ch-stable-zh="6键节奏引擎，提供统一谱面统计、25/75分屏、液态玻璃界面与诊断面板。" data-ch-beta-zh="ArrowVortex 单调时钟、1:1 实时打点、3D 舞者舞台、6步引导与镜像 Max 2 Jacks 随机化。">ArrowVortex monotonic clock, 1:1 live placement, 3D BeatUp Dancer, 6-step tutorial, and Mirrored Max 2 Jacks.</span>
+                    <span class="carousel-caption-sub" data-ch-stable-en="6K chart editor and 1000 FPS engine with horizontal/vertical &amp; Split View editors, Live Play, Auto Play, and .slk/.ssc/.bu support." data-ch-beta-en="Precision 6K chart editor with direct live feedback, horizontal/vertical &amp; Split View, randomizers, Live/Auto Play, and .slk/.ssc/.bu/.kbe." data-ch-stable-zh="6键谱面编辑器与 1000 FPS 引擎，支持横/竖屏与分屏编辑、实时/自动游玩与 .slk/.ssc/.bu。" data-ch-beta-zh="高精度 6键谱面编辑器，实时反馈、横/竖屏与分屏编辑、随机化器、实时/自动游玩与 .slk/.ssc/.bu/.kbe。">Precision 6K chart editor with direct live feedback, horizontal/vertical &amp; Split View, randomizers, Live/Auto Play, and .slk/.ssc/.bu/.kbe.</span>
                   </div>
                 </div>
                 <a class="neighbor-link" href="bue.html">Details →</a>
               </figcaption>
             </figure>
 
-            <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 of 8" data-ch-slide data-ch-stable-title="Shooting Star v0.6.6.1" data-ch-beta-title="Shooting Star v1.1.9b_900 Beta" data-slide-title="Shooting Star v1.1.9b_900 Beta" data-marker-name="Show Shooting Star">
+            <figure class="carousel-slide" data-pos="1" role="group" aria-roledescription="slide" aria-label="2 of 8" data-ch-slide data-ch-stable-title="Shooting Star v0.6.6.1" data-ch-beta-title="Shooting Star v1.1.9b_900 Beta" data-slide-title="Shooting Star v1.1.9b_900 Beta" data-marker-name="Show Shooting Star">
               <div class="carousel-media-wrap">
-                <img src="assets/karussel/shootingstar.png" alt="Shooting Star v1.1.9b_900 Beta screenshot" width="1442" height="882" loading="lazy" decoding="async">
+                <img src="assets/karussel/shootingstar.png" alt="Shooting Star v1.1.9b_900 Beta screenshot" width="1442" height="882" decoding="async">
               </div>
               <figcaption class="carousel-caption">
                 <div class="carousel-caption-main">
@@ -155,9 +159,9 @@ try {
               </figcaption>
             </figure>
 
-            <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="3 of 8" data-slide-title="Engine Launcher v1.6.1.0" data-marker-name="Show Engine Launcher">
+            <figure class="carousel-slide" data-pos="2" role="group" aria-roledescription="slide" aria-label="3 of 8" data-slide-title="Engine Launcher v1.6.1.0" data-marker-name="Show Engine Launcher">
               <div class="carousel-media-wrap">
-                <img src="assets/karussel/enginelauncher.png" alt="Engine Launcher v1.6.1.0 screenshot" width="1222" height="792" loading="lazy" decoding="async">
+                <img src="assets/karussel/enginelauncher.png" alt="Engine Launcher v1.6.1.0 screenshot" width="1222" height="792" decoding="async">
               </div>
               <figcaption class="carousel-caption">
                 <div class="carousel-caption-main">
@@ -175,7 +179,7 @@ try {
 
             <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="4 of 8" data-slide-title="Silencer v3.0.0" data-marker-name="Show Silencer">
               <div class="carousel-media-wrap">
-                <img src="assets/karussel/silencer.png" alt="Silencer v3.0.0 screenshot" width="1140" height="740" loading="lazy" decoding="async">
+                <img src="assets/karussel/silencer.png" alt="Silencer v3.0.0 screenshot" width="1242" height="802" loading="lazy" decoding="async">
               </div>
               <figcaption class="carousel-caption">
                 <div class="carousel-caption-main">
@@ -227,9 +231,9 @@ try {
               </figcaption>
             </figure>
 
-            <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="7 of 8" data-slide-title="One-Two Party v0.3.0" data-marker-name="Show One-Two Party">
+            <figure class="carousel-slide" data-pos="-2" role="group" aria-roledescription="slide" aria-label="7 of 8" data-slide-title="One-Two Party v0.3.0" data-marker-name="Show One-Two Party">
               <div class="carousel-media-wrap">
-                <img src="assets/karussel/onetwoparty.png" alt="One-Two Party v0.3.0 screenshot" width="1280" height="800" loading="lazy" decoding="async">
+                <img src="assets/karussel/onetwoparty.png" alt="One-Two Party v0.3.0 screenshot" width="1600" height="900" decoding="async">
               </div>
               <figcaption class="carousel-caption">
                 <div class="carousel-caption-main">
@@ -245,9 +249,9 @@ try {
               </figcaption>
             </figure>
 
-            <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="8 of 8" data-ch-slide data-ch-stable-title="AuPiano v1.1.0" data-ch-beta-title="AuPiano v2.2.1 Beta" data-slide-title="AuPiano v2.2.1 Beta" data-marker-name="Show AuPiano">
+            <figure class="carousel-slide" data-pos="-1" role="group" aria-roledescription="slide" aria-label="8 of 8" data-ch-slide data-ch-stable-title="AuPiano v1.1.0" data-ch-beta-title="AuPiano v2.2.1 Beta" data-slide-title="AuPiano v2.2.1 Beta" data-marker-name="Show AuPiano">
               <div class="carousel-media-wrap">
-                <img src="assets/karussel/aupiano.png" alt="AuPiano v2.2.1 Beta screenshot" width="1400" height="880" loading="lazy" decoding="async">
+                <img src="assets/karussel/aupiano.png" alt="AuPiano v2.2.1 Beta screenshot" width="1382" height="862" decoding="async">
               </div>
               <figcaption class="carousel-caption">
                 <div class="carousel-caption-main">
@@ -256,7 +260,7 @@ try {
                   </div>
                   <div class="carousel-caption-text">
                     <div class="carousel-caption-title"><strong>AuPiano</strong><span class="badge badge-accent" data-ch-stable-ver="v1.1.0" data-ch-beta-ver="v2.2.1 Beta">v2.2.1 Beta</span></div>
-                    <span class="carousel-caption-sub" data-ch-stable-en="C++17 1000 FPS 4K/8K piano engine with Frosted Liquid Glass UI and Launcher theme sync." data-ch-beta-en="Rust + Tauri 2 rewrite with Bento Hub, 1:1 Play Mode, 153 classic textures, and byte-exact CP949 SYLK." data-ch-stable-zh="C++17 1000 FPS 4K/8K 钢琴引擎，配磨砂液态玻璃界面与启动器主题同步。" data-ch-beta-zh="Rust + Tauri 2 重构版，集成 Bento 中心、1:1 游玩模式、153 张经典贴图与字节级 CP949 SYLK。">Rust + Tauri 2 rewrite with Bento Hub, 1:1 Play Mode, 153 classic textures, and byte-exact CP949 SYLK.</span>
+                    <span class="carousel-caption-sub" data-ch-stable-en="Native C++17 1000 FPS 4K/8K piano chart editor and playback engine with live keyboard recording and .slk export." data-ch-beta-en="4K/6K/8K piano chart editor and 1:1 playback engine with live recording, waveform sync, chart audit, and CP949 .slk/.ssc/.sm." data-ch-stable-zh="原生 C++17 1000 FPS 4K/8K 钢琴制谱与播放引擎，支持实时录制与 .slk 导出。" data-ch-beta-zh="4K/6K/8K 钢琴制谱编辑器与 1:1 播放引擎，支持实时录制、波形对齐、谱面校验与 CP949 .slk/.ssc/.sm。">4K/6K/8K piano chart editor and 1:1 playback engine with live recording, waveform sync, chart audit, and CP949 .slk/.ssc/.sm.</span>
                   </div>
                 </div>
                 <a class="neighbor-link" href="aupiano.html">Details →</a>
@@ -333,7 +337,7 @@ try {
                 <span class="tool-ver tool-ver--beta" data-ch-stable-ver="v2.3.0" data-ch-beta-ver="v2.5.3 Beta">v2.5.3 Beta</span>
               </div>
             </header>
-            <p data-ch-stable-en="6K rhythm engine with Unified Chart Statistics, 25/75 Split View, Liquid Glass UI, and movable Diagnostics HUD." data-ch-beta-en="ArrowVortex monotonic clock, 1:1 live note placement, 3D BeatUp Dancer, 6-step tutorial, and Mirrored Max 2 Jacks." data-ch-stable-zh="6键节奏引擎，提供统一谱面统计、25/75分屏、液态玻璃界面与可移动诊断面板。" data-ch-beta-zh="ArrowVortex 单调时钟、1:1 实时打点、3D 舞者舞台、6步引导与镜像 Max 2 Jacks 随机化。">ArrowVortex monotonic clock, 1:1 live note placement, 3D BeatUp Dancer, 6-step tutorial, and Mirrored Max 2 Jacks.</p>
+            <p data-ch-stable-en="6K chart editor and 1000 FPS engine with horizontal/vertical &amp; Split View editors, Live Play, Auto Play, and .slk/.ssc/.bu support." data-ch-beta-en="Precision 6K chart editor with direct live feedback, horizontal/vertical &amp; Split View, randomizers, Live/Auto Play, and .slk/.ssc/.bu/.kbe." data-ch-stable-zh="6键谱面编辑器与 1000 FPS 引擎，支持横/竖屏与分屏编辑、实时/自动游玩与 .slk/.ssc/.bu。" data-ch-beta-zh="高精度 6键谱面编辑器，实时反馈、横/竖屏与分屏编辑、随机化器、实时/自动游玩与 .slk/.ssc/.bu/.kbe。">Precision 6K chart editor with direct live feedback, horizontal/vertical &amp; Split View, randomizers, Live/Auto Play, and .slk/.ssc/.bu/.kbe.</p>
             <span class="tool-more" aria-hidden="true">Details →</span>
           </article>
 
@@ -357,7 +361,7 @@ try {
                 <span class="tool-ver tool-ver--beta" data-ch-stable-ver="v1.1.0" data-ch-beta-ver="v2.2.1 Beta">v2.2.1 Beta</span>
               </div>
             </header>
-            <p data-ch-stable-en="C++17 1000 FPS 4K/8K piano engine with Frosted Liquid Glass UI, Moonlight Jade themes, and Launcher sync." data-ch-beta-en="Rust + Tauri 2 rewrite with Bento Hub, 1:1 Play Mode, 153 classic textures, Base64 audio, and CP949 SYLK." data-ch-stable-zh="C++17 1000 FPS 4K/8K 钢琴引擎，配磨砂液态玻璃界面与启动器主题同步。" data-ch-beta-zh="Rust + Tauri 2 重构版，集成 Bento 中心、1:1 游玩模式、153 张经典贴图与字节级 CP949 SYLK。">Rust + Tauri 2 rewrite with Bento Hub, 1:1 Play Mode, 153 classic textures, Base64 audio, and CP949 SYLK.</p>
+            <p data-ch-stable-en="Native C++17 1000 FPS 4K/8K piano chart editor and playback engine with live keyboard recording and lossless .slk export." data-ch-beta-en="4K/6K/8K piano chart editor and 1:1 playback engine with live recording, waveform sync, chart audit, and CP949 .slk/.ssc/.sm." data-ch-stable-zh="原生 C++17 1000 FPS 4K/8K 钢琴制谱与播放引擎，支持实时录制与无损 .slk 导出。" data-ch-beta-zh="4K/6K/8K 钢琴制谱编辑器与 1:1 播放引擎，支持实时录制、波形对齐、谱面校验与 CP949 .slk/.ssc/.sm。">4K/6K/8K piano chart editor and 1:1 playback engine with live recording, waveform sync, chart audit, and CP949 .slk/.ssc/.sm.</p>
             <span class="tool-more" aria-hidden="true">Details →</span>
           </article>
 
@@ -472,6 +476,12 @@ try {
           <a class="guide-link" href="guide-ballroom.html">
             <span class="guide-title">Ballroom Guide</span>
             <span class="guide-meta"><span class="badge">7 Styles</span><span class="guide-arrow" aria-hidden="true">→</span></span>
+          </a>
+        </li>
+        <li data-reveal>
+          <a class="guide-link" href="ballroom-rulebook.html">
+            <span class="guide-title">Ballroom Charting Rulebook</span>
+            <span class="guide-meta"><span class="badge badge-accent">PDF · 11p</span><span class="guide-arrow" aria-hidden="true">→</span></span>
           </a>
         </li>
         <li data-reveal>

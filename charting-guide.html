@@ -1,21 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark light">
 <script>
 try {
   var s = localStorage.getItem('color-scheme');
-  if (s === 'light' || s === 'dark') {
-    document.querySelector('meta[name="color-scheme"]').content = s;
-  }
+  var t = (s === 'light' || s === 'dark') ? s : 'dark';
+  document.documentElement.setAttribute('data-theme', t);
+  document.documentElement.style.colorScheme = t;
+  var m = document.querySelector('meta[name="color-scheme"]');
+  if (m) m.content = t;
 } catch (e) {}
 </script>
-<meta name="theme-color" content="#0b0d11">
+<meta name="theme-color" content="#080e0d">
 <title>BeatUp Charting Guide (PDF) — Engine Launcher</title>
 <meta name="description" content="Illustrated BeatUp Charting Guide (PDF) covering Silencer audio preparation, BPM &amp; offset timing, BeatUp Engine editor basics, charting, review, export, and troubleshooting.">
-<link rel="icon" type="image/png" href="assets/web/icons/el.png">
+<link rel="icon" type="image/png" href="assets/web/brand/favicon-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" href="assets/web/brand/favicon-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="assets/web/brand/favicon-dark.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/web/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap">
@@ -54,7 +59,9 @@ try {
 <a class="skip" href="#main">Skip to content</a>
 <header class="doc-header">
   <div class="container doc-header-inner">
-    <a class="brand" href="/"><img src="assets/web/icons/el.png" alt="" width="28" height="28"><span>Home</span></a>
+    <a class="brand brand--icon" href="/" aria-label="Home" title="Home">
+      <img src="assets/web/brand/brand-icon.png" alt="" width="28" height="28">
+    </a>
     <div class="doc-heading"><small>BEATUP GUIDE · PDF</small><strong>BeatUp Charting Guide</strong></div>
     <div class="doc-header-actions">
       <button class="nav-util-btn theme-toggle" id="themeToggle" type="button" aria-label="Toggle color scheme">
